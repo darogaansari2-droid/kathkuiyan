@@ -90,6 +90,18 @@
         .btn-save:hover {
             background-color: #0056b3;
         }
+        .btn-folder {
+            background-color: #6f42c1;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .btn-folder:hover {
+            background-color: #59359a;
+        }
         .control-panel {
             background: #f9f9f9;
             padding: 10px;
@@ -118,6 +130,7 @@
             width: 100%;
             height: 60%;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             pointer-events: none;
@@ -128,6 +141,18 @@
             width: 250px;
             height: auto;
             opacity: 0.25;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .watermark-text {
+            font-size: 40px;
+            font-weight: bold;
+            color: rgba(0, 0, 0, 0.16);
+            text-align: center;
+            padding: 0 20px;
+            line-height: 1.3;
+            word-break: break-word;
+            transform: rotate(0deg);
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }
@@ -192,16 +217,26 @@
         </select>
     </div>
 
-    <!-- Letter Generator Section: Niyukti -->
+    <!-- Letter Generator Section: Niyukti & Karyabhar Grahan Praman-Patra -->
     <div id="niyuktiTab">
         <h3>Letter Data & Layout Settings</h3>
 
+        <!-- Sub-type selector: नियुक्ति - पत्र / कार्यभार ग्रहण प्रमाण-पत्र / अन्य पत्र -->
+        <div class="form-group" style="background: #f0f7ff; padding: 10px 12px; border-radius: 6px; border: 1px solid #b6d4fe;">
+            <label><b>प्रपत्र चुनें (नियुक्ति - पत्र / कार्यभार ग्रहण प्रमाण-पत्र / अन्य पत्र):</b></label>
+            <select id="selectNiyuktiSubType" onchange="switchNiyuktiSubType()" style="font-weight: bold; color: #003366; background-color: #fff; margin-bottom: 0;">
+                <option value="niyukti_patra">नियुक्ति - पत्र</option>
+                <option value="karyabhar_praman_patra">कार्यभार ग्रहण प्रमाण-पत्र</option>
+                <option value="anya_patra">अन्य पत्र</option>
+            </select>
+        </div>
+
         <div class="form-group">
-            <label><b>Letter Title ( नियुक्ति - पत्र, प्रमाण - पत्र एवं अन्य पत्र इत्यादि ):</b></label>
+            <label><b>Letter Title ( नियुक्ति - पत्र, कार्यभार ग्रहण प्रमाण-पत्र, प्रमाण - पत्र एवं अन्य पत्र इत्यादि ):</b></label>
             <input type="text" id="inputTitle" value="नियुक्ति - पत्र" oninput="updateLetter()">
         </div>
 
-        <h4 style="margin-top:10px;">1. Sewa Mein & Address Section:</h4>
+        <h4 style="margin-top:10px;">1. Sewa Mein & Address / अभ्यर्थी विवरण Section:</h4>
         <div class="form-group">
          <textarea id="inputAddressPara" rows="4" oninput="updateLetter()" onkeydown="handleTabKey(event)">सेवा में,
 		श्री जगदम्बा कुमार पाण्डेय पुत्र श्री ध्रुव देव पाण्डेय 
@@ -210,8 +245,7 @@
 
         <h4 style="margin-top:10px;">2. Main Paragraph Section:</h4>
         <div class="form-group">
-         <textarea id="inputPara" rows="6" oninput="updateLetter()" onkeydown="handleTabKey(event)">महोदय,
-		आपकी नियुक्ति उ०प्र० मा० शिक्षा सेवा चयन बोर्ड प्रयागराज के पत्र पत्रांक शि० से० आयोग / 2011- 2077 ( 5 ) / 2026-27 दिनांक 11/09/2026 द्वारा प्रशिक्षित स्नातक शिक्षक गणित के पद पर हुआ है I जिसके क्रम में जि० वि० नि० कुशीनगर ने अपने पत्र दिनांक 19/09/2026 पत्रांक 6636-43 / 2026-27 द्वारा पैनल / आदेश जारी किया गया है I बड़े हर्ष के साथ आपको सूचित किया जा रहा है कि आपकी नियुक्ति इस विद्यालय में स० अ० गणित के पद पर कर ली गयी है I पत्र प्राप्ति के एक सप्ताह के अन्दर किसी भी कार्य दिवस में विद्यालय पर आकर अपना कार्य भार ग्रहण करें I</textarea>
+         <textarea id="inputPara" rows="6" oninput="updateLetter()" onkeydown="handleTabKey(event)"></textarea>
         </div>
 
         <!-- भवदीय एवं मुहर जैसी पोजीशन और स्टाइलिंग सेटिंग्स -->
@@ -245,11 +279,11 @@
                     </select>
                 </div>
                 <div style="flex-basis: 100%;">
-                    <label>भवदीय एवं मुहर का विवरण (प्रधानाचार्य, विद्यालय, पता):</label>
+                    <label>भवदीय एवं मुहर का विवरण (प्रबंधक / प्रधानाचार्य, विद्यालय, पता):</label>
                     <textarea id="inputBhavdiyaText" rows="4" oninput="updateLetter()">भवदीय,
 
 
-प्रधानाचार्य
+प्रबंधक
 श्री कृष्ण इण्टरमीडिएट कालेज
 सेमरा कठकुइयाँ, कुशीनगर</textarea>
                 </div>
@@ -317,6 +351,36 @@
                     </select>
                 </div>
                 <div>
+                    <label>Watermark Text (अन्य विद्यालय हेतु):</label>
+                    <input type="text" id="inputWatermarkText" placeholder="वैकल्पिक वाटरमार्क टेक्स्ट लिखें" oninput="updateWatermarkText()" style="margin-bottom: 0; min-width: 220px;">
+                </div>
+                <div>
+                    <label>Watermark Text Size:</label>
+                    <select id="selectWatermarkFontSize" onchange="updateWatermarkText()" style="margin-bottom: 0;">
+                        <option value="28px">28 px</option>
+                        <option value="34px">34 px</option>
+                        <option value="40px" selected>40 px (Default)</option>
+                        <option value="48px">48 px</option>
+                        <option value="56px">56 px</option>
+                        <option value="64px">64 px</option>
+                        <option value="72px">72 px</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Watermark Rotation (घुमाव):</label>
+                    <select id="selectWatermarkRotate" onchange="updateWatermarkText()" style="margin-bottom: 0;">
+                        <option value="0deg" selected>0° (सीधा)</option>
+                        <option value="-15deg">-15°</option>
+                        <option value="-30deg">-30°</option>
+                        <option value="-45deg">-45°</option>
+                        <option value="-90deg">-90°</option>
+                        <option value="15deg">+15°</option>
+                        <option value="30deg">+30°</option>
+                        <option value="45deg">+45°</option>
+                        <option value="90deg">+90°</option>
+                    </select>
+                </div>
+                <div>
                     <label>Left Margin:</label>
                     <select id="selectLeftMargin" onchange="updateSpacing()">
                         <option value="0.25in">0.25 Inch</option>
@@ -351,7 +415,10 @@
 
         <div style="margin-top: 15px; margin-bottom: 15px;">
             <button class="btn-save" onclick="saveDataPermanently()">💾 Permanent Save</button>
+            <button class="btn-folder" onclick="saveNiyuktiToFolder()">📁 Folder Save</button>
+            <button class="btn-folder" onclick="uploadNiyuktiFromFolder()">📂 Folder Upload</button>
             <button class="btn-action" onclick="window.print()">Print Letter</button>
+            <input type="file" id="niyuktiFolderInput" webkitdirectory directory multiple accept=".json,application/json" style="display:none;" onchange="handleFolderFileInput(event, 'niyukti')">
         </div>
     </div>
 
@@ -434,16 +501,16 @@
                         </div>
                         <div>
                             <label class="block font-semibold text-slate-700 mb-1">संलग्नक (Enclosures)</label>
-                            <textarea id="enclosedDocs" rows="3" required></textarea>
+                            <textarea id="enclosedDocs" rows="3"></textarea>
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">हस्ताक्षर टेक्स्ट</label>
-                                <input type="text" id="signText" required>
+                                <input type="text" id="signText">
                             </div>
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">विद्यालय का नाम एवं पता</label>
-                                <textarea id="signTitle" rows="3" required></textarea>
+                                <textarea id="signTitle" rows="3"></textarea>
                             </div>
                         </div>
                     </div>
@@ -491,10 +558,13 @@
                         </div>
                     </div>
 
-                    <div class="flex gap-3 pt-2">
+                    <div class="flex gap-3 pt-2 flex-wrap">
                         <button type="submit" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg text-xs">💾 रिकॉर्ड सेव करें</button>
+                        <button type="button" onclick="app.saveToFolder()" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-3 py-2 rounded-lg text-xs">📁 Folder Save</button>
+                        <button type="button" onclick="app.uploadFromFolder()" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-3 py-2 rounded-lg text-xs">📂 Folder Upload</button>
                         <button type="button" onclick="app.printLetter()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-lg text-xs">🖨️ प्रिंट निकालें</button>
                     </div>
+                    <input type="file" id="satyapanFolderInput" webkitdirectory directory multiple accept=".json,application/json" style="display:none;" onchange="handleFolderFileInput(event, 'satyapan')">
                 </form>
 
                 <div class="border-t pt-4">
@@ -516,11 +586,12 @@
     <div class="letter-preview" id="printableLetter">
         <!-- logo.png Watermark Integration with Dynamic Position Support -->
         <div class="watermark-container" id="watermarkContainer" style="top: 50px; bottom: auto;">
-            <img src="logo.png" alt="Watermark Logo" class="watermark-img">
+            <img src="logo.png" alt="Watermark Logo" id="watermarkImgEl" class="watermark-img">
+            <span id="watermarkTextSpan" class="watermark-text" style="display: none;"></span>
         </div>
 
         <div class="letter-content-inner" id="innerPreviewContent">
-            <!-- Dynamic Underlined Heading for Niyukti -->
+            <!-- Dynamic Underlined Heading for Niyukti / Karyabhar Grahan Praman-Patra / Anya Patra -->
             <div id="niyuktiPreviewArea">
                 <div style="text-align: center; margin-bottom: 20px;">
                     <span id="prevTitleBox" style="font-weight: bold; text-decoration: underline; font-size: 18px;">नियुक्ति - पत्र</span>
@@ -528,17 +599,14 @@
                 <div id="prevAddressBox" style="white-space: pre-wrap; font-weight: normal;">सेवा में,
 		श्री जगदम्बा कुमार पाण्डेय पुत्र श्री ध्रुव देव पाण्डेय, ग्राम- अकबरपुर, पोस्ट - बलकुड़िया, जिला – कुशीनगर</div>
                 <br>
-                <div id="prevParaBox" style="white-space: pre-wrap;">
-महोदय,
-		आपकी नियुक्ति उ०प्र० मा० शिक्षा सेवा चयन बोर्ड प्रयागराज के पत्र पत्रांक: शि० से० आयोग / 2011- 2077 ( 5 ) / 2026-27 दिनांक 11/09/2026 द्वारा प्रशिक्षित स्नातक शिक्षक गणित के पद पर हुआ है I जिसके क्रम में जि० वि० नि० कुशीनगर ने अपने पत्र दिनांक 19/09/2026 पत्रांक/ 6636-43 / 2026-27 द्वारा पैनल/ आदेश जारी किया गया है I बड़े हर्ष के साथ आपको सूचित किया जा रहा है कि आपकी नियुक्ति इस विद्यालय में स० अ० गणित के पद पर कर ली गयी है I पत्र प्राप्ति के एक सप्ताह के अन्दर किसी भी कार्य दिवस में विद्यालय पर आकर अपना कार्य भार ग्रहण करें I
-                </div>
+                <div id="prevParaBox" style="white-space: pre-wrap;"></div>
                 <!-- मुहर जैसे लेआउट वाला भवदीय सेक्शन (साइज और बोल्ड कंट्रोल के साथ) -->
                 <div id="prevBhavdiyaBox" style="margin-top: 15px; text-align: right;">
                     <div style="display: inline-block; text-align: center;">
                         <span id="bhavdiyaTextLine" style="white-space: pre-wrap; display: inline-block; font-size: 16px; font-weight: normal;">भवदीय,
 
 
-प्रधानाचार्य
+प्रबंधक
 श्री कृष्ण इण्टरमीडिएट कालेज
 सेमरा कठकुइयाँ, कुशीनगर</span>
                     </div>
@@ -566,37 +634,36 @@
                         <p class="font-bold">महोदय,</p>
                         <p><span id="mahoday-line" class="inline-block transition-all duration-150"></span><span id="prev-mahodayText">उपर्युक्त विषयांतर्गत निवेदन है कि इस कार्यालय / विद्यालय में नव-नियुक्त कर्मचारी द्वारा अपना कार्यभार ग्रहण कर लिया गया है। कर्मचारी द्वारा प्रस्तुत शैक्षणिक / प्रशिक्षण अर्हता के अंक-पत्र एवं प्रमाण-पत्र का सत्यापन आपके कार्यालय / संस्था के अभिलेखों से कराया जाना प्रशासनिक रूप से आवश्यक है। संबंधित कर्मचारी का विवरण निम्नानुसार है:</span></p>
 
-                        <div class="my-4 border border-black rounded-none overflow-hidden">
-                            <table class="w-full text-left border-collapse bg-transparent text-black font-bold" style="font-size: inherit;">
-                                <tbody class="divide-y divide-black">
-                                    <tr>
-                                        <td class="p-2 font-bold border-r border-black w-1/3">कर्मचारी का नाम</td>
-                                        <td id="prev-empName" class="p-2 font-bold text-black">[कर्मचारी का नाम]</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="p-2 font-bold border-r border-black">पिता का नाम</td>
-                                        <td id="prev-fatherName" class="p-2 font-bold text-black">[पिता का नाम]</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="p-2 font-bold border-r border-black">पदनाम (Designation)</td>
-                                        <td id="prev-designation" class="p-2 font-bold text-black">[कर्मचारी का पद]</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="p-2 font-bold border-r border-black">उत्तीर्ण परीक्षा का नाम</td>
-                                        <td id="prev-examName" class="p-2 font-bold text-black">[परीक्षा का नाम]</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="p-2 font-bold border-r border-black">अनुक्रमांक / रोल नंबर</td>
-                                        <td id="prev-rollNumber" class="p-2 font-bold font-mono text-black">[रोल नंबर]</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="p-2 font-bold border-r border-black">उत्तीर्ण वर्ष / सत्र</td>
-                                        <td id="prev-examYear" class="p-2 font-bold text-black">[वर्ष / सत्र]</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
+                      <div class="my-4 border border-black rounded-none overflow-hidden">
+    <table class="w-full text-left border-collapse bg-transparent text-black font-normal" style="font-size: inherit;">
+        <tbody class="divide-y divide-black">
+            <tr>
+                <td class="p-2 font-normal border-r border-black w-1/3">कर्मचारी का नाम</td>
+                <td id="prev-empName" class="p-2 font-bold text-black">[कर्मचारी का नाम]</td>
+            </tr>
+            <tr>
+                <td class="p-2 font-normal border-r border-black">पिता का नाम</td>
+                <td id="prev-fatherName" class="p-2 font-bold text-black">[पिता का नाम]</td>
+            </tr>
+            <tr>
+                <td class="p-2 font-normal border-r border-black">पदनाम (Designation)</td>
+                <td id="prev-designation" class="p-2 font-bold text-black">[कर्मचारी का पद]</td>
+            </tr>
+            <tr>
+                <td class="p-2 font-normal border-r border-black">उत्तीर्ण परीक्षा का नाम</td>
+                <td id="prev-examName" class="p-2 font-bold text-black">[परीक्षा का नाम]</td>
+            </tr>
+            <tr>
+                <td class="p-2 font-normal border-r border-black">अनुक्रमांक / रोल नंबर</td>
+                <td id="prev-rollNumber" class="p-2 font-bold font-mono text-black">[रोल नंबर]</td>
+            </tr>
+            <tr>
+                <td class="p-2 font-normal border-r border-black">उत्तीर्ण वर्ष / सत्र</td>
+                <td id="prev-examYear" class="p-2 font-bold text-black">[वर्ष / सत्र]</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
                         <p><span id="atah-line" class="inline-block transition-all duration-150"></span><span id="prev-atahText">अतः आपसे सादर अनुरोध है कि उपर्युक्त विवरण एवं संलग्न अंक-पत्र / प्रमाण-पत्र की छायाप्रति का आपके संस्थान के मूल अभिलेख/रोल रजिस्टर से मिलान एवं सत्यापन करके, सत्यापन रिपोर्ट इस कार्यालय को यथाशीघ्र भिजवाने की कृपा करें।</span></p>
                     </div>
               
@@ -618,6 +685,303 @@
 </div>
 
 <script>
+    const NIYUKTI_DEFAULT_PARA = "आपकी नियुक्ति उ०प्र० मा० शिक्षा सेवा चयन बोर्ड प्रयागराज के पत्र पत्रांक शि० से० आयोग / 2011- 2077 ( 5 ) / 2026-27 दिनांक 11/09/2026 द्वारा प्रशिक्षित स्नातक शिक्षक गणित के पद पर हुआ है I जिसके क्रम में जि० वि० नि० कुशीनगर ने अपने पत्र दिनांक 19/09/2026 पत्रांक 6636-43 / 2026-27 द्वारा पैनल / आदेश जारी किया गया है I बड़े हर्ष के साथ आपको सूचित किया जा रहा है कि आपकी नियुक्ति इस विद्यालय में स० अ० गणित के पद पर कर ली गयी है I पत्र प्राप्ति के एक सप्ताह के अन्दर किसी भी कार्य दिवस में विद्यालय पर आकर अपना कार्य भार ग्रहण करें";
+
+    const BHAVDIYA_PRABANDHAK = "भवदीय,\n\n\nप्रबंधक\nश्री कृष्ण इण्टरमीडिएट कालेज\nसेमरा कठकुइयाँ, कुशीनगर";
+    const BHAVDIYA_PRADHANACHARYA = "भवदीय,\n\n\nप्रधानाचार्य\nश्री कृष्ण इण्टरमीडिएट कालेज\nसेमरा कठकुइयाँ, कुशीनगर";
+
+    const NIYUKTI_TEMPLATES = {
+        niyukti_patra: {
+            title: "नियुक्ति - पत्र",
+            address: "सेवा में,\n\t\tश्री जगदम्बा कुमार पाण्डेय पुत्र श्री ध्रुव देव पाण्डेय \n                                    ग्राम- अकबरपुर, पोस्ट - बलकुड़िया, जिला – कुशीनगर",
+            para: NIYUKTI_DEFAULT_PARA,
+            bhavdiya: BHAVDIYA_PRABANDHAK
+        },
+        karyabhar_praman_patra: {
+            title: "कार्यभार ग्रहण प्रमाण-पत्र",
+            address: "अनुपमा श्रीवास्तव (स० अ०)",
+            para: "उत्तर प्रदेश माध्यमिक शिक्षा सेवा चयन बोर्ड प्रयागराज के पत्र पत्रांक शि० सेवा आयोग /3301-3373/2026 -27 दिनांक 05/11/2026 द्वारा स अध्यापक अंग्रेजी के पद पर नियुक्ति हुआ है जिसके क्रम मे जिला विद्यालय निरीक्षक कुशीनगर ने अपने पत्र दिनांक 18/11/2026 पत्रांक / 10857-64 / 2026-27 द्वारा कार्यभार ग्रहण कराने के लिये आदेश जारी किया है, जिसके अनुपालन मे प्रबंधक महोदय ने अपने आदेश दिनांक 23/11/2026 द्वारा मुझे आपको कार्यभार ग्रहण कराने के लिये निर्देशित किये। जिसके क्रम मे आज दिनांक 23/ 11 / 2026 को मेरे द्वारा आपको सहायक अध्यापक अंग्रेजी के पद पर कार्यभार ग्रहण कराया गया।\nमै आपकी उज्ज्वल भविष्य की कामना करता हूँ।",
+            bhavdiya: BHAVDIYA_PRADHANACHARYA
+        },
+        anya_patra: {
+            title: "अन्य पत्र",
+            address: "सेवा में,\n\t\t",
+            para: "महोदय,\n\t\t",
+            bhavdiya: BHAVDIYA_PRABANDHAK
+        }
+    };
+
+    let isLoadingNiyuktiData = false;
+
+    function getNiyuktiDraftStore() {
+        try {
+            return JSON.parse(localStorage.getItem('niyukti_sub_templates_v1') || '{}');
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function normalizeBhavdiyaBySubType(key, bhavdiyaVal) {
+        const defaultBhavdiya = (NIYUKTI_TEMPLATES[key] && NIYUKTI_TEMPLATES[key].bhavdiya) || BHAVDIYA_PRABANDHAK;
+        if (!bhavdiyaVal || bhavdiyaVal.trim() === '') {
+            return defaultBhavdiya;
+        }
+        if (key === 'niyukti_patra' && bhavdiyaVal.includes('प्रधानाचार्य')) {
+            return bhavdiyaVal.replace(/प्रधानाचार्य/g, 'प्रबंधक');
+        }
+        if (key === 'karyabhar_praman_patra' && bhavdiyaVal.includes('प्रबंधक')) {
+            return bhavdiyaVal.replace(/प्रबन्धक/g, 'प्रधानाचार्य');
+        }
+        return bhavdiyaVal;
+    }
+
+    function resolveSubTypeDraft(key, store) {
+        const fallback = NIYUKTI_TEMPLATES[key] || NIYUKTI_TEMPLATES.anya_patra;
+        const saved = store[key];
+        if (!saved) {
+            return {
+                title: fallback.title,
+                address: fallback.address,
+                para: fallback.para,
+                bhavdiya: fallback.bhavdiya
+            };
+        }
+        if (key === 'niyukti_patra') {
+            return {
+                title: (saved.title && saved.title.trim() !== '') ? saved.title : fallback.title,
+                address: (saved.address && saved.address.trim() !== '') ? saved.address : fallback.address,
+                para: (saved.para && saved.para.trim() !== '') ? saved.para : fallback.para,
+                bhavdiya: normalizeBhavdiyaBySubType(key, saved.bhavdiya)
+            };
+        }
+        return {
+            title: saved.title ?? fallback.title,
+            address: saved.address ?? fallback.address,
+            para: saved.para ?? fallback.para,
+            bhavdiya: normalizeBhavdiyaBySubType(key, saved.bhavdiya)
+        };
+    }
+
+    function saveCurrentNiyuktiSubDraft() {
+        if (isLoadingNiyuktiData) return;
+        const subTypeEl = document.getElementById('selectNiyuktiSubType');
+        if (!subTypeEl) return;
+        const key = subTypeEl.value || 'niyukti_patra';
+        const store = getNiyuktiDraftStore();
+        store[key] = {
+            title: document.getElementById('inputTitle').value,
+            address: document.getElementById('inputAddressPara').value,
+            para: document.getElementById('inputPara').value,
+            bhavdiya: document.getElementById('inputBhavdiyaText').value
+        };
+        localStorage.setItem('niyukti_sub_templates_v1', JSON.stringify(store));
+        if (key === 'niyukti_patra') {
+            localStorage.setItem('savedTitle', document.getElementById('inputTitle').value);
+            localStorage.setItem('savedAddress', document.getElementById('inputAddressPara').value);
+            localStorage.setItem('savedPara', document.getElementById('inputPara').value);
+            localStorage.setItem('savedBhavdiyaText', document.getElementById('inputBhavdiyaText').value);
+        }
+    }
+
+    function switchNiyuktiSubType() {
+        const subTypeEl = document.getElementById('selectNiyuktiSubType');
+        if (!subTypeEl) return;
+        const key = subTypeEl.value || 'niyukti_patra';
+        const store = getNiyuktiDraftStore();
+        const chosen = resolveSubTypeDraft(key, store);
+
+        isLoadingNiyuktiData = true;
+        document.getElementById('inputTitle').value = chosen.title;
+        document.getElementById('inputAddressPara').value = chosen.address;
+        document.getElementById('inputPara').value = chosen.para;
+        document.getElementById('inputBhavdiyaText').value = chosen.bhavdiya;
+        localStorage.setItem('savedNiyuktiSubType', key);
+        isLoadingNiyuktiData = false;
+
+        saveCurrentNiyuktiSubDraft();
+        renderNiyuktiPreviewOnly();
+    }
+
+    function saveJsonToFolder(filename, dataObj) {
+        const jsonString = JSON.stringify(dataObj, null, 2);
+        const blob = new Blob([jsonString], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        alert('Data save ho gaya hai: ' + filename + ' (Browser ke Downloads/Save folder me dekhen)');
+    }
+
+    async function pickJsonFromFolder(inputId) {
+        if (window.showDirectoryPicker) {
+            try {
+                const dirHandle = await window.showDirectoryPicker({ mode: 'read' });
+                const jsonFiles = [];
+                for await (const [name, handle] of dirHandle.entries()) {
+                    if (handle.kind === 'file' && name.toLowerCase().endsWith('.json')) {
+                        jsonFiles.push({ name, handle });
+                    }
+                }
+                if (jsonFiles.length === 0) {
+                    alert('Chune gaye folder me koi JSON file nahi mili.');
+                    return null;
+                }
+                let chosen = jsonFiles[0];
+                if (jsonFiles.length > 1) {
+                    const listText = jsonFiles.map((f, idx) => `${idx + 1}: ${f.name}`).join('\n');
+                    const pick = prompt('Folder me ye JSON files mili hain. Number chunen:\n' + listText, '1');
+                    if (pick === null) return null;
+                    const idx = parseInt(pick, 10) - 1;
+                    if (!isNaN(idx) && idx >= 0 && idx < jsonFiles.length) {
+                        chosen = jsonFiles[idx];
+                    }
+                }
+                const file = await chosen.handle.getFile();
+                return await file.text();
+            } catch (err) {
+                if (err && err.name === 'AbortError') return null;
+            }
+        }
+        const inputEl = document.getElementById(inputId);
+        if (inputEl) {
+            inputEl.value = '';
+            inputEl.click();
+        }
+        return null;
+    }
+
+    function handleFolderFileInput(event, mode) {
+        const files = Array.from(event.target.files || []).filter(f => f.name.toLowerCase().endsWith('.json'));
+        if (files.length === 0) {
+            alert('Chune gaye folder me koi JSON file nahi mili.');
+            return;
+        }
+        files.sort((a, b) => b.lastModified - a.lastModified);
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            applyUploadedFolderData(mode, e.target.result);
+        };
+        reader.readAsText(files[0]);
+    }
+
+    function applyUploadedFolderData(mode, rawText) {
+        let parsed;
+        try {
+            parsed = JSON.parse(rawText);
+        } catch (e) {
+            alert('Invalid JSON file.');
+            return;
+        }
+        if (mode === 'niyukti') {
+            const d = parsed.niyuktiData || parsed;
+            if (d.savedNiyuktiSubType !== undefined) localStorage.setItem('savedNiyuktiSubType', d.savedNiyuktiSubType);
+            if (d.subTemplates !== undefined) localStorage.setItem('niyukti_sub_templates_v1', JSON.stringify(d.subTemplates));
+            if (d.savedTitle !== undefined) localStorage.setItem('savedTitle', d.savedTitle);
+            if (d.savedAddress !== undefined) localStorage.setItem('savedAddress', d.savedAddress);
+            if (d.savedPara !== undefined) localStorage.setItem('savedPara', d.savedPara);
+            if (d.savedBhavdiyaText !== undefined) localStorage.setItem('savedBhavdiyaText', d.savedBhavdiyaText);
+            if (d.savedBhavdiyaAlign !== undefined) localStorage.setItem('savedBhavdiyaAlign', d.savedBhavdiyaAlign);
+            if (d.savedBhavdiyaFontSize !== undefined) localStorage.setItem('savedBhavdiyaFontSize', d.savedBhavdiyaFontSize);
+            if (d.savedBhavdiyaBold !== undefined) localStorage.setItem('savedBhavdiyaBold', d.savedBhavdiyaBold);
+            if (d.savedHeaderTop !== undefined) localStorage.setItem('savedHeaderTop', d.savedHeaderTop);
+            if (d.savedBottomMargin !== undefined) localStorage.setItem('savedBottomMargin', d.savedBottomMargin);
+            if (d.savedFontSize !== undefined) localStorage.setItem('savedFontSize', d.savedFontSize);
+            if (d.savedAlign !== undefined) localStorage.setItem('savedAlign', d.savedAlign);
+            if (d.savedWatermarkPos !== undefined) localStorage.setItem('savedWatermarkPos', d.savedWatermarkPos);
+            if (d.savedWatermarkText !== undefined) localStorage.setItem('savedWatermarkText', d.savedWatermarkText);
+            if (d.savedWatermarkFontSize !== undefined) localStorage.setItem('savedWatermarkFontSize', d.savedWatermarkFontSize);
+            if (d.savedWatermarkRotate !== undefined) localStorage.setItem('savedWatermarkRotate', d.savedWatermarkRotate);
+            if (d.savedLeftMargin !== undefined) localStorage.setItem('savedLeftMargin', d.savedLeftMargin);
+            if (d.savedRightMargin !== undefined) localStorage.setItem('savedRightMargin', d.savedRightMargin);
+            if (d.savedLineHeight !== undefined) localStorage.setItem('savedLineHeight', d.savedLineHeight);
+
+            isLoadingNiyuktiData = true;
+            if (d.savedNiyuktiSubType !== undefined) document.getElementById('selectNiyuktiSubType').value = d.savedNiyuktiSubType;
+            if (d.savedTitle !== undefined) document.getElementById('inputTitle').value = d.savedTitle;
+            if (d.savedAddress !== undefined) document.getElementById('inputAddressPara').value = d.savedAddress;
+            if (d.savedPara !== undefined) document.getElementById('inputPara').value = d.savedPara;
+            if (d.savedBhavdiyaText !== undefined) document.getElementById('inputBhavdiyaText').value = d.savedBhavdiyaText;
+            if (d.savedBhavdiyaAlign !== undefined) document.getElementById('selectBhavdiyaAlign').value = d.savedBhavdiyaAlign;
+            if (d.savedBhavdiyaFontSize !== undefined) document.getElementById('selectBhavdiyaFontSize').value = d.savedBhavdiyaFontSize;
+            if (d.savedBhavdiyaBold !== undefined) document.getElementById('selectBhavdiyaBold').value = d.savedBhavdiyaBold;
+            if (d.savedHeaderTop !== undefined) document.getElementById('selectHeaderTop').value = d.savedHeaderTop;
+            if (d.savedBottomMargin !== undefined) document.getElementById('selectBottomMargin').value = d.savedBottomMargin;
+            if (d.savedFontSize !== undefined) document.getElementById('selectFontSize').value = d.savedFontSize;
+            if (d.savedAlign !== undefined) document.getElementById('selectAlign').value = d.savedAlign;
+            if (d.savedWatermarkPos !== undefined) document.getElementById('selectWatermarkPos').value = d.savedWatermarkPos;
+            if (d.savedWatermarkText !== undefined) document.getElementById('inputWatermarkText').value = d.savedWatermarkText;
+            if (d.savedWatermarkFontSize !== undefined) document.getElementById('selectWatermarkFontSize').value = d.savedWatermarkFontSize;
+            if (d.savedWatermarkRotate !== undefined) document.getElementById('selectWatermarkRotate').value = d.savedWatermarkRotate;
+            if (d.savedLeftMargin !== undefined) document.getElementById('selectLeftMargin').value = d.savedLeftMargin;
+            if (d.savedRightMargin !== undefined) document.getElementById('selectRightMargin').value = d.savedRightMargin;
+            if (d.savedLineHeight !== undefined) document.getElementById('selectLineHeight').value = d.savedLineHeight;
+            isLoadingNiyuktiData = false;
+
+            saveCurrentNiyuktiSubDraft();
+            renderNiyuktiPreviewOnly();
+            updateSpacing();
+            updateWatermarkText();
+            alert('Folder se Niyukti data upload ho gaya hai!');
+        } else if (mode === 'satyapan' && app) {
+            if (Array.isArray(parsed.records)) {
+                localStorage.setItem(app.storageKey, JSON.stringify(parsed.records));
+                app.loadRecords();
+                if (parsed.records.length > 0) {
+                    app.loadRecord(parsed.records[0].id);
+                }
+            } else if (parsed.record) {
+                let records = JSON.parse(localStorage.getItem(app.storageKey) || '[]');
+                records.unshift(parsed.record);
+                localStorage.setItem(app.storageKey, JSON.stringify(records));
+                app.loadRecords();
+                app.loadRecord(parsed.record.id);
+            }
+            if (parsed.settings) {
+                localStorage.setItem(app.settingsKey, JSON.stringify(parsed.settings));
+                app.loadSettings();
+            }
+            alert('Folder se Satyapan data upload ho gaya hai!');
+        }
+    }
+
+    function saveNiyuktiToFolder() {
+        saveCurrentNiyuktiSubDraft();
+        const data = {
+            savedNiyuktiSubType: document.getElementById('selectNiyuktiSubType').value,
+            subTemplates: getNiyuktiDraftStore(),
+            savedTitle: document.getElementById('inputTitle').value,
+            savedAddress: document.getElementById('inputAddressPara').value,
+            savedPara: document.getElementById('inputPara').value,
+            savedBhavdiyaText: document.getElementById('inputBhavdiyaText').value,
+            savedBhavdiyaAlign: document.getElementById('selectBhavdiyaAlign').value,
+            savedBhavdiyaFontSize: document.getElementById('selectBhavdiyaFontSize').value,
+            savedBhavdiyaBold: document.getElementById('selectBhavdiyaBold').value,
+            savedHeaderTop: document.getElementById('selectHeaderTop').value,
+            savedBottomMargin: document.getElementById('selectBottomMargin').value,
+            savedFontSize: document.getElementById('selectFontSize').value,
+            savedAlign: document.getElementById('selectAlign').value,
+            savedWatermarkPos: document.getElementById('selectWatermarkPos').value,
+            savedWatermarkText: document.getElementById('inputWatermarkText').value,
+            savedWatermarkFontSize: document.getElementById('selectWatermarkFontSize').value,
+            savedWatermarkRotate: document.getElementById('selectWatermarkRotate').value,
+            savedLeftMargin: document.getElementById('selectLeftMargin').value,
+            savedRightMargin: document.getElementById('selectRightMargin').value,
+            savedLineHeight: document.getElementById('selectLineHeight').value
+        };
+        saveJsonToFolder('niyukti_data.json', data);
+    }
+
+    async function uploadNiyuktiFromFolder() {
+        const text = await pickJsonFromFolder('niyuktiFolderInput');
+        if (text) {
+            applyUploadedFolderData('niyukti', text);
+        }
+    }
+
     class LetterApp {
         constructor() {
             this.storageKey = 'school_employee_verification_records_v7';
@@ -627,6 +991,36 @@
             this.setDefaultValues();
             this.loadRecords();
             this.updatePreview();
+        }
+
+        saveToFolder() {
+            const records = JSON.parse(localStorage.getItem(this.storageKey) || '[]');
+            const settings = JSON.parse(localStorage.getItem(this.settingsKey) || '{}');
+            const currentRecord = {
+                id: Date.now(),
+                targetSchool: document.getElementById('targetSchool')?.value || '',
+                targetAddress: document.getElementById('targetAddress')?.value || '',
+                letterSubject: document.getElementById('letterSubject')?.value || '',
+                mahodayText: document.getElementById('mahodayText')?.value || '',
+                empName: document.getElementById('empName')?.value || '',
+                fatherName: document.getElementById('fatherName')?.value || '',
+                designation: document.getElementById('designation')?.value || '',
+                examName: document.getElementById('examName')?.value || '',
+                rollNumber: document.getElementById('rollNumber')?.value || '',
+                examYear: document.getElementById('examYear')?.value || '',
+                atahText: document.getElementById('atahText')?.value || '',
+                enclosedDocs: document.getElementById('enclosedDocs')?.value ?? '',
+                signText: document.getElementById('signText')?.value ?? '',
+                signTitle: document.getElementById('signTitle')?.value ?? ''
+            };
+            saveJsonToFolder('satyapan_records.json', { records, settings, currentRecord });
+        }
+
+        async uploadFromFolder() {
+            const text = await pickJsonFromFolder('satyapanFolderInput');
+            if (text) {
+                applyUploadedFolderData('satyapan', text);
+            }
         }
 
         loadSettings() {
@@ -677,13 +1071,13 @@
             if (document.getElementById('atahText') && !document.getElementById('atahText').value) {
                 document.getElementById('atahText').value = 'अतः आपसे सादर अनुरोध है कि उपर्युक्त विवरण एवं संलग्न अंक-पत्र / प्रमाण-पत्र की छायाप्रति का आपके संस्थान के मूल अभिलेख/रोल रजिस्टर से मिलान एवं सत्यापन करके, सत्यापन रिपोर्ट इस कार्यालय को यथाशीघ्र भिजवाने की कृपा करें।';
             }
-            if (document.getElementById('enclosedDocs') && !document.getElementById('enclosedDocs').value) {
+            if (document.getElementById('enclosedDocs') && document.getElementById('enclosedDocs').value === '') {
                 document.getElementById('enclosedDocs').value = '1. यथोक्त अंक-पत्र / प्रमाण-पत्र की छायाप्रति';
             }
-            if (document.getElementById('signText') && !document.getElementById('signText').value) {
+            if (document.getElementById('signText') && document.getElementById('signText').value === '') {
                 document.getElementById('signText').value = 'हस्ताक्षर एवं सील';
             }
-            if (document.getElementById('signTitle') && !document.getElementById('signTitle').value) {
+            if (document.getElementById('signTitle') && document.getElementById('signTitle').value === '') {
                 document.getElementById('signTitle').value = 'प्राचार्य / प्रधानाध्यापक / विभागाध्यक्ष';
             }
         }
@@ -766,6 +1160,11 @@
                 return val ? val : fallback;
             };
 
+            const getExactVal = (id) => {
+                const el = document.getElementById(id);
+                return el ? el.value : '';
+            };
+
             if(document.getElementById('prev-targetSchool')) document.getElementById('prev-targetSchool').innerText = getVal('targetSchool', '[परीक्षा नियंत्रक / कुलसचिव / प्रधानाध्यापक, संस्था का नाम]');
             if(document.getElementById('prev-targetAddress')) document.getElementById('prev-targetAddress').innerText = getVal('targetAddress', '[संस्था का पूरा पता एवं शहर]');
             if(document.getElementById('prev-letterSubject')) document.getElementById('prev-letterSubject').innerText = getVal('letterSubject', 'नव-नियुक्त कर्मचारी के अंक-पत्र / प्रमाण-पत्र सत्यापन बाबत।');
@@ -777,9 +1176,9 @@
             if(document.getElementById('prev-rollNumber')) document.getElementById('prev-rollNumber').innerText = getVal('rollNumber', '[अनुक्रमांक / रोल नंबर]');
             if(document.getElementById('prev-examYear')) document.getElementById('prev-examYear').innerText = getVal('examYear', '[वर्ष / सत्र]');
             if(document.getElementById('prev-atahText')) document.getElementById('prev-atahText').innerText = getVal('atahText', 'अतः आपसे सादर अनुरोध है कि...');
-            if(document.getElementById('prev-enclosedDocs')) document.getElementById('prev-enclosedDocs').innerText = getVal('enclosedDocs', '1. यथोक्त अंक-पत्र / प्रमाण-पत्र की छायाप्रति');
-            if(document.getElementById('prev-signText')) document.getElementById('prev-signText').innerText = getVal('signText', 'हस्ताक्षर एवं सील');
-            if(document.getElementById('prev-signTitle')) document.getElementById('prev-signTitle').innerText = getVal('signTitle', 'प्राचार्य / प्रधानाध्यापक / विभागाध्यक्ष');
+            if(document.getElementById('prev-enclosedDocs')) document.getElementById('prev-enclosedDocs').innerText = getExactVal('enclosedDocs');
+            if(document.getElementById('prev-signText')) document.getElementById('prev-signText').innerText = getExactVal('signText');
+            if(document.getElementById('prev-signTitle')) document.getElementById('prev-signTitle').innerText = getExactVal('signTitle');
         }
 
         saveRecord() {
@@ -796,9 +1195,9 @@
                 rollNumber: document.getElementById('rollNumber')?.value || '',
                 examYear: document.getElementById('examYear')?.value || '',
                 atahText: document.getElementById('atahText')?.value || '',
-                enclosedDocs: document.getElementById('enclosedDocs')?.value || '',
-                signText: document.getElementById('signText')?.value || '',
-                signTitle: document.getElementById('signTitle')?.value || ''
+                enclosedDocs: document.getElementById('enclosedDocs')?.value ?? '',
+                signText: document.getElementById('signText')?.value ?? '',
+                signTitle: document.getElementById('signTitle')?.value ?? ''
             };
 
             let records = JSON.parse(localStorage.getItem(this.storageKey) || '[]');
@@ -855,9 +1254,9 @@
             if(document.getElementById('rollNumber')) document.getElementById('rollNumber').value = rec.rollNumber || '';
             if(document.getElementById('examYear')) document.getElementById('examYear').value = rec.examYear || '';
             if(document.getElementById('atahText')) document.getElementById('atahText').value = rec.atahText || '';
-            if(document.getElementById('enclosedDocs')) document.getElementById('enclosedDocs').value = rec.enclosedDocs || '';
-            if(document.getElementById('signText')) document.getElementById('signText').value = rec.signText || '';
-            if(document.getElementById('signTitle')) document.getElementById('signTitle').value = rec.signTitle || '';
+            if(document.getElementById('enclosedDocs')) document.getElementById('enclosedDocs').value = rec.enclosedDocs ?? '';
+            if(document.getElementById('signText')) document.getElementById('signText').value = rec.signText ?? '';
+            if(document.getElementById('signTitle')) document.getElementById('signTitle').value = rec.signTitle ?? '';
 
             this.updatePreview();
         }
@@ -876,8 +1275,8 @@
 
     let app;
     function initApp() {
+        loadSavedData(); // Niyukti localstorage loader pehle chalayein taaki data stable rahe
         app = new LetterApp();
-        loadSavedData(); // Niyukti localstorage loader
     }
 
     // Module Switcher Functionality
@@ -893,11 +1292,37 @@
             satyapanTab.style.display = 'none';
             niyuktiPreview.style.display = 'block';
             satyapanPreview.style.display = 'none';
+            renderNiyuktiPreviewOnly();
         } else {
             niyuktiTab.style.display = 'none';
             satyapanTab.style.display = 'block';
             niyuktiPreview.style.display = 'none';
             satyapanPreview.style.display = 'block';
+            if (app) app.updatePreview();
+        }
+    }
+
+    function updateWatermarkText() {
+        const inputEl = document.getElementById('inputWatermarkText');
+        const spanEl = document.getElementById('watermarkTextSpan');
+        const imgEl = document.getElementById('watermarkImgEl');
+        const sizeEl = document.getElementById('selectWatermarkFontSize');
+        const rotateEl = document.getElementById('selectWatermarkRotate');
+        if (!inputEl || !spanEl) return;
+
+        const val = inputEl.value.trim();
+        const hasText = val !== '';
+
+        spanEl.innerText = val;
+        spanEl.style.display = hasText ? 'block' : 'none';
+        if (imgEl) {
+            imgEl.style.display = hasText ? 'none' : 'block';
+        }
+        if (sizeEl) {
+            spanEl.style.fontSize = sizeEl.value;
+        }
+        if (rotateEl) {
+            spanEl.style.transform = `rotate(${rotateEl.value})`;
         }
     }
 
@@ -914,7 +1339,7 @@
         }
     }
 
-    function updateLetter() {
+    function renderNiyuktiPreviewOnly() {
         let titleText = document.getElementById('inputTitle').value;
         document.getElementById('prevTitleBox').innerText = titleText;
         document.getElementById('prevTitleBox').style.display = titleText.trim() === "" ? "none" : "inline";
@@ -927,6 +1352,11 @@
 
         let bhavdiyaText = document.getElementById('inputBhavdiyaText').value;
         document.getElementById('bhavdiyaTextLine').innerText = bhavdiyaText;
+    }
+
+    function updateLetter() {
+        renderNiyuktiPreviewOnly();
+        saveCurrentNiyuktiSubDraft();
     }
 
     function updateSpacing() {
@@ -971,10 +1401,15 @@
     }
 
     function saveDataPermanently() {
-        localStorage.setItem('savedTitle', document.getElementById('inputTitle').value);
-        localStorage.setItem('savedAddress', document.getElementById('inputAddressPara').value);
-        localStorage.setItem('savedPara', document.getElementById('inputPara').value);
-        localStorage.setItem('savedBhavdiyaText', document.getElementById('inputBhavdiyaText').value);
+        saveCurrentNiyuktiSubDraft();
+        const store = getNiyuktiDraftStore();
+        const niyuktiDraft = resolveSubTypeDraft('niyukti_patra', store);
+
+        localStorage.setItem('savedNiyuktiSubType', document.getElementById('selectNiyuktiSubType').value);
+        localStorage.setItem('savedTitle', niyuktiDraft.title);
+        localStorage.setItem('savedAddress', niyuktiDraft.address);
+        localStorage.setItem('savedPara', niyuktiDraft.para);
+        localStorage.setItem('savedBhavdiyaText', niyuktiDraft.bhavdiya);
         localStorage.setItem('savedBhavdiyaAlign', document.getElementById('selectBhavdiyaAlign').value);
         localStorage.setItem('savedBhavdiyaFontSize', document.getElementById('selectBhavdiyaFontSize').value);
         localStorage.setItem('savedBhavdiyaBold', document.getElementById('selectBhavdiyaBold').value);
@@ -983,6 +1418,9 @@
         localStorage.setItem('savedFontSize', document.getElementById('selectFontSize').value);
         localStorage.setItem('savedAlign', document.getElementById('selectAlign').value);
         localStorage.setItem('savedWatermarkPos', document.getElementById('selectWatermarkPos').value);
+        localStorage.setItem('savedWatermarkText', document.getElementById('inputWatermarkText').value);
+        localStorage.setItem('savedWatermarkFontSize', document.getElementById('selectWatermarkFontSize').value);
+        localStorage.setItem('savedWatermarkRotate', document.getElementById('selectWatermarkRotate').value);
         localStorage.setItem('savedLeftMargin', document.getElementById('selectLeftMargin').value);
         localStorage.setItem('savedRightMargin', document.getElementById('selectRightMargin').value);
         localStorage.setItem('savedLineHeight', document.getElementById('selectLineHeight').value);
@@ -991,26 +1429,52 @@
     }
 
     function loadSavedData() {
-        if (localStorage.getItem('savedAddress') !== null) {
-            document.getElementById('inputTitle').value = localStorage.getItem('savedTitle') || "नियुक्ति - पत्र";
-            document.getElementById('inputAddressPara').value = localStorage.getItem('savedAddress');
-            document.getElementById('inputPara').value = localStorage.getItem('savedPara');
-            if(localStorage.getItem('savedBhavdiyaText')) document.getElementById('inputBhavdiyaText').value = localStorage.getItem('savedBhavdiyaText');
-            if(localStorage.getItem('savedBhavdiyaAlign')) document.getElementById('selectBhavdiyaAlign').value = localStorage.getItem('savedBhavdiyaAlign');
-            if(localStorage.getItem('savedBhavdiyaFontSize')) document.getElementById('selectBhavdiyaFontSize').value = localStorage.getItem('savedBhavdiyaFontSize');
-            if(localStorage.getItem('savedBhavdiyaBold')) document.getElementById('selectBhavdiyaBold').value = localStorage.getItem('savedBhavdiyaBold');
-            document.getElementById('selectHeaderTop').value = localStorage.getItem('savedHeaderTop') || "1.5in";
-            document.getElementById('selectBottomMargin').value = localStorage.getItem('savedBottomMargin') || "20mm";
-            document.getElementById('selectFontSize').value = localStorage.getItem('savedFontSize') || "16px";
-            document.getElementById('selectAlign').value = localStorage.getItem('savedAlign') || "justify";
-            document.getElementById('selectWatermarkPos').value = localStorage.getItem('savedWatermarkPos') || "2.0in";
-            document.getElementById('selectLeftMargin').value = localStorage.getItem('savedLeftMargin') || "0.5in";
-            document.getElementById('selectRightMargin').value = localStorage.getItem('savedRightMargin') || "0.5in";
-            document.getElementById('selectLineHeight').value = localStorage.getItem('savedLineHeight') || "1.8";
-            
-            updateLetter();
-            updateSpacing();
+        isLoadingNiyuktiData = true;
+        const savedSubType = localStorage.getItem('savedNiyuktiSubType') || 'niyukti_patra';
+        document.getElementById('selectNiyuktiSubType').value = savedSubType;
+
+        const store = getNiyuktiDraftStore();
+        const savedPara = localStorage.getItem('savedPara');
+        const savedTitle = localStorage.getItem('savedTitle');
+        const savedAddress = localStorage.getItem('savedAddress');
+        const savedBhavdiya = localStorage.getItem('savedBhavdiyaText');
+
+        if (!store.niyukti_patra && (savedAddress !== null || savedPara !== null || savedTitle !== null || savedBhavdiya !== null)) {
+            store.niyukti_patra = {
+                title: savedTitle || NIYUKTI_TEMPLATES.niyukti_patra.title,
+                address: savedAddress || NIYUKTI_TEMPLATES.niyukti_patra.address,
+                para: (savedPara && savedPara.trim() !== '') ? savedPara : NIYUKTI_DEFAULT_PARA,
+                bhavdiya: normalizeBhavdiyaBySubType('niyukti_patra', savedBhavdiya)
+            };
+            localStorage.setItem('niyukti_sub_templates_v1', JSON.stringify(store));
         }
+
+        const activeDraft = resolveSubTypeDraft(savedSubType, store);
+
+        document.getElementById('inputTitle').value = activeDraft.title;
+        document.getElementById('inputAddressPara').value = activeDraft.address;
+        document.getElementById('inputPara').value = activeDraft.para;
+        document.getElementById('inputBhavdiyaText').value = activeDraft.bhavdiya;
+
+        if(localStorage.getItem('savedBhavdiyaAlign')) document.getElementById('selectBhavdiyaAlign').value = localStorage.getItem('savedBhavdiyaAlign');
+        if(localStorage.getItem('savedBhavdiyaFontSize')) document.getElementById('selectBhavdiyaFontSize').value = localStorage.getItem('savedBhavdiyaFontSize');
+        if(localStorage.getItem('savedBhavdiyaBold')) document.getElementById('selectBhavdiyaBold').value = localStorage.getItem('savedBhavdiyaBold');
+        document.getElementById('selectHeaderTop').value = localStorage.getItem('savedHeaderTop') || "1.5in";
+        document.getElementById('selectBottomMargin').value = localStorage.getItem('savedBottomMargin') || "20mm";
+        document.getElementById('selectFontSize').value = localStorage.getItem('savedFontSize') || "16px";
+        document.getElementById('selectAlign').value = localStorage.getItem('savedAlign') || "justify";
+        document.getElementById('selectWatermarkPos').value = localStorage.getItem('savedWatermarkPos') || "2.0in";
+        if(localStorage.getItem('savedWatermarkText') !== null) document.getElementById('inputWatermarkText').value = localStorage.getItem('savedWatermarkText');
+        if(localStorage.getItem('savedWatermarkFontSize')) document.getElementById('selectWatermarkFontSize').value = localStorage.getItem('savedWatermarkFontSize');
+        if(localStorage.getItem('savedWatermarkRotate')) document.getElementById('selectWatermarkRotate').value = localStorage.getItem('savedWatermarkRotate');
+        document.getElementById('selectLeftMargin').value = localStorage.getItem('savedLeftMargin') || "0.5in";
+        document.getElementById('selectRightMargin').value = localStorage.getItem('savedRightMargin') || "0.5in";
+        document.getElementById('selectLineHeight').value = localStorage.getItem('savedLineHeight') || "1.8";
+
+        isLoadingNiyuktiData = false;
+        renderNiyuktiPreviewOnly();
+        updateSpacing();
+        updateWatermarkText();
     }
 </script>
 
