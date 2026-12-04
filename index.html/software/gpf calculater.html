@@ -350,28 +350,41 @@ button:active {
 
 /* ─── APP 2 STYLES ─── */
 #viewApp2 {
-    font-family: 'Segoe UI', Tahoma, Geneva, Areal, sans-serif;
-    background-color: #f1f5f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Arial, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
     padding: 16px;
     width: 100%;
     margin-top: 25px;
-    background: #ffffff;
     border: 2px solid #d81b60;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    min-height: 100vh;
+}
+
+#viewApp2, #viewApp2 label, #viewApp2 p, #viewApp2 span, #viewApp2 h1, #viewApp2 h2, #viewApp2 td, #viewApp2 input, #viewApp2 select {
+    color: #000000;
+}
+
+#viewApp2 #lblTakenLoan {
+    color: #b91c1c !important;
+    font-weight: 800 !important;
+}
+
+#viewApp2 #lblClosingBalance {
+    color: #15803d !important;
+    font-weight: 800 !important;
 }
 
 #viewApp2 table th, #viewApp2 table td {
     font-size: 12px;
     padding: 5px 8px;
     text-align: center;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #000000;
 }
 
 #viewApp2 thead th {
     background-color: #1e3a8a;
-    color: white;
+    color: #ffffff;
     position: sticky;
     top: 0;
     z-index: 10;
@@ -381,6 +394,7 @@ button:active {
     background-color: #e2e8f0;
     font-weight: bold;
     font-size: 12px;
+    color: #000000;
 }
 
 #viewApp2 input[type="number"], #viewApp2 input[type="text"], #viewApp2 select {
@@ -395,6 +409,10 @@ button:active {
 #viewApp2 input[type="number"]:focus, #viewApp2 input[type="text"]:focus, #viewApp2 select:focus {
     background-color: #eff6ff;
     border-bottom: 1px dashed #2563eb;
+}
+
+.print-only-box {
+    display: none;
 }
 
 /* LOCAL STORAGE DISPLAY TABLE STYLES */
@@ -447,20 +465,182 @@ button:active {
     .table-wrapper { overflow-x: visible; }
 }
 
+@page {
+    size: A4 portrait;
+    margin: 4mm 6mm;
+}
+
 @media print {
+    html, body {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
     .no-print, .global-switcher-bar {
         display: none !important;
     }
-    body {
+    #viewApp2 {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
         padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    #viewApp2 > div {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+    }
+    #viewApp2, #viewApp2 label, #viewApp2 p, #viewApp2 span, #viewApp2 h1, #viewApp2 h2, #viewApp2 td, #viewApp2 input, #viewApp2 select {
+        color: #000000 !important;
+    }
+    #viewApp2 .border-b.pb-3.mb-3 {
+        padding-bottom: 2px !important;
+        margin-bottom: 3px !important;
+        border-color: #000000 !important;
+    }
+    #viewApp2 h1 {
+        font-size: 16px !important;
+        line-height: 1.2 !important;
+    }
+    #viewApp2 h2 {
+        font-size: 13px !important;
+        line-height: 1.2 !important;
+    }
+    #viewApp2 .grid.bg-slate-50 {
+        padding: 3px 6px !important;
+        margin-bottom: 3px !important;
+        gap: 6px !important;
+        background: #ffffff !important;
+        border-color: #000000 !important;
+    }
+    #viewApp2 .grid.bg-slate-50 > div {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+    }
+    #viewApp2 .grid.bg-slate-50 > div label {
+        margin-bottom: 0 !important;
+        white-space: nowrap !important;
+        font-size: 12px !important;
+    }
+    #viewApp2 .grid.bg-slate-50 > div input {
+        width: auto !important;
+        flex: 0 1 auto !important;
+        text-align: left !important;
+        border: none !important;
+        padding: 0 2px !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        background: #ffffff !important;
+    }
+    #viewApp2 .opening-bar-row {
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 8px !important;
+        margin-bottom: 3px !important;
+    }
+    #viewApp2 .print-only-box {
+        display: flex !important;
+        padding: 2px 8px !important;
+        background: #ffffff !important;
+        border: 1px solid #000000 !important;
+        font-size: 11.5px !important;
+        line-height: 1.25 !important;
+    }
+    #viewApp2 .opening-bar-row > div:last-child {
+        padding: 2px 8px !important;
+        background: #ffffff !important;
+        border-color: #000000 !important;
+        white-space: nowrap !important;
+    }
+    #viewApp2 .overflow-x-auto.mb-3 {
+        margin-bottom: 4px !important;
+        overflow: visible !important;
+    }
+    #viewApp2 table {
+        width: 100% !important;
+        border-collapse: collapse !important;
     }
     #viewApp2 table th {
-        color: #000000 !important;
-        background-color: #e2e8f0 !important;
+        font-size: 13px !important;
+        padding: 8px 6px !important;
+        line-height: 1.25 !important;
         border: 1px solid #000000 !important;
+        color: #000000 !important;
+        background-color: #e5e7eb !important;
         font-weight: bold !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        position: static !important;
+    }
+    #viewApp2 table td,
+    #viewApp2 table td input {
+        font-size: 13.5px !important;
+        padding: 8.5px 6px !important;
+        line-height: 1.3 !important;
+        border: 1px solid #000000 !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+    }
+    #viewApp2 table td input {
+        padding: 0 2px !important;
+        border: none !important;
+        height: auto !important;
+        font-weight: 600 !important;
+    }
+    #viewApp2 tfoot td {
+        font-size: 13.5px !important;
+        padding: 8.5px 6px !important;
+        line-height: 1.3 !important;
+        background-color: #f3f4f6 !important;
+        color: #000000 !important;
+        font-weight: bold !important;
+        border: 1px solid #000000 !important;
+    }
+    #viewApp2 .flex.flex-col.md\:flex-row {
+        flex-direction: row !important;
+        gap: 8px !important;
+        margin-bottom: 0 !important;
+        align-items: stretch !important;
+    }
+    #viewApp2 .flex.flex-col.md\:flex-row > div {
+        width: 50% !important;
+        padding: 4px 8px !important;
+        background: #ffffff !important;
+        border-color: #000000 !important;
+    }
+    #viewApp2 .flex.flex-col.md\:flex-row p {
+        padding-top: 2px !important;
+        padding-bottom: 2px !important;
+        margin: 0 !important;
+        font-size: 12px !important;
+        line-height: 1.25 !important;
+        border-color: #000000 !important;
+    }
+    #viewApp2 .bg-emerald-100 {
+        background: #ffffff !important;
+        border-color: #000000 !important;
+    }
+    #viewApp2 #lblTakenLoan {
+        color: #b91c1c !important;
+        font-weight: 800 !important;
+    }
+    #viewApp2 #lblClosingBalance {
+        color: #15803d !important;
+        font-weight: 800 !important;
     }
 }
 </style>
@@ -715,22 +895,22 @@ button:active {
         
         <!-- School / Office Header -->
         <div class="text-center border-b pb-3 mb-3">
-            <h1 class="text-lg font-bold text-blue-900">Gpf Portal Skic</h1>
-            <h2 class="text-sm font-semibold text-slate-700">सामान्य भविष्य निधि (GPF) वार्षिक लेखा विवरण</h2>
+            <h1 class="text-lg font-bold">Gpf Portal Skic</h1>
+            <h2 class="text-sm font-semibold">सामान्य भविष्य निधि (GPF) वार्षिक लेखा विवरण</h2>
         </div>
 
         <!-- Employee Info Form -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200 mb-3 text-xs">
             <div>
-                <label class="block font-bold text-slate-600 mb-0.5">खाता संख्या:</label>
+                <label class="block font-bold mb-0.5">खाता संख्या:</label>
                 <input type="text" id="accNo" value="यहाँ खाता भरें" class="bg-white border rounded p-1 text-left font-semibold">
             </div>
             <div>
-                <label class="block font-bold text-slate-600 mb-0.5">कर्मचारी का नाम:</label>
+                <label class="block font-bold mb-0.5">कर्मचारी का नाम:</label>
                 <input type="text" id="empName" value="यहाँ नाम भरें" class="bg-white border rounded p-1 text-left font-semibold">
             </div>
             <div>
-                <label class="block font-bold text-slate-600 mb-0.5">पद:</label>
+                <label class="block font-bold mb-0.5">पद:</label>
                 <input type="text" id="empDesig" value="यहाँ पद भरें" class="bg-white border rounded p-1 text-left font-semibold">
             </div>
         </div>
@@ -739,11 +919,11 @@ button:active {
         <div class="bg-blue-50 p-3 rounded-lg border border-blue-200 mb-3 no-print space-y-2">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center text-xs">
                 <div>
-                    <label class="block font-bold text-blue-900 mb-0.5">लेखा वर्ष (Start Year):</label>
+                    <label class="block font-bold mb-0.5">लेखा वर्ष (Start Year):</label>
                     <input type="number" id="baseYear" value="2026" class="bg-white border rounded p-1 text-center font-semibold" onchange="updateMonthsAndCalculate()">
                 </div>
                 <div>
-                    <label class="block font-bold text-blue-900 mb-0.5">ब्याज अवधि (चक्र):</label>
+                    <label class="block font-bold mb-0.5">ब्याज अवधि (चक्र):</label>
                     <select id="interestPeriod" class="bg-white border rounded p-1 text-center font-semibold" onchange="onPeriodChange()">
                         <option value="12">वार्षिक (1 वर्ष - 1 दर)</option>
                         <option value="6">अर्धवार्षिक (6-6 माह - 2 दरें)</option>
@@ -752,23 +932,26 @@ button:active {
                     </select>
                 </div>
                 <div id="singleRateDiv">
-                    <label class="block font-bold text-blue-900 mb-0.5">ब्याज दर (%): (उदा. 7.1 या 11)</label>
+                    <label class="block font-bold mb-0.5">ब्याज दर (%): (उदा. 7.1 या 11)</label>
                     <input type="number" id="interestRate" value="7.1" step="0.1" class="bg-white border rounded p-1 text-center font-semibold" onchange="calculateGPF_App2()">
                 </div>
             </div>
 
             <!-- Dynamic Interest Rates Container -->
             <div id="multiRatesContainer" class="hidden border-t border-blue-200 pt-2 mt-1">
-                <label class="block font-bold text-blue-900 mb-1 text-xs">विभिन्न अवधियों के लिए अलग-अलग ब्याज दर (%):</label>
+                <label class="block font-bold mb-1 text-xs">विभिन्न अवधियों के लिए अलग-अलग ब्याज दर (%):</label>
                 <div id="ratesInputsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2"></div>
             </div>
         </div>
 
         <!-- Opening Balance Bar -->
-        <div class="flex justify-end mb-2">
+        <div class="flex justify-end mb-2 opening-bar-row">
+            <div id="printInterestRateBox" class="print-only-box bg-slate-50 border border-slate-300 rounded px-3 py-1.5 items-center gap-1.5 text-xs">
+                <span id="printInterestRateText" class="font-bold">ब्याज दर (वार्षिक): 7.1%</span>
+            </div>
             <div class="bg-slate-50 border border-slate-300 rounded px-3 py-1.5 flex items-center gap-2 text-sm">
-                <span class="font-extrabold text-slate-800">प्रारंभिक अवशेष (मार्च):</span>
-                <input type="number" id="openingBal" value="100" class="w-32 bg-white border rounded p-1 text-right font-extrabold text-blue-900 text-base" onchange="calculateGPF_App2()">
+                <span class="font-extrabold">प्रारंभिक अवशेष (मार्च):</span>
+                <input type="number" id="openingBal" value="100" class="w-32 bg-white border rounded p-1 text-right font-extrabold text-base" onchange="calculateGPF_App2()">
             </div>
         </div>
 
@@ -792,51 +975,51 @@ button:active {
                         <td class="text-left font-bold">योग:</td>
                         <td id="footSub" class="text-right">0.00</td>
                         <td id="footBonus" class="text-right">0.00</td>
-                        <td id="footLoan" class="text-right text-blue-900">0.00</td>
-                        <td id="footTotalAdd" class="text-right text-blue-900">0.00</td>
-                        <td id="footTemp" class="text-right font-extrabold text-red-700">0.00</td>
-                        <td id="footSumOfBalances" class="text-right text-emerald-800">0.00</td>
+                        <td id="footLoan" class="text-right">0.00</td>
+                        <td id="footTotalAdd" class="text-right">0.00</td>
+                        <td id="footTemp" class="text-right font-extrabold">0.00</td>
+                        <td id="footSumOfBalances" class="text-right">0.00</td>
                     </tr>
                 </tfoot>
             </table>
         </div>
-
+</br>
         <!-- Calculations & Summary Section -->
         <div class="flex flex-col md:flex-row justify-between items-start gap-3 mb-3">
             <!-- Left: Ledger Balance Input & Tally Result -->
             <div class="bg-slate-50 p-3 rounded-lg border border-slate-300 w-full md:w-1/2 text-xs space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                    <label for="app2LedgerBal" class="font-bold text-slate-700">लेजर का बैलेंस (Ledger Balance):</label>
-                    <input type="number" id="app2LedgerBal" placeholder="लेजर बैलेंस भरें" oninput="updateApp2LedgerTally()" class="w-40 bg-white border border-slate-400 rounded p-1.5 text-right font-bold text-slate-900">
+                    <label for="app2LedgerBal" class="font-bold">लेजर का बैलेंस (Ledger Balance):</label>
+                    <input type="number" id="app2LedgerBal" placeholder="लेजर बैलेंस भरें" oninput="updateApp2LedgerTally()" class="w-40 bg-white border border-slate-400 rounded p-1.5 text-right font-bold">
                 </div>
-                <div id="app2LedgerTallyMsg" class="font-bold text-sm pt-1 text-slate-600"></div>
+                <div id="app2LedgerTallyMsg" class="font-bold text-sm pt-1"></div>
             </div>
 
             <!-- Right: Summary -->
             <div class="bg-blue-50 p-3 rounded-lg border border-blue-200 w-full md:w-1/2 text-xs space-y-1.5">
                 <p class="flex justify-between py-1 border-b border-blue-200">
-                    <span class="font-semibold text-slate-700">प्रारंभिक अवशेष :</span> 
-                    <span id="lblOpening" class="font-bold text-blue-600 text-sm">147326</span>
+                    <span class="font-semibold">प्रारंभिक अवशेष :</span> 
+                    <span id="lblOpening" class="font-bold text-sm">147326</span>
                 </p>
                 <p class="flex justify-between py-1 border-b border-blue-200">
-                    <span class="font-semibold text-slate-700">कटौती का कुल योग:</span> 
-                    <span id="lblTotalSub" class="font-bold text-blue-600">0</span>
+                    <span class="font-semibold">कटौती का कुल योग: </span> 
+                    <span id="lblTotalSub" class="font-bold">0</span>
                 </p>
                 <p class="flex justify-between py-1 border-b border-blue-200">
-                    <span class="font-semibold text-slate-700">वार्षिक ब्याज:</span>
-                    <span id="lblInterest" class="font-bold text-green-600">0</span>
+                    <span class="font-semibold">वार्षिक ब्याज: </span>
+                    <span id="lblInterest" class="font-bold">0</span>
                 </p>
                 <p class="flex justify-between py-1 border-b border-blue-200">
-                    <span class="font-semibold text-slate-700">सम्पूर्ण योग:</span> 
-                    <span id="lblGrandTotal" class="font-bold text-blue-600">0</span>
+                    <span class="font-semibold">सम्पूर्ण योग:</span> 
+                    <span id="lblGrandTotal" class="font-bold">0</span>
                 </p>
                 <p class="flex justify-between py-1 border-b border-blue-200 items-center">
-                    <span class="font-semibold text-slate-700">सत्र दौरान लिया गया ऋण:</span> 
-                    <span id="lblTakenLoan" class="font-bold font-extrabold text-red-700 text-sm">0</span>
+                    <span class="font-semibold">सत्र दौरान लिया गया ऋण:</span> 
+                    <span id="lblTakenLoan" class="font-extrabold text-sm" style="color:#b91c1c;">0</span>
                 </p>
                 <p class="flex justify-between py-1.5 bg-emerald-100 px-2 rounded mt-1 border border-emerald-200">
-                    <span class="font-bold text-emerald-900">अंतिम अवशेष :</span> 
-                    <span id="lblClosingBalance" class="font-bold text-emerald-600 text-sm">0</span>
+                    <span class="font-bold">अंतिम अवशेष : </span> 
+                    <span id="lblClosingBalance" class="font-extrabold text-sm" style="color:#15803d;">0</span>
                 </p>
             </div>
         </div>
@@ -943,6 +1126,11 @@ const interestRateMaster = {
 
 function v(id){ return Number(document.getElementById(id).value)||0; }
 
+function roundSchoolRupee(num) {
+    let val = Number(num) || 0;
+    return Math.round(val + 1e-9);
+}
+
 function fill(start,end){
     for(let i=start;i<=end;i++){
         let el = document.getElementById("t"+i);
@@ -1047,18 +1235,20 @@ function calc(){
     let grand=0; for(let i=53;i<=64;i++){ grand += v("t"+i); }
     document.getElementById("t65").value=grand;
 
-    let totalInterest = 0;
-    if(v("t67")>0){ totalInterest += Math.round(((v("t53") + v("t54") + v("t55")) * v("t67")) / 100 / 12); }
-    if(v("t68")>0){ totalInterest += Math.round(((v("t56") + v("t57") + v("t58")) * v("t68")) / 100 / 12); }
-    if(v("t69")>0){ totalInterest += Math.round(((v("t59") + v("t60") + v("t61")) * v("t69")) / 100 / 12); }
-    if(v("t70")>0){ totalInterest += Math.round(((v("t62") + v("t63") + v("t64")) * v("t70")) / 100 / 12); }
-    if(v("t71")>0){ totalInterest += Math.round(((v("t53") + v("t54") + v("t55") + v("t56")) * v("t71")) / 100 / 12); }
-    if(v("t72")>0){ totalInterest += Math.round(((v("t57") + v("t58") + v("t59") + v("t60")) * v("t72")) / 100 / 12); }
-    if(v("t73")>0){ totalInterest += Math.round(((v("t61") + v("t62") + v("t63") + v("t64")) * v("t73")) / 100 / 12); }
+    let rawInterest = 0;
+    if(v("t67")>0){ rawInterest += ((v("t53") + v("t54") + v("t55")) * v("t67")) / 100 / 12; }
+    if(v("t68")>0){ rawInterest += ((v("t56") + v("t57") + v("t58")) * v("t68")) / 100 / 12; }
+    if(v("t69")>0){ rawInterest += ((v("t59") + v("t60") + v("t61")) * v("t69")) / 100 / 12; }
+    if(v("t70")>0){ rawInterest += ((v("t62") + v("t63") + v("t64")) * v("t70")) / 100 / 12; }
+    if(v("t71")>0){ rawInterest += ((v("t53") + v("t54") + v("t55") + v("t56")) * v("t71")) / 100 / 12; }
+    if(v("t72")>0){ rawInterest += ((v("t57") + v("t58") + v("t59") + v("t60")) * v("t72")) / 100 / 12; }
+    if(v("t73")>0){ rawInterest += ((v("t61") + v("t62") + v("t63") + v("t64")) * v("t73")) / 100 / 12; }
     if(v("t75")>0){
         let amt75 = v("t53") + v("t54") + v("t55") + v("t56") + v("t57") + v("t58") + v("t59") + v("t60") + v("t61") + v("t62") + v("t63") + v("t64");
-        totalInterest += Math.round((amt75 * v("t75")) / 100 / 12);
+        rawInterest += (amt75 * v("t75")) / 100 / 12;
     }
+
+    let totalInterest = roundSchoolRupee(rawInterest);
 
     document.getElementById("t74").value = totalInterest;
     document.getElementById("t76").value = v("t66");
@@ -1099,7 +1289,7 @@ if(el82) {
             try {
                 let solvedResult = Number(eval(rawVal));
                 if(!isNaN(solvedResult)) {
-                    this.value = Math.round(solvedResult); 
+                    this.value = roundSchoolRupee(solvedResult); 
                 }
             } catch(e) {
                 this.value = "";
@@ -1135,13 +1325,11 @@ async function fetchEmployeeTotals() {
 
         let allRecords = data.records;
 
-        // Set employee name from first record
         if (allRecords[0].empname) {
             empnameInput.value = allRecords[0].empname;
         }
 
-        // Calculate cumulative totals across all stored years from Google Sheet
-        let totalBF = Number(allRecords[0].t76) || 0; // First year BF
+        let totalBF = Number(allRecords[0].t76) || 0;
         let totalCurrent = 0;
         let totalInterest = 0;
         let totalLoan = 0;
@@ -1155,7 +1343,6 @@ async function fetchEmployeeTotals() {
         let overallTotal78 = totalBF + totalCurrent;
         let overallGrandTotal81 = overallTotal78 + totalInterest - totalLoan;
 
-        // Populate Column 7 (Total GPF boxes: t76 to t81)
         document.getElementById("t76").value = totalBF;
         document.getElementById("t77").value = totalCurrent;
         document.getElementById("t78").value = overallTotal78;
@@ -1679,7 +1866,7 @@ function onPeriodChange() {
             
             let div = document.createElement("div");
             div.innerHTML = `
-                <label class="block text-[10px] font-semibold text-slate-700 mb-0.5">${labelText}:</label>
+                <label class="block text-[10px] font-semibold mb-0.5">${labelText}:</label>
                 <input type="number" id="ratePart_${p}" value="7.1" step="0.1" class="bg-white border rounded p-1 text-center font-semibold rate-input" onchange="calculateGPF_App2()">
             `;
             grid.appendChild(div);
@@ -1713,7 +1900,7 @@ function renderLedgerRows() {
             <td><input type="number" value="${m.sub}" id="sub_${idx}" oninput="handleAutoFill('sub', ${idx})"></td>
             <td><input type="number" value="${m.bonus}" id="bonus_${idx}" oninput="calculateGPF_App2()"></td>
             <td><input type="number" value="${m.loan}" id="loan_${idx}" oninput="handleAutoFill('loan', ${idx})"></td>
-            <td id="rowTotal_${idx}" class="font-semibold text-right bg-slate-50 text-blue-900">0.00</td>
+            <td id="rowTotal_${idx}" class="font-semibold text-right bg-slate-50">0.00</td>
             <td><input type="number" value="${m.temp}" id="temp_${idx}" oninput="calculateGPF_App2()"></td>
             <td id="bal_${idx}" class="font-bold text-right bg-blue-50">0.00</td>
         `;
@@ -1730,7 +1917,8 @@ function updateApp2LedgerTally() {
     let rawVal = ledgerInput.value.trim();
     if (rawVal === "") {
         msgEl.innerText = "";
-        msgEl.className = "font-bold text-sm pt-1 text-slate-600";
+        msgEl.style.color = "#000000";
+        msgEl.style.fontWeight = "800";
         return;
     }
 
@@ -1740,18 +1928,21 @@ function updateApp2LedgerTally() {
 
     if (diff > 0) {
         msgEl.innerText = `रु० ${diff} कम है`;
-        msgEl.className = "font-bold text-sm pt-1 text-red-700";
+        msgEl.style.color = "#15803d";
+        msgEl.style.fontWeight = "800";
     } else if (diff < 0) {
         msgEl.innerText = `रु० ${Math.abs(diff)} ज़्यादा है`;
-        msgEl.className = "font-bold text-sm pt-1 text-emerald-700";
+        msgEl.style.color = "#b91c1c";
+        msgEl.style.fontWeight = "800";
     } else {
         msgEl.innerText = `रु० 0 अंतर (बराबर है)`;
-        msgEl.className = "font-bold text-sm pt-1 text-blue-700";
+        msgEl.style.color = "#000000";
+        msgEl.style.fontWeight = "800";
     }
 }
 
 function calculateGPF_App2() {
-    let opening = Math.round(Number(document.getElementById("openingBal").value) || 0);
+    let opening = roundSchoolRupee(Number(document.getElementById("openingBal").value) || 0);
     document.getElementById("lblOpening").innerText = opening;
     
     let currentBal = opening;
@@ -1798,29 +1989,44 @@ function calculateGPF_App2() {
     document.getElementById("footTemp").innerText = totalTempWithdrawal.toFixed(2);
     document.getElementById("footSumOfBalances").innerText = sumOfBalances.toFixed(2);
 
+    let printRateEl = document.getElementById("printInterestRateText");
+    const shortMonths = ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb"];
+
     if (period === 12) {
         let rawRate = Number(document.getElementById("interestRate").value) || 7.1;
         let rate = rawRate > 1 ? rawRate / 100 : rawRate;
         totalInterest = (sumOfBalances * rate) / 12;
+        if (printRateEl) {
+            printRateEl.innerText = `ब्याज दर (वार्षिक): ${rawRate}%`;
+        }
     } else {
         let parts = 12 / period;
+        let periodLabel = period === 6 ? "अर्धवार्षिक" : (period === 4 ? "तिमाही" : "त्रैमासिक");
+        let ratePartsText = [];
         for (let p = 0; p < parts; p++) {
             let rateInput = document.getElementById(`ratePart_${p}`);
             let rawRate = rateInput ? (Number(rateInput.value) || 7.1) : 7.1;
             let rate = rawRate > 1 ? rawRate / 100 : rawRate;
             
+            let startIdx = p * period;
+            let endIdx = startIdx + period - 1;
+            ratePartsText.push(`${shortMonths[startIdx]}–${shortMonths[endIdx]}: ${rawRate}%`);
+
             let periodSum = 0;
             for (let m = p * period; m < (p + 1) * period; m++) {
                 periodSum += monthlyBalances[m];
             }
             totalInterest += (periodSum * rate) / 12;
         }
+        if (printRateEl) {
+            printRateEl.innerText = `ब्याज दर (${periodLabel}): ${ratePartsText.join(", ")}`;
+        }
     }
 
-    let roundedTotalSub = Math.round(totalMonthlyAddSum);
-    let roundedInterest = Math.round(totalInterest);
-    let grandTotal = Math.round(opening + roundedTotalSub + roundedInterest);
-    let roundedTakenLoan = Math.round(totalTempWithdrawal);
+    let roundedTotalSub = roundSchoolRupee(totalMonthlyAddSum);
+    let roundedInterest = roundSchoolRupee(totalInterest);
+    let grandTotal = roundSchoolRupee(opening + roundedTotalSub + roundedInterest);
+    let roundedTakenLoan = roundSchoolRupee(totalTempWithdrawal);
     let closingBalance = grandTotal - roundedTakenLoan;
 
     document.getElementById("lblTotalSub").innerText = roundedTotalSub;
@@ -1835,3 +2041,8 @@ function calculateGPF_App2() {
 
 </body>
 </html>
+</br>
+</br>
+
+निर्देश:-
+ यदि साफ्टवेयर द्वारा गणना में कोई त्रुटी दिखे तो स्वत: गणना की जाये I
