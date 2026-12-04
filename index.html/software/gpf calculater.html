@@ -282,9 +282,9 @@
 }
 
 #viewApp1 input {
-    width: 100%; 
+    width: 80%; 
     height: 30px; 
-    font-size: 14px;
+    font-size: 12px;
     font-weight: bold;
     border: 1px solid #000000; 
     text-align: center;
@@ -311,7 +311,7 @@
 #viewApp1 button {
     width: 100%;
     padding: 6px 0; 
-    font-size: 14px; 
+    font-size: 12px; 
     font-weight: bold;
     border: 1px solid rgba(0,0,0,0.2);
     border-radius: 4px;
@@ -542,18 +542,18 @@ button:active {
 <!-- COLUMN 1 -->
 <div>
 <h3>GPF</h3>
-<div class="form-row"><label>Mar</label><input id="t1"></div>
-<div class="form-row"><label>Apr</label><input id="t2"></div>
-<div class="form-row"><label>May</label><input id="t3"></div>
-<div class="form-row"><label>Jun</label><input id="t4"></div>
-<div class="form-row"><label>Jul</label><input id="t5"></div>
-<div class="form-row"><label>Aug</label><input id="t6"></div>
-<div class="form-row"><label>Sep</label><input id="t7"></div>
-<div class="form-row"><label>Oct</label><input id="t8"></div>
-<div class="form-row"><label>Nov</label><input id="t9"></div>
-<div class="form-row"><label>Dec</label><input id="t10"></div>
-<div class="form-row"><label>Jan</label><input id="t11"></div>
-<div class="form-row"><label>Feb</label><input id="t12"></div>
+<div class="form-row"><label>Mar/Apr</label><input id="t1"></div>
+<div class="form-row"><label>Apr/May</label><input id="t2"></div>
+<div class="form-row"><label>MayJun</label><input id="t3"></div>
+<div class="form-row"><label>Jun/Jul</label><input id="t4"></div>
+<div class="form-row"><label>Jul/Aug</label><input id="t5"></div>
+<div class="form-row"><label>Aug/Sep</label><input id="t6"></div>
+<div class="form-row"><label>Sep/Oct</label><input id="t7"></div>
+<div class="form-row"><label>Oct/Nov</label><input id="t8"></div>
+<div class="form-row"><label>Nov/Dec</label><input id="t9"></div>
+<div class="form-row"><label>Dec/Jan</label><input id="t10"></div>
+<div class="form-row"><label>Jan/Feb</label><input id="t11"></div>
+<div class="form-row"><label>Feb/Mar</label><input id="t12"></div>
 <div class="form-row"><label>Total</label><input id="t13"></div>
 </div>
 
@@ -674,7 +674,10 @@ button:active {
 
 <!-- LOCAL STORAGE SAVED DATA DISPLAY TABLE -->
 <div class="local-table-section">
-    <h3>Local Storage Saved Records (Laser View)</h3>
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #2e7d32; padding-bottom:5px; margin-bottom:10px;">
+        <h3 style="border-bottom:none; margin-bottom:0; padding-bottom:0;">Local Storage Saved Records (Laser View)</h3>
+        <button class="no-print" onclick="printLocalStorageData()" style="width:auto; padding:6px 14px; background:#1565c0; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:13px; font-weight:bold;">🖨️ PRINT LOCAL STORAGE</button>
+    </div>
     <div style="overflow-x: auto;">
         <table class="local-data-table">
             <thead>
@@ -691,7 +694,7 @@ button:active {
                     <th>Grand Total (t81)</th>
                     <th>Laser (t83)</th>
                     <th>Diff (t84)</th>
-                    <th>Action</th>
+                    <th class="no-print">Action</th>
                 </tr>
             </thead>
             <tbody id="localTableBody">
@@ -799,7 +802,17 @@ button:active {
         </div>
 
         <!-- Calculations & Summary Section -->
-        <div class="flex justify-end mb-3">
+        <div class="flex flex-col md:flex-row justify-between items-start gap-3 mb-3">
+            <!-- Left: Ledger Balance Input & Tally Result -->
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-300 w-full md:w-1/2 text-xs space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <label for="app2LedgerBal" class="font-bold text-slate-700">लेजर का बैलेंस (Ledger Balance):</label>
+                    <input type="number" id="app2LedgerBal" placeholder="लेजर बैलेंस भरें" oninput="updateApp2LedgerTally()" class="w-40 bg-white border border-slate-400 rounded p-1.5 text-right font-bold text-slate-900">
+                </div>
+                <div id="app2LedgerTallyMsg" class="font-bold text-sm pt-1 text-slate-600"></div>
+            </div>
+
+            <!-- Right: Summary -->
             <div class="bg-blue-50 p-3 rounded-lg border border-blue-200 w-full md:w-1/2 text-xs space-y-1.5">
                 <p class="flex justify-between py-1 border-b border-blue-200">
                     <span class="font-semibold text-slate-700">प्रारंभिक अवशेष :</span> 
@@ -916,7 +929,7 @@ const interestRateMaster = {
     "1983-84": 9.5, "1984-85": 10, "1985-86": 10.5, "1986-87": 12, "1987-88": 12, "1988-89": 12, "1989-90": 12,
     "1990-91": 12, "1991-92": 12, "1992-93": 12, "1993-94": 12, "1994-95": 12, "1995-96": 12, "1996-97": 12,
     "1997-98": 12, "1998-99": 12, "1999-00": 12, "2000-01": 11, "2001-02": 9.5, "2002-03": 9, "2003-04": 8.0,
-    "2004-05": 8.0, "2005-06": 8.0, "2006-07": 8.0, "2008-09": 8.0, "2009-10": 8.0, "2010-11": 8.0,
+    "2004-05": 8.0, "2005-06": 8.0, "2006-07": 8.0,  "2007-08": 8.0,"2008-09": 8.0, "2009-10": 8.0, "2010-11": 8.0,
     "2011-12": { q1: 8.0, q2: 8.0, q3: 8.6, q4: 8.6 }, "2012-13": 8.8, "2013-14": 8.7, "2014-15": 8.7, "2015-16": 8.7,
     "2016-17": { q1: 8.1, q2: 8.1, q3: 8, q4: 8 }, "2017-18": { q1: 7.9, q2: 7.8, q3: 7.8, q4: 7.6 },
     "2018-19": { q1: 7.6, q2: 7.6, q3: 8, q4: 8 }, "2019-20": { q1: 8, q2: 7.9, q3: 7.9, q4: 7.9 },
@@ -1183,13 +1196,89 @@ function renderLocalStorageTable() {
             <td>${row.t81 || ''}</td>
             <td>${row.t83 || ''}</td>
             <td>${row.t84 || ''}</td>
-            <td>
+            <td class="no-print">
                 <button onclick="editLocalStorageRecord(${index})" style="background-color: #1565c0; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; margin-right: 4px;">EDIT</button>
                 <button onclick="deleteSingleLocalStorageRecord(${index})" style="background-color: #c62828; color: white; border: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;">DELETE</button>
             </td>
         `;
         tbody.appendChild(tr);
     });
+}
+
+function printLocalStorageData() {
+    let localData = JSON.parse(localStorage.getItem("gpf_local_records")) || [];
+    if (localData.length === 0) {
+        alert("Local Storage में प्रिंट करने के लिए कोई डेटा नहीं है!");
+        return;
+    }
+
+    let printWin = window.open("", "_blank", "width=950,height=650");
+    if (!printWin) {
+        window.print();
+        return;
+    }
+
+    let rowsHtml = localData.map((row, index) => `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${row.acno || ''}</td>
+            <td>${row.empname || ''}</td>
+            <td>${row.year || ''}</td>
+            <td>${row.t76 || ''}</td>
+            <td>${row.t77 || ''}</td>
+            <td>${row.t78 || ''}</td>
+            <td>${row.t79 || ''}</td>
+            <td>${row.t80 || ''}</td>
+            <td>${row.t81 || ''}</td>
+            <td>${row.t83 || ''}</td>
+            <td>${row.t84 || ''}</td>
+        </tr>
+    `).join("");
+
+    printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="hi">
+        <head>
+            <meta charset="UTF-8">
+            <title>Local Storage Saved Records</title>
+            <style>
+                body { font-family: Arial, Helvetica, sans-serif; padding: 20px; }
+                h3 { text-align: center; margin-bottom: 15px; }
+                table { width: 100%; border-collapse: collapse; font-size: 12px; }
+                th, td { border: 1px solid #000; padding: 6px 8px; text-align: center; }
+                th { background-color: #f0f0f0; font-weight: bold; }
+            </style>
+        </head>
+        <body>
+            <h3>Local Storage Saved Records (Laser View)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No.</th>
+                        <th>Ac No / ID</th>
+                        <th>Name</th>
+                        <th>Year</th>
+                        <th>BF (t76)</th>
+                        <th>Current (t77)</th>
+                        <th>Total (t78)</th>
+                        <th>Interest (t79)</th>
+                        <th>Loan (t80)</th>
+                        <th>Grand Total (t81)</th>
+                        <th>Laser (t83)</th>
+                        <th>Diff (t84)</th>
+                    </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+            </table>
+            <script>
+                window.onload = function() {
+                    window.print();
+                };
+            <\/script>
+        </body>
+        </html>
+    `);
+    printWin.document.close();
 }
 
 function editLocalStorageRecord(index) {
@@ -1633,6 +1722,34 @@ function renderLedgerRows() {
     calculateGPF_App2();
 }
 
+function updateApp2LedgerTally() {
+    let ledgerInput = document.getElementById("app2LedgerBal");
+    let msgEl = document.getElementById("app2LedgerTallyMsg");
+    if (!ledgerInput || !msgEl) return;
+
+    let rawVal = ledgerInput.value.trim();
+    if (rawVal === "") {
+        msgEl.innerText = "";
+        msgEl.className = "font-bold text-sm pt-1 text-slate-600";
+        return;
+    }
+
+    let ledgerBal = Number(rawVal) || 0;
+    let closingBal = Number(document.getElementById("lblClosingBalance").innerText) || 0;
+    let diff = closingBal - ledgerBal;
+
+    if (diff > 0) {
+        msgEl.innerText = `रु० ${diff} कम है`;
+        msgEl.className = "font-bold text-sm pt-1 text-red-700";
+    } else if (diff < 0) {
+        msgEl.innerText = `रु० ${Math.abs(diff)} ज़्यादा है`;
+        msgEl.className = "font-bold text-sm pt-1 text-emerald-700";
+    } else {
+        msgEl.innerText = `रु० 0 अंतर (बराबर है)`;
+        msgEl.className = "font-bold text-sm pt-1 text-blue-700";
+    }
+}
+
 function calculateGPF_App2() {
     let opening = Math.round(Number(document.getElementById("openingBal").value) || 0);
     document.getElementById("lblOpening").innerText = opening;
@@ -1711,6 +1828,8 @@ function calculateGPF_App2() {
     document.getElementById("lblGrandTotal").innerText = grandTotal;
     document.getElementById("lblTakenLoan").innerText = roundedTakenLoan;
     document.getElementById("lblClosingBalance").innerText = closingBalance;
+
+    updateApp2LedgerTally();
 }
 </script>
 
