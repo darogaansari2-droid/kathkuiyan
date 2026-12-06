@@ -39,30 +39,75 @@
     .register-page { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 14px; margin-bottom: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); overflow-x: auto; }
     .page-title-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1e3a8a; padding-bottom: 6px; margin-bottom: 10px; font-weight: bold; color: #1e3a8a; font-size: 14px; }
     
+    /* रिस्पॉन्सिव टेबल रैपर (PC, Laptop, Tablet व Mobile के लिए) */
+    .table-responsive-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 4px;
+    }
+    .mobile-scroll-hint {
+      display: none;
+      font-size: 11.5px;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
     /* मुख्य पंजिका तालिका */
-    table.ledger { width: 100%; border-collapse: collapse; min-width: 1120px; font-size: 12px; }
-    table.ledger th, table.ledger td { border: 1px solid #64748b; padding: 5px 4px; text-align: center; vertical-align: middle; }
-    table.ledger thead th { background: #e2e8f0; color: #0f172a; font-weight: 700; }
+    table.ledger { width: 100%; border-collapse: collapse; min-width: 1180px; font-size: 12px; }
+    table.ledger th, table.ledger td { border: 1px solid #64748b; padding: 3px 3px; text-align: center; vertical-align: middle; }
+    table.ledger thead th { background: #e2e8f0; color: #0f172a; font-weight: 700; padding: 5px 4px; }
     .side-left-hdr { background: #dbeafe !important; color: #1e3a8a !important; font-size: 13px; }
     .side-right-hdr { background: #fef3c7 !important; color: #92400e !important; font-size: 13px; }
     
     .text-left { text-align: left !important; padding-left: 5px !important; }
-    .desc-col { width: 115px; max-width: 115px; word-wrap: break-word; line-height: 1.25; }
+    .desc-col { width: 135px; min-width: 125px; }
     .num { text-align: right !important; padding-right: 5px !important; font-variant-numeric: tabular-nums; }
-    .paise { width: 25px; text-align: center !important; color: #334155; }
-    .rupee { min-width: 48px; }
+    .paise { width: 26px; text-align: center !important; color: #334155; }
+    .rupee { min-width: 52px; }
+
+    /* फॉर्म के अंदर सीधे इनपुट फ़ील्ड स्टाइल */
+    .cell-inp {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 12px;
+      font-family: inherit;
+      color: #0f172a;
+      padding: 3px 3px;
+      border-radius: 3px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .cell-inp:hover { border-color: #cbd5e1; background: #f8fafc; }
+    .cell-inp:focus { border-color: #2563eb; background: #fff; box-shadow: 0 0 0 1px #93c5fd; }
+    .cell-inp-date { width: 104px; font-size: 11.5px; padding: 2px; }
+    .cell-inp-text { text-align: left; }
+    .cell-inp-num { text-align: right; font-variant-numeric: tabular-nums; }
+    .cell-inp-paise { width: 24px; text-align: center; padding: 3px 1px; }
+    .cell-inp-sm { width: 42px; text-align: right; }
+    .bank-manual-inp { background: #f0f9ff !important; color: #0369a1 !important; font-weight: 700; border-color: #bae6fd !important; }
+
+    /* नंबर इनपुट के तीर (arrows) छिपाने के लिए ताकि जगह साफ़ दिखे */
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
     
     /* विशेष पंक्तियाँ */
     .row-opening { background: #f8fafc; font-weight: 600; color: #334155; }
     .row-page-total { background: #f1f5f9; font-weight: 700; border-top: 2px solid #334155 !important; }
+    .row-page-total td { padding: 5px 4px; }
     .row-grand-tally { background: #ecfdf5; font-weight: 800; color: #065f46; border-top: 2px solid #059669 !important; border-bottom: 2px solid #059669 !important; font-size: 12.5px; }
+    .row-grand-tally td { padding: 6px 4px; }
     .tally-badge { display: inline-block; background: #059669; color: #fff; padding: 2px 7px; border-radius: 3px; font-size: 11px; margin-left: 5px; }
     
-    /* एक्शन बटन (Edit / Delete) */
-    .action-cell { white-space: nowrap; width: 48px; }
-    .edit-btn { background: none; border: none; color: #0369a1; cursor: pointer; font-weight: bold; font-size: 13px; padding: 1px 3px; }
-    .edit-btn:hover { color: #1e3a8a; }
-    .del-btn { background: none; border: none; color: #dc2626; cursor: pointer; font-weight: bold; font-size: 14px; padding: 1px 3px; }
+    /* एक्शन बटन */
+    .action-cell { white-space: nowrap; width: 36px; }
+    .del-btn { background: none; border: none; color: #dc2626; cursor: pointer; font-weight: bold; font-size: 15px; padding: 1px 4px; }
     .del-btn:hover { color: #991b1b; }
     
     /* डायनामिक मोडल स्टाइल */
@@ -77,10 +122,40 @@
     .form-group input, .form-group select { padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px; }
     .info-strip { background: #eff6ff; border-left: 4px solid #2563eb; padding: 8px 12px; font-size: 12px; margin-bottom: 12px; color: #1e40af; }
 
+    /* मोबाइल, टैबलेट और छोटी स्क्रीन के लिए रिस्पॉन्सिव सुधार */
+    @media (max-width: 992px) {
+      body { padding: 10px; }
+      .header-box { padding: 12px 14px; }
+      .header-box h1 { font-size: 16px; }
+      .register-page { padding: 10px; }
+      .page-title-bar { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 13px; }
+      .mobile-scroll-hint { display: block; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 6px; font-size: 12px; }
+      .header-box { flex-direction: column; align-items: flex-start; padding: 10px 12px; gap: 6px; }
+      .header-box > div:last-child { text-align: left !important; width: 100%; display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 6px; margin-top: 2px; }
+      .toolbar { gap: 6px; }
+      .toolbar .btn { flex: 1 1 calc(50% - 6px); justify-content: center; padding: 6px 8px; font-size: 12px; height: 34px; }
+      .calc-box { width: 100%; justify-content: space-between; height: 38px; padding: 0 6px; }
+      .calc-input { flex: 1; width: auto; min-width: 80px; height: 28px; }
+      .calc-btn { width: 30px; height: 28px; }
+      .register-page { padding: 8px; margin-bottom: 16px; }
+      .cell-inp { font-size: 13px; padding: 4px 3px; }
+      .cell-inp-date { width: 112px; }
+      .modal-overlay { padding: 8px; }
+      .modal-box { padding: 14px; max-height: 92vh; }
+      .modal-hdr { font-size: 14.5px; }
+    }
+
     @media print {
-      .toolbar, .action-col { display: none !important; }
+      .toolbar, .action-col, .mobile-scroll-hint { display: none !important; }
       body { background: #fff; padding: 0; }
-      .register-page { box-shadow: none; border: none; page-break-after: always; padding: 5px; }
+      .register-page { box-shadow: none; border: none; page-break-after: always; padding: 5px; overflow: visible !important; }
+      .table-responsive-wrap { overflow: visible !important; }
+      .cell-inp { border: none !important; background: transparent !important; box-shadow: none !important; color: #000 !important; }
+      input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
     }
   </style>
 </head>
@@ -98,7 +173,7 @@
   </div>
 
   <div class="toolbar">
-    <button class="btn btn-primary" onclick="openEntryModal()">+ नई प्रविष्टि जोड़ें</button>
+    <button class="btn btn-primary" onclick="addNewRow()">+ नई पंक्ति जोड़ें</button>
     <button class="btn btn-break" onclick="addParaBreak()">✂ पैरा ब्रेक (नया पेज)</button>
     <button class="btn btn-bank" onclick="openPassbookModal()">📒 पासबुक मिलान</button>
     <button class="btn btn-settings" onclick="openSettingsModal()">⚙️ सेटिंग्स</button>
@@ -121,7 +196,7 @@
   <div id="registerPagesContainer"></div>
 
   <script>
-    const STORAGE_KEY = 'vidyalay_panjika_permanent_v3';
+    const STORAGE_KEY = 'vidyalay_panjika_inline_v6';
 
     const defaultState = {
       schoolName: 'राजकीय उच्चतर माध्यमिक विद्यालय — लेखा-जोखा पंजिका',
@@ -130,11 +205,12 @@
       openingDate: '2026-04-01',
       openingBank: 12000.00,
       openingCash: 0.00,
+      pageCarryDates: {},
       entries: [
-        { id: 1, type: 'fee', date: '2026-04-06', desc: 'मासिक फ़ीस जमा (किस्त 1/4)', feeBase: 1000, reAdm: 0, fileFee: 0, lateFee: 0, daFee: 0, amount: 1000, voucher: '', mode: 'cash' },
-        { id: 2, type: 'bank_deposit', date: '2026-04-10', desc: '', amount: 1000, voucher: 'तिजोरी से बैंक खाता में जमा', mode: 'transfer' },
-        { id: 3, type: 'govt_challan', date: '2026-04-18', desc: '', amount: 400, voucher: 'सरकारी फ़ीस चालान सं. 01 जमा', mode: 'bank' },
-        { id: 4, type: 'interest', date: '2026-06-30', desc: 'बैंक बचत खाते का त्रैमासिक ब्याज', amount: 150.50, voucher: '', mode: 'bank' }
+        { id: 1, date: '2026-04-06', desc: 'मासिक फ़ीस जमा (किस्त 1/4)', reAdm: 0, fileFee: 0, lateFee: 0, daFee: 0, recAmount: 1000, voucher: '', givenAmount: 0, manualBankBal: null },
+        { id: 2, date: '2026-04-10', desc: '', reAdm: 0, fileFee: 0, lateFee: 0, daFee: 0, recAmount: 0, voucher: 'तिजोरी से बैंक खाता में जमा', givenAmount: 0, manualBankBal: 13000 },
+        { id: 3, date: '2026-04-18', desc: '', reAdm: 0, fileFee: 0, lateFee: 0, daFee: 0, recAmount: 0, voucher: 'सरकारी फ़ीस चालान सं. 01 जमा', givenAmount: 400, manualBankBal: null },
+        { id: 4, date: '2026-06-30', desc: 'बैंक बचत खाते का त्रैमासिक ब्याज', reAdm: 0, fileFee: 0, lateFee: 0, daFee: 0, recAmount: 150.50, voucher: '', givenAmount: 0, manualBankBal: 12750.50 }
       ],
       pageBreaks: []
     };
@@ -149,6 +225,7 @@
           if (parsed && Array.isArray(parsed.entries)) {
             state = parsed;
             if (!state.openingDate) state.openingDate = '2026-04-01';
+            if (!state.pageCarryDates) state.pageCarryDates = {};
           }
         } catch(e) {}
       } else {
@@ -180,10 +257,16 @@
     }
 
     function splitRP(val) {
-      const n = Math.round((Number(val) || 0) * 100);
+      const isNeg = Number(val) < -0.001;
+      const absVal = Math.abs(Number(val) || 0);
+      const n = Math.round(absVal * 100);
       const r = Math.floor(n / 100);
       const p = String(n % 100).padStart(2, '0');
-      return { r: r.toLocaleString('en-IN'), p };
+      return {
+        rNum: (isNeg ? -r : r),
+        rStr: (isNeg ? '-' : '') + r.toLocaleString('en-IN'),
+        p: p
+      };
     }
 
     function fmtMoney(val) {
@@ -194,6 +277,125 @@
       if (!d) return '';
       const parts = d.split('-');
       return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : d;
+    }
+
+    function escHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    /* प्रारंभिक अवशेष (Opening Balance) को सीधे तालिका से अपडेट करना */
+    function updateOpeningField(field, val) {
+      if (field === 'openingDate') {
+        state.openingDate = val || '2026-04-01';
+      } else if (field === 'openingBank') {
+        state.openingBank = Number(val) || 0;
+      } else if (field === 'openingCash') {
+        state.openingCash = Number(val) || 0;
+      }
+      saveState();
+      renderLedger();
+    }
+
+    /* नए/अगले पेज की प्रारंभिक/अग्रणीत दिनांक बदलना */
+    function updatePageCarryDate(pageIdx, val) {
+      if (!state.pageCarryDates) state.pageCarryDates = {};
+      state.pageCarryDates[pageIdx] = val;
+      saveState();
+      renderLedger();
+    }
+
+    function updateOpeningRP(field, rVal, pVal) {
+      const r = Number(rVal) || 0;
+      const p = Math.min(99, Math.max(0, Number(pVal) || 0));
+      const sign = r < 0 ? -1 : 1;
+      state[field] = sign * (Math.abs(r) + p / 100);
+      saveState();
+      renderLedger();
+    }
+
+    /* किसी भी पंक्ति के इनपुट फ़ील्ड में बदलाव होने पर सीधे अपडेट */
+    function updateEntryField(id, field, val) {
+      const e = state.entries.find(item => item.id === id);
+      if (!e) return;
+
+      if (field === 'date' || field === 'desc' || field === 'voucher') {
+        e[field] = val;
+      } else if (field === 'reAdm' || field === 'fileFee' || field === 'lateFee' || field === 'daFee') {
+        e[field] = Number(val) || 0;
+      }
+      saveState();
+      renderLedger();
+    }
+
+    /* प्राप्त धन या दिया गया के (रुपये | पैसा) अपडेट करने पर */
+    function updateAmountRP(id, targetField, rVal, pVal) {
+      const e = state.entries.find(item => item.id === id);
+      if (!e) return;
+      const r = Math.max(0, Number(rVal) || 0);
+      const p = Math.min(99, Math.max(0, Number(pVal) || 0));
+      e[targetField] = Math.round((r + p / 100) * 100) / 100;
+      saveState();
+      renderLedger();
+    }
+
+    /* बैंक में पैसा (रुपये | पैसा) — खाली छोड़ने पर Auto, संख्या डालने पर Passbook Manual */
+    function updateBankRP(id, rStr, pStr) {
+      const e = state.entries.find(item => item.id === id);
+      if (!e) return;
+
+      if (String(rStr).trim() === '' && String(pStr).trim() === '') {
+        e.manualBankBal = null; // वापस Auto
+      } else {
+        const r = Number(rStr) || 0;
+        const p = Math.min(99, Math.max(0, Number(pStr) || 0));
+        const sign = r < 0 ? -1 : 1;
+        e.manualBankBal = Math.round(sign * (Math.abs(r) + p / 100) * 100) / 100;
+      }
+      saveState();
+      renderLedger();
+    }
+
+    /* फॉर्म में नई खाली पंक्ति जोड़ना */
+    function addNewRow() {
+      const lastDate = state.entries.length > 0 ? state.entries[state.entries.length - 1].date : (state.openingDate || new Date().toISOString().split('T')[0]);
+      state.entries.push({
+        id: Date.now(),
+        date: lastDate,
+        desc: '',
+        reAdm: 0,
+        fileFee: 0,
+        lateFee: 0,
+        daFee: 0,
+        recAmount: 0,
+        voucher: '',
+        givenAmount: 0,
+        manualBankBal: null
+      });
+      saveState();
+      renderLedger();
+    }
+
+    function addParaBreak() {
+      if (state.entries.length === 0) {
+        alert('पैरा ब्रेक लगाने के लिए कम से कम एक प्रविष्टि होनी चाहिए।');
+        return;
+      }
+      const lastId = state.entries[state.entries.length - 1].id;
+      if (state.pageBreaks.includes(lastId)) {
+        alert('अंतिम प्रविष्टि के बाद पहले से ही पैरा ब्रेक लगा हुआ है।');
+        return;
+      }
+      state.pageBreaks.push(lastId);
+      saveState();
+      renderLedger();
+    }
+
+    function deleteEntry(id) {
+      if (!confirm('क्या आप इस पंक्ति को स्थायी रूप से हटाना चाहते हैं?')) return;
+      state.entries = state.entries.filter(e => e.id !== id);
+      state.pageBreaks = state.pageBreaks.filter(bid => bid !== id);
+      saveState();
+      renderLedger();
     }
 
     function renderLedger() {
@@ -216,12 +418,17 @@
 
       let runningBank = Number(state.openingBank) || 0;
       let runningCash = Number(state.openingCash) || 0;
-      const opDateFormatted = fmtDate(state.openingDate || '2026-04-01');
+      const opDateRaw = state.openingDate || '2026-04-01';
 
       pages.forEach((chunk, pageIdx) => {
         const pageOpenBank = runningBank;
         const pageOpenCash = runningCash;
         const pageOpenTotal = pageOpenBank + pageOpenCash;
+
+        // नए/अगले पेज की दिनांक हमेशा editable रहेगी (अन्य माह या किसी भी दिनांक में बदली जा सकेगी)
+        const defaultCarryDate = (chunk[0] && chunk[0].date) ? chunk[0].date : opDateRaw;
+        const activeCarryDate = (state.pageCarryDates && state.pageCarryDates[pageIdx]) ? state.pageCarryDates[pageIdx] : defaultCarryDate;
+        const activeCarryDateFormatted = fmtDate(activeCarryDate);
 
         let sumReAdm = 0, sumFile = 0, sumLate = 0, sumDa = 0;
         let sumReceived = 0;
@@ -232,60 +439,113 @@
         const opBankRP = splitRP(pageOpenBank);
         const opCashRP = splitRP(pageOpenCash);
 
-        rowsHtml += `
-          <tr class="row-opening">
-            <td>${opDateFormatted}</td>
-            <td class="text-left desc-col"><strong>प्रारंभिक अवशेष (Opening Balance)</strong></td>
-            <td>—</td><td>—</td><td>—</td><td>—</td>
-            <td class="num rupee">0</td><td class="paise">00</td>
-            <td class="num rupee">${opTotRP.r}</td><td class="paise">${opTotRP.p}</td>
-            <td class="num rupee">${opTotRP.r}</td><td class="paise">${opTotRP.p}</td>
-            <td>—</td>
-            <td class="text-left desc-col"></td>
-            <td class="num rupee">0</td><td class="paise">00</td>
-            <td class="num rupee">${opTotRP.r}</td><td class="paise">${opTotRP.p}</td>
-            <td class="num rupee">${opBankRP.r}</td><td class="paise">${opBankRP.p}</td>
-            <td class="num rupee">${opCashRP.r}</td><td class="paise">${opCashRP.p}</td>
-            <td class="action-col">—</td>
-          </tr>
-        `;
+        // पृष्ठ 1 पर प्रारंभिक अवशेष सीधे इनपुट फ़ील्ड के साथ रहेगा
+        if (pageIdx === 0) {
+          rowsHtml += `
+            <tr class="row-opening">
+              <td><input type="date" class="cell-inp cell-inp-date" value="${opDateRaw}" onchange="updateOpeningField('openingDate', this.value)"></td>
+              <td class="text-left desc-col"><strong>प्रारंभिक अवशेष (Opening Balance)</strong></td>
+              <td>—</td><td>—</td><td>—</td><td>—</td>
+              <td class="num rupee">0</td><td class="paise">00</td>
+              <td class="num rupee">${opTotRP.rStr}</td><td class="paise">${opTotRP.p}</td>
+              <td class="num rupee">${opTotRP.rStr}</td><td class="paise">${opTotRP.p}</td>
+              <td>—</td>
+              <td class="text-left desc-col"></td>
+              <td class="num rupee">0</td><td class="paise">00</td>
+              <td class="num rupee">${opTotRP.rStr}</td><td class="paise">${opTotRP.p}</td>
+              <td class="rupee"><input type="number" id="opBnkR" class="cell-inp cell-inp-num" value="${opBankRP.rNum}" onchange="updateOpeningRP('openingBank', this.value, document.getElementById('opBnkP').value)" title="प्रारंभिक बैंक रुपये"></td>
+              <td class="paise"><input type="text" id="opBnkP" maxlength="2" class="cell-inp cell-inp-paise" value="${opBankRP.p}" onchange="updateOpeningRP('openingBank', document.getElementById('opBnkR').value, this.value)" title="प्रारंभिक बैंक पैसा"></td>
+              <td class="rupee"><input type="number" id="opCshR" class="cell-inp cell-inp-num" value="${opCashRP.rNum}" onchange="updateOpeningRP('openingCash', this.value, document.getElementById('opCshP').value)" title="प्रारंभिक तिजोरी रुपये"></td>
+              <td class="paise"><input type="text" id="opCshP" maxlength="2" class="cell-inp cell-inp-paise" value="${opCashRP.p}" onchange="updateOpeningRP('openingCash', document.getElementById('opCshR').value, this.value)" title="प्रारंभिक तिजोरी पैसा"></td>
+              <td class="action-col">—</td>
+            </tr>
+          `;
+        } else {
+          rowsHtml += `
+            <tr class="row-opening">
+              <td><input type="date" class="cell-inp cell-inp-date" value="${activeCarryDate}" onchange="updatePageCarryDate(${pageIdx}, this.value)" title="नए पृष्ठ की दिनांक बदलें"></td>
+              <td class="text-left desc-col"><strong>पिछले पृष्ठ से अग्रणीत अवशेष</strong></td>
+              <td>—</td><td>—</td><td>—</td><td>—</td>
+              <td class="num rupee">0</td><td class="paise">00</td>
+              <td class="num rupee">${opTotRP.rStr}</td><td class="paise">${opTotRP.p}</td>
+              <td class="num rupee">${opTotRP.rStr}</td><td class="paise">${opTotRP.p}</td>
+              <td>—</td>
+              <td class="text-left desc-col"></td>
+              <td class="num rupee">0</td><td class="paise">00</td>
+              <td class="num rupee">${opTotRP.rStr}</td><td class="paise">${opTotRP.p}</td>
+              <td class="num rupee">${opBankRP.rStr}</td><td class="paise">${opBankRP.p}</td>
+              <td class="num rupee">${opCashRP.rStr}</td><td class="paise">${opCashRP.p}</td>
+              <td class="action-col">—</td>
+            </tr>
+          `;
+        }
 
         chunk.forEach(e => {
           const prevTotal = runningBank + runningCash;
-          let recToday = 0;
-          let givenToday = 0;
-          let leftDesc = '';
-          let rightVoucher = '';
+          const reAdmVal = Number(e.reAdm) || 0;
+          const fileFeeVal = Number(e.fileFee) || 0;
+          const lateFeeVal = Number(e.lateFee) || 0;
+          const daFeeVal = Number(e.daFee) || 0;
+          const feesSubTotal = Math.round((reAdmVal + fileFeeVal + lateFeeVal + daFeeVal) * 100) / 100;
 
-          if (e.type === 'fee') {
-            recToday = Number(e.amount) || 0;
-            leftDesc = e.desc || '';
-            runningCash += recToday;
-            sumReAdm += Number(e.reAdm) || 0;
-            sumFile += Number(e.fileFee) || 0;
-            sumLate += Number(e.lateFee) || 0;
-            sumDa += Number(e.daFee) || 0;
-          } else if (e.type === 'interest') {
-            recToday = Number(e.amount) || 0;
-            leftDesc = e.desc || '';
-            runningBank += recToday;
-          } else if (e.type === 'bank_deposit') {
-            const amt = Number(e.amount) || 0;
-            rightVoucher = e.voucher || e.desc || 'तिजोरी से बैंक खाता में जमा';
-            runningCash -= amt;
-            runningBank += amt;
-          } else if (e.type === 'expense' || e.type === 'govt_challan') {
-            givenToday = Number(e.amount) || 0;
-            rightVoucher = e.voucher || '';
-            if (e.mode === 'bank') runningBank -= givenToday;
-            else runningCash -= givenToday;
+          // फ़ीस/मदों का योग प्राप्त धन में स्वतः जुड़ता है
+          const recToday = Math.round(((Number(e.recAmount) || 0) + feesSubTotal) * 100) / 100;
+          const givenToday = Number(e.givenAmount) || 0;
+
+          sumReAdm += reAdmVal;
+          sumFile += fileFeeVal;
+          sumLate += lateFeeVal;
+          sumDa += daFeeVal;
+          sumReceived = Math.round((sumReceived + recToday) * 100) / 100;
+          sumGiven = Math.round((sumGiven + givenToday) * 100) / 100;
+
+          const rowTotalLeft = Math.round((prevTotal + recToday) * 100) / 100;
+          const closingTotal = Math.round((rowTotalLeft - givenToday) * 100) / 100;
+
+          // यदि विवरण (या वाउचर) में ऋण / ब्याज हिंदी या अंग्रेज़ी किसी भी रूप में लिखा हो तो वह सीधे बैंक में जाएगा, अन्यथा फ़ीस/प्राप्त धन तिजोरी में जाएगा
+          const descNorm = String(e.desc || '').toLowerCase().replace(/\s+/g, ' ').trim();
+          const voucherNorm = String(e.voucher || '').toLowerCase().replace(/\s+/g, ' ').trim();
+          const combinedText = descNorm + ' ' + voucherNorm;
+
+          const bankReceiptKeywords = [
+            'ब्याज', 'ब्याज़', 'सदब्याज', 'सूद', 'ऋण', 'रिन', 'कर्ज',
+            'vyaj', 'byaj', 'byaaj', 'vyaaj', 'sud', 'sood', 'interest', 'intrest', 'int.',
+            'rin', 'reen', 'loan', 'lone'
+          ];
+          const isBankReceipt = bankReceiptKeywords.some(kw => descNorm.includes(kw));
+
+          if (isBankReceipt && recToday > 0) {
+            runningBank = Math.round((runningBank + recToday) * 100) / 100;
+          } else if (recToday > 0) {
+            runningCash = Math.round((runningCash + recToday) * 100) / 100;
           }
 
-          sumReceived += recToday;
-          sumGiven += givenToday;
+          // यदि वाउचर विवरण (या मद विवरण) में चालान हिंदी या अंग्रेज़ी किसी भी रूप में लिखा हो तो:
+          // जितना चालान (givenToday) किया जाएगा वह घटने के बाद बाकी शेष तिजोरी की धनराशि सीधे बैंक में जुड़ जाएगी और तिजोरी 0 हो जाएगी
+          const challanKeywords = [
+            'चालान', 'चलान', 'चालाना', 'चा.',
+            'chalan', 'challan', 'chalaan', 'challaan', 'chln'
+          ];
+          const isChallan = challanKeywords.some(kw => combinedText.includes(kw));
 
-          const rowTotalLeft = prevTotal + recToday;
-          const closingTotal = runningBank + runningCash;
+          if (givenToday > 0) {
+            runningCash = Math.round((runningCash - givenToday) * 100) / 100;
+          }
+
+          if (isChallan && runningCash > 0) {
+            runningBank = Math.round((runningBank + runningCash) * 100) / 100;
+            runningCash = 0;
+          }
+
+          // यदि पासबुक से बैंक शेष मैनुअल डाला गया है तो बैंक वही रहेगा और तिजोरी समायोजित होगी
+          const isManualBank = (e.manualBankBal !== null && e.manualBankBal !== undefined && e.manualBankBal !== '');
+          if (isManualBank) {
+            runningBank = Number(e.manualBankBal) || 0;
+            runningCash = Math.round((closingTotal - runningBank) * 100) / 100;
+          } else {
+            // तिजोरी में पैसा = शेष रोकड़ - बैंक में पैसा
+            runningCash = Math.round((closingTotal - runningBank) * 100) / 100;
+          }
 
           const recRP = splitRP(recToday);
           const prevRP = splitRP(prevTotal);
@@ -296,25 +556,46 @@
           const cshRP = splitRP(runningCash);
 
           rowsHtml += `
-            <tr>
-              <td>${fmtDate(e.date)}</td>
-              <td class="text-left desc-col">${leftDesc}</td>
-              <td>${e.reAdm ? e.reAdm : '—'}</td>
-              <td>${e.fileFee ? e.fileFee : '—'}</td>
-              <td>${e.lateFee ? e.lateFee : '—'}</td>
-              <td>${e.daFee ? e.daFee : '—'}</td>
-              <td class="num rupee">${recRP.r}</td><td class="paise">${recRP.p}</td>
-              <td class="num rupee">${prevRP.r}</td><td class="paise">${prevRP.p}</td>
-              <td class="num rupee"><strong>${totLeftRP.r}</strong></td><td class="paise">${totLeftRP.p}</td>
-              <td>${(givenToday > 0 || e.type === 'bank_deposit') ? fmtDate(e.date) : '—'}</td>
-              <td class="text-left desc-col">${rightVoucher}</td>
-              <td class="num rupee">${givRP.r}</td><td class="paise">${givRP.p}</td>
-              <td class="num rupee"><strong>${remRP.r}</strong></td><td class="paise">${remRP.p}</td>
-              <td class="num rupee">${bnkRP.r}</td><td class="paise">${bnkRP.p}</td>
-              <td class="num rupee">${cshRP.r}</td><td class="paise">${cshRP.p}</td>
+            <tr data-entry-id="${e.id}">
+              <td><input type="date" tabindex="1" class="cell-inp cell-inp-date" value="${e.date || ''}" onchange="updateEntryField(${e.id}, 'date', this.value)"></td>
+              <td class="desc-col"><input type="text" tabindex="2" class="cell-inp cell-inp-text" value="${escHtml(e.desc)}" placeholder="मद का नाम..." onchange="updateEntryField(${e.id}, 'desc', this.value)"></td>
+              <td><input type="number" step="0.01" tabindex="3" class="cell-inp cell-inp-sm" value="${e.reAdm || ''}" placeholder="0" onchange="updateEntryField(${e.id}, 'reAdm', this.value)"></td>
+              <td><input type="number" step="0.01" tabindex="4" class="cell-inp cell-inp-sm" value="${e.fileFee || ''}" placeholder="0" onchange="updateEntryField(${e.id}, 'fileFee', this.value)"></td>
+              <td><input type="number" step="0.01" tabindex="5" class="cell-inp cell-inp-sm" value="${e.lateFee || ''}" placeholder="0" onchange="updateEntryField(${e.id}, 'lateFee', this.value)"></td>
+              <td><input type="number" step="0.01" tabindex="6" class="cell-inp cell-inp-sm" value="${e.daFee || ''}" placeholder="0" onchange="updateEntryField(${e.id}, 'daFee', this.value)"></td>
+              
+              <!-- प्राप्त धन दैनिक योग (फ़ीस मदों सहित स्वतः जुड़ता है / इनपुट भी संभव) -->
+              <td class="rupee"><input type="number" id="recR_${e.id}" tabindex="7" class="cell-inp cell-inp-num" value="${recRP.rNum || ''}" placeholder="0" onchange="updateAmountRP(${e.id}, 'recAmount', Math.max(0, (Number(this.value) || 0) - ${feesSubTotal}), document.getElementById('recP_${e.id}').value)"></td>
+              <td class="paise"><input type="text" id="recP_${e.id}" maxlength="2" tabindex="8" class="cell-inp cell-inp-paise" value="${recRP.p}" onchange="updateAmountRP(${e.id}, 'recAmount', Math.max(0, (Number(document.getElementById('recR_${e.id}').value) || 0) - ${feesSubTotal}), this.value)"></td>
+              
+              <!-- पिछला रोकड़ (Auto) -->
+              <td class="num rupee">${prevRP.rStr}</td><td class="paise">${prevRP.p}</td>
+              
+              <!-- कुल योग (Auto) -->
+              <td class="num rupee"><strong>${totLeftRP.rStr}</strong></td><td class="paise">${totLeftRP.p}</td>
+              
+              <!-- दायाँ पक्ष दिनांक -->
+              <td>${(givenToday > 0 || (e.voucher && e.voucher.trim() !== '') || isManualBank) ? fmtDate(e.date) : '—'}</td>
+              
+              <!-- वाउचर / चालान विवरण (इनपुट) -->
+              <td class="desc-col"><input type="text" tabindex="9" class="cell-inp cell-inp-text" value="${escHtml(e.voucher)}" placeholder="वाउचर / चालान..." onchange="updateEntryField(${e.id}, 'voucher', this.value)"></td>
+              
+              <!-- दिया गया दैनिक योग (इनपुट) -->
+              <td class="rupee"><input type="number" id="givR_${e.id}" tabindex="10" class="cell-inp cell-inp-num" value="${givRP.rNum || ''}" placeholder="0" onchange="updateAmountRP(${e.id}, 'givenAmount', this.value, document.getElementById('givP_${e.id}').value)"></td>
+              <td class="paise"><input type="text" id="givP_${e.id}" maxlength="2" tabindex="11" class="cell-inp cell-inp-paise" value="${givRP.p}" onchange="updateAmountRP(${e.id}, 'givenAmount', document.getElementById('givR_${e.id}').value, this.value)"></td>
+              
+              <!-- शेष रोकड़ (Auto) -->
+              <td class="num rupee"><strong>${remRP.rStr}</strong></td><td class="paise">${remRP.p}</td>
+              
+              <!-- बैंक में पैसा (Auto तथा Passbook Manual Input दोनों) -->
+              <td class="rupee"><input type="number" id="bnkR_${e.id}" tabindex="12" class="cell-inp cell-inp-num ${isManualBank ? 'bank-manual-inp' : ''}" value="${bnkRP.rNum}" title="Auto या पासबुक बैलेंस डालें (Auto करने हेतु खाली छोड़ें)" onchange="updateBankRP(${e.id}, this.value, document.getElementById('bnkP_${e.id}').value)"></td>
+              <td class="paise"><input type="text" id="bnkP_${e.id}" maxlength="2" tabindex="13" class="cell-inp cell-inp-paise ${isManualBank ? 'bank-manual-inp' : ''}" value="${bnkRP.p}" title="Auto या पासबुक पैसा डालें" onchange="updateBankRP(${e.id}, document.getElementById('bnkR_${e.id}').value, this.value)"></td>
+              
+              <!-- तिजोरी में पैसा (Auto: शेष रोकड़ - बैंक में पैसा) -->
+              <td class="num rupee">${cshRP.rStr}</td><td class="paise">${cshRP.p}</td>
+              
               <td class="action-cell action-col">
-                <button class="edit-btn" title="संपादित करें (Edit)" onclick="openEntryModal(${e.id})">✎</button>
-                <button class="del-btn" title="हटाएं (Delete)" onclick="deleteEntry(${e.id})">×</button>
+                <button class="del-btn" tabindex="-1" title="पंक्ति हटाएं" onclick="deleteEntry(${e.id})">×</button>
               </td>
             </tr>
           `;
@@ -334,6 +615,7 @@
         const sRightGrandRP = splitRP(rightGrandTotal);
 
         const isTallied = Math.abs(leftGrandTotal - rightGrandTotal) < 0.01;
+        const headerPageDateFormatted = pageIdx === 0 ? fmtDate(opDateRaw) : activeCarryDateFormatted;
 
         rowsHtml += `
           <tr class="row-page-total">
@@ -342,25 +624,25 @@
             <td>${sumFile || 0}</td>
             <td>${sumLate || 0}</td>
             <td>${sumDa || 0}</td>
-            <td class="num rupee">${sRecRP.r}</td><td class="paise">${sRecRP.p}</td>
-            <td class="num rupee">${sOpRP.r}</td><td class="paise">${sOpRP.p}</td>
-            <td class="num rupee">${sLeftGrandRP.r}</td><td class="paise">${sLeftGrandRP.p}</td>
+            <td class="num rupee">${sRecRP.rStr}</td><td class="paise">${sRecRP.p}</td>
+            <td class="num rupee">${sOpRP.rStr}</td><td class="paise">${sOpRP.p}</td>
+            <td class="num rupee">${sLeftGrandRP.rStr}</td><td class="paise">${sLeftGrandRP.p}</td>
             <td colspan="2" class="text-left">कुल दिया गया (व्यय/चालान) एवं अंतिम शेष:</td>
-            <td class="num rupee">${sGivRP.r}</td><td class="paise">${sGivRP.p}</td>
-            <td class="num rupee">${sEndRP.r}</td><td class="paise">${sEndRP.p}</td>
-            <td class="num rupee">${sEndBankRP.r}</td><td class="paise">${sEndBankRP.p}</td>
-            <td class="num rupee">${sEndCashRP.r}</td><td class="paise">${sEndCashRP.p}</td>
+            <td class="num rupee">${sGivRP.rStr}</td><td class="paise">${sGivRP.p}</td>
+            <td class="num rupee">${sEndRP.rStr}</td><td class="paise">${sEndRP.p}</td>
+            <td class="num rupee">${sEndBankRP.rStr}</td><td class="paise">${sEndBankRP.p}</td>
+            <td class="num rupee">${sEndCashRP.rStr}</td><td class="paise">${sEndCashRP.p}</td>
             <td class="action-col">—</td>
           </tr>
           <tr class="row-grand-tally">
             <td colspan="10" class="text-left">
               बायाँ पक्ष महायोग (पिछला रोकड़ ${fmtMoney(pageOpenTotal)} + कुल प्राप्त धन ${fmtMoney(sumReceived)}) =
             </td>
-            <td class="num rupee">${sLeftGrandRP.r}</td><td class="paise">${sLeftGrandRP.p}</td>
+            <td class="num rupee">${sLeftGrandRP.rStr}</td><td class="paise">${sLeftGrandRP.p}</td>
             <td colspan="4" class="text-left">
               दायाँ पक्ष महायोग (दिया गया/चालान ${fmtMoney(sumGiven)} + अंतिम शेष ${fmtMoney(endTotal)}) =
             </td>
-            <td class="num rupee">${sRightGrandRP.r}</td><td class="paise">${sRightGrandRP.p}</td>
+            <td class="num rupee">${sRightGrandRP.rStr}</td><td class="paise">${sRightGrandRP.p}</td>
             <td colspan="5" class="text-left">
               ${isTallied ? '<span class="tally-badge">✓ दोनों पक्ष बराबर (TALLY OK)</span>' : '⚠️ अंतर'}
             </td>
@@ -372,8 +654,10 @@
         pageDiv.innerHTML = `
           <div class="page-title-bar">
             <span>पृष्ठ संख्या: ${pageIdx + 1} ${pageIdx < pages.length - 1 ? '(पैरा ब्रेक द्वारा समाप्त — शेष अगले पृष्ठ पर)' : '(वर्तमान चालू पृष्ठ)'}</span>
-            <span>प्रारंभिक अवशेष दिनांक: ${opDateFormatted} | अंतिम शेष: ${fmtMoney(endTotal)}</span>
+            <span>प्रारंभिक अवशेष दिनांक: ${headerPageDateFormatted} | अंतिम शेष: ${fmtMoney(endTotal)}</span>
           </div>
+          <div class="mobile-scroll-hint">↔ मोबाइल/छोटी स्क्रीन पर पूरी पंजिका देखने के लिए दाएँ-बाएँ स्क्रॉल करें</div>
+          <div class="table-responsive-wrap">
           <table class="ledger">
             <thead>
               <tr>
@@ -382,7 +666,7 @@
               </tr>
               <tr>
                 <th rowspan="2">दिनांक</th>
-                <th rowspan="2" class="desc-col">फ़ीस / ब्याज<br><small>(केवल मद का नाम)</small></th>
+                <th rowspan="2" class="desc-col">फ़ीस / ब्याज<br><small>(मद का नाम)</small></th>
                 <th rowspan="2">पुनः<br>प्रवेश</th>
                 <th rowspan="2">छात्र<br>पत्रावली</th>
                 <th rowspan="2">विलम्ब</th>
@@ -391,12 +675,12 @@
                 <th colspan="2">पिछला रोकड़</th>
                 <th colspan="2">कुल योग</th>
                 <th rowspan="2">दिनांक</th>
-                <th rowspan="2" class="desc-col">वाउचर विवरण<br><small>(केवल व्यय/चालान मद)</small></th>
+                <th rowspan="2" class="desc-col">वाउचर विवरण<br><small>(व्यय/चालान मद)</small></th>
                 <th colspan="2">दिया गया दैनिक योग</th>
                 <th colspan="2">शेष रोकड़</th>
-                <th colspan="2">बैंक में पैसा</th>
+                <th colspan="2" title="Auto या पासबुक बैलेंस दर्ज करें">बैंक में पैसा</th>
                 <th colspan="2">तिजोरी में पैसा</th>
-                <th rowspan="2" class="action-col">एक्शन</th>
+                <th rowspan="2" class="action-col">हटाएं</th>
               </tr>
               <tr>
                 <th>रुपये</th><th>पैसा</th>
@@ -410,6 +694,7 @@
             </thead>
             <tbody>${rowsHtml}</tbody>
           </table>
+          </div>
         `;
         container.appendChild(pageDiv);
       });
@@ -418,178 +703,9 @@
       document.getElementById('topCashBal').textContent = fmtMoney(runningCash);
     }
 
-    function addParaBreak() {
-      if (state.entries.length === 0) {
-        alert('पैरा ब्रेक लगाने के लिए कम से कम एक प्रविष्टि होनी चाहिए।');
-        return;
-      }
-      const lastId = state.entries[state.entries.length - 1].id;
-      if (state.pageBreaks.includes(lastId)) {
-        alert('अंतिम प्रविष्टि के बाद पहले से ही पैरा ब्रेक लगा हुआ है।');
-        return;
-      }
-      state.pageBreaks.push(lastId);
-      saveState();
-      renderLedger();
-    }
-
-    function deleteEntry(id) {
-      if (!confirm('क्या आप इस प्रविष्टि को स्थायी रूप से हटाना चाहते हैं?')) return;
-      state.entries = state.entries.filter(e => e.id !== id);
-      state.pageBreaks = state.pageBreaks.filter(bid => bid !== id);
-      saveState();
-      renderLedger();
-    }
-
     function closeModal() {
       const existing = document.getElementById('dynamicModal');
       if (existing) existing.remove();
-    }
-
-    function openEntryModal(editId = null) {
-      closeModal();
-      const editItem = editId ? state.entries.find(e => e.id === editId) : null;
-      const defaultDate = editItem ? editItem.date : new Date().toISOString().split('T')[0];
-      const defaultType = editItem ? editItem.type : 'fee';
-
-      const modal = document.createElement('div');
-      modal.id = 'dynamicModal';
-      modal.className = 'modal-overlay';
-      modal.innerHTML = `
-        <div class="modal-box">
-          <div class="modal-hdr">
-            <span>${editItem ? 'प्रविष्टि संपादित करें (Update Entry)' : 'नई लेखा प्रविष्टि दर्ज करें'}</span>
-            <button class="close-modal" onclick="closeModal()">×</button>
-          </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label>प्रविष्टि का प्रकार *</label>
-              <select id="mType" onchange="toggleEntryFields()">
-                <option value="fee" ${defaultType === 'fee' ? 'selected' : ''}>1) फ़ीस जमा </option>
-                <option value="bank_deposit" ${defaultType === 'bank_deposit' ? 'selected' : ''}>2)  बैंक में नकद जमा</option>
-                <option value="govt_challan" ${defaultType === 'govt_challan' ? 'selected' : ''}>3) सरकारी फ़ीस चालान द्वारा जमा (व्यय पक्ष)</option>
-                <option value="interest" ${defaultType === 'interest' ? 'selected' : ''}>4) बैंक द्वारा दिया गया ब्याज</option>
-                <option value="expense" ${defaultType === 'expense' ? 'selected' : ''}>5) सामान्य वाउचर भुगतान / व्यय</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>दिनांक *</label>
-              <input type="date" id="mDate" value="${defaultDate}">
-            </div>
-          </div>
-          <div id="dynamicFields"></div>
-          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:15px;">
-            <button class="btn btn-settings" onclick="closeModal()">रद्द करें</button>
-            <button class="btn btn-primary" onclick="submitEntry(${editId})">${editItem ? 'अपडेट सुरक्षित करें' : 'पंजिका में सुरक्षित करें'}</button>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(modal);
-      toggleEntryFields(editItem);
-    }
-
-    function toggleEntryFields(editItem = null) {
-      const type = document.getElementById('mType').value;
-      const box = document.getElementById('dynamicFields');
-      if (type === 'fee') {
-        box.innerHTML = `
-          <div class="info-strip">नियम: एक माह में अधिकतम 4 बार फ़ीस जमा। 'फ़ीस / ब्याज' कॉलम में केवल मद का नाम दिखेगा।</div>
-          <div class="form-grid">
-            <div class="form-group"><label>मद का टेक्स्ट नाम *</label><input type="text" id="mDesc" value="${editItem && editItem.desc ? editItem.desc : ''}" placeholder="जैसे: मासिक फ़ीस (किस्त 1/4)"></div>
-            <div class="form-group"><label>मूल फ़ीस राशि (₹)</label><input type="number" step="0.01" id="mFeeBase" value="${editItem && editItem.feeBase !== undefined ? editItem.feeBase : 0}"></div>
-            <div class="form-group"><label>पुनः प्रवेश (₹)</label><input type="number" step="0.01" id="mReAdm" value="${editItem && editItem.reAdm ? editItem.reAdm : 0}"></div>
-            <div class="form-group"><label>छात्र पत्रावली (₹)</label><input type="number" step="0.01" id="mFileFee" value="${editItem && editItem.fileFee ? editItem.fileFee : 0}"></div>
-            <div class="form-group"><label>विलम्ब शुल्क (₹)</label><input type="number" step="0.01" id="mLateFee" value="${editItem && editItem.lateFee ? editItem.lateFee : 0}"></div>
-            <div class="form-group"><label>महंगाई शुल्क (₹)</label><input type="number" step="0.01" id="mDaFee" value="${editItem && editItem.daFee ? editItem.daFee : 0}"></div>
-          </div>
-        `;
-      } else if (type === 'bank_deposit') {
-        const vText = editItem ? (editItem.voucher || editItem.desc || 'तिजोरी से बैंक खाता में जमा') : 'तिजोरी से बैंक खाता में जमा';
-        box.innerHTML = `
-          <div class="info-strip">तिजोरी से घटकर बैंक खाते में जुड़ेगा तथा विवरण 'वाउचर विवरण' कॉलम में दिखेगा।</div>
-          <div class="form-grid">
-            <div class="form-group"><label>वाउचर / बैंक जमा विवरण *</label><input type="text" id="mVoucher" value="${vText}"></div>
-            <div class="form-group"><label>बैंक में जमा राशि (₹) *</label><input type="number" step="0.01" id="mAmount" value="${editItem ? editItem.amount : ''}" placeholder="0.00"></div>
-          </div>
-        `;
-      } else if (type === 'interest') {
-        box.innerHTML = `
-          <div class="info-strip">बैंक पासबुक के अनुसार प्राप्त ब्याज की प्रविष्टि।</div>
-          <div class="form-grid">
-            <div class="form-group"><label>मद का टेक्स्ट नाम *</label><input type="text" id="mDesc" value="${editItem && editItem.desc ? editItem.desc : 'बैंक बचत खाते का ब्याज'}"></div>
-            <div class="form-group"><label>ब्याज राशि (₹) *</label><input type="number" step="0.01" id="mAmount" value="${editItem ? editItem.amount : ''}" placeholder="0.00"></div>
-          </div>
-        `;
-      } else {
-        const isChallan = type === 'govt_challan';
-        const modeVal = editItem ? editItem.mode : 'bank';
-        box.innerHTML = `
-          <div class="info-strip">${isChallan ? 'सरकारी चालान प्रेषण दाएँ पक्ष में जुड़ेगा।' : 'वास्तविक व्यय दाएँ पक्ष में जुड़ेगा।'}</div>
-          <div class="form-grid">
-            <div class="form-group"><label>वाउचर / चालान मद का नाम *</label><input type="text" id="mVoucher" value="${editItem && editItem.voucher ? editItem.voucher : ''}" placeholder="${isChallan ? 'जैसे: सरकारी फ़ीस चालान सं. 02' : 'जैसे: वाउचर सं. 01 - स्टेशनरी क्रय'}"></div>
-            <div class="form-group"><label>भुगतान माध्यम *</label>
-              <select id="mMode">
-                <option value="bank" ${modeVal === 'bank' ? 'selected' : ''}>बैंक खाता / चालान से</option>
-                <option value="cash" ${modeVal === 'cash' ? 'selected' : ''}>तिजोरी (नकद) से</option>
-              </select>
-            </div>
-            <div class="form-group"><label>राशि (₹) *</label><input type="number" step="0.01" id="mAmount" value="${editItem ? editItem.amount : ''}" placeholder="0.00"></div>
-          </div>
-        `;
-      }
-    }
-
-    function submitEntry(editId = null) {
-      const type = document.getElementById('mType').value;
-      const date = document.getElementById('mDate').value;
-      if (!date) return alert('कृपया दिनांक चुनें।');
-
-      let newEntryObj = null;
-
-      if (type === 'fee') {
-        const ym = date.slice(0, 7);
-        const countInMonth = state.entries.filter(e => e.type === 'fee' && e.date.startsWith(ym) && e.id !== editId).length;
-        if (countInMonth >= 4) {
-          return alert('नियम: इस माह में पहले ही 4 बार फ़ीस जमा हो चुकी है!');
-        }
-        const desc = document.getElementById('mDesc').value.trim();
-        const feeBase = Number(document.getElementById('mFeeBase').value) || 0;
-        const reAdm = Number(document.getElementById('mReAdm').value) || 0;
-        const fileFee = Number(document.getElementById('mFileFee').value) || 0;
-        const lateFee = Number(document.getElementById('mLateFee').value) || 0;
-        const daFee = Number(document.getElementById('mDaFee').value) || 0;
-        const total = feeBase + reAdm + fileFee + lateFee + daFee;
-        if (!desc || total <= 0) return alert('कृपया मद का नाम और सही राशि भरें।');
-
-        newEntryObj = { id: editId || Date.now(), type, date, desc, feeBase, reAdm, fileFee, lateFee, daFee, amount: total, voucher: '', mode: 'cash' };
-      } else if (type === 'bank_deposit') {
-        const voucher = document.getElementById('mVoucher').value.trim();
-        const amount = Number(document.getElementById('mAmount').value) || 0;
-        if (!voucher || amount <= 0) return alert('कृपया विवरण और राशि भरें।');
-        newEntryObj = { id: editId || Date.now(), type, date, desc: '', amount, voucher, mode: 'transfer' };
-      } else if (type === 'interest') {
-        const desc = document.getElementById('mDesc').value.trim();
-        const amount = Number(document.getElementById('mAmount').value) || 0;
-        if (!desc || amount <= 0) return alert('कृपया विवरण और राशि भरें।');
-        newEntryObj = { id: editId || Date.now(), type, date, desc, amount, voucher: '', mode: 'bank' };
-      } else {
-        const voucher = document.getElementById('mVoucher').value.trim();
-        const mode = document.getElementById('mMode').value;
-        const amount = Number(document.getElementById('mAmount').value) || 0;
-        if (!voucher || amount <= 0) return alert('कृपया वाउचर विवरण और राशि भरें।');
-        newEntryObj = { id: editId || Date.now(), type, date, desc: '', amount, voucher, mode };
-      }
-
-      if (editId) {
-        const idx = state.entries.findIndex(e => e.id === editId);
-        if (idx !== -1) state.entries[idx] = newEntryObj;
-      } else {
-        state.entries.push(newEntryObj);
-      }
-
-      saveState();
-      closeModal();
-      renderLedger();
     }
 
     function openPassbookModal() {
@@ -599,16 +715,15 @@
       let pbRows = `<tr><td>${opDateFormatted}</td><td class="text-left">प्रारंभिक बैंक अवशेष</td><td class="num">—</td><td class="num">—</td><td class="num"><strong>${fmtMoney(pbBal)}</strong></td></tr>`;
 
       state.entries.forEach(e => {
-        if (e.type === 'bank_deposit') {
-          pbBal += e.amount;
-          const label = e.voucher || e.desc || 'तिजोरी से बैंक खाता में जमा';
-          pbRows += `<tr><td>${fmtDate(e.date)}</td><td class="text-left">${label}</td><td class="num">—</td><td class="num" style="color:#15803d;">+${fmtMoney(e.amount)}</td><td class="num"><strong>${fmtMoney(pbBal)}</strong></td></tr>`;
-        } else if (e.type === 'interest') {
-          pbBal += e.amount;
-          pbRows += `<tr><td>${fmtDate(e.date)}</td><td class="text-left">${e.desc}</td><td class="num">—</td><td class="num" style="color:#15803d;">+${fmtMoney(e.amount)}</td><td class="num"><strong>${fmtMoney(pbBal)}</strong></td></tr>`;
-        } else if ((e.type === 'expense' || e.type === 'govt_challan') && e.mode === 'bank') {
-          pbBal -= e.amount;
-          pbRows += `<tr><td>${fmtDate(e.date)}</td><td class="text-left">${e.voucher}</td><td class="num" style="color:#dc2626;">-${fmtMoney(e.amount)}</td><td class="num">—</td><td class="num"><strong>${fmtMoney(pbBal)}</strong></td></tr>`;
+        const isManual = (e.manualBankBal !== null && e.manualBankBal !== undefined && e.manualBankBal !== '');
+        if (isManual) {
+          const prevBal = pbBal;
+          pbBal = Number(e.manualBankBal) || 0;
+          const diff = pbBal - prevBal;
+          const label = e.voucher || e.desc || 'पासबुक शेष मिलान';
+          const deb = diff < -0.001 ? `<span style="color:#dc2626;">-${fmtMoney(Math.abs(diff))}</span>` : '—';
+          const cred = diff > 0.001 ? `<span style="color:#15803d;">+${fmtMoney(diff)}</span>` : '—';
+          pbRows += `<tr><td>${fmtDate(e.date)}</td><td class="text-left">${escHtml(label)}</td><td class="num">${deb}</td><td class="num">${cred}</td><td class="num"><strong>${fmtMoney(pbBal)}</strong></td></tr>`;
         }
       });
 
@@ -622,12 +737,14 @@
             <button class="close-modal" onclick="closeModal()">×</button>
           </div>
           <div class="info-strip">पंजिका अनुसार बैंक में पैसा: <strong>${fmtMoney(pbBal)}</strong> | पासबुक का अंतिम शेष स्वतः सिंक है।</div>
-          <table class="ledger" style="min-width:100%;">
+          <div class="table-responsive-wrap">
+          <table class="ledger" style="min-width:540px;">
             <thead>
               <tr><th>दिनांक</th><th>विवरण / चालान / वाउचर</th><th>नाम / डेबिट (निकासी)</th><th>जमा / क्रेडिट</th><th>बैंक पासबुक शेष</th></tr>
             </thead>
             <tbody>${pbRows}</tbody>
           </table>
+          </div>
           <div style="text-align:right; margin-top:12px;">
             <button class="btn btn-primary" onclick="closeModal()">बंद करें</button>
           </div>
@@ -648,9 +765,9 @@
             <button class="close-modal" onclick="closeModal()">×</button>
           </div>
           <div class="form-grid">
-            <div class="form-group"><label>विद्यालय का नाम</label><input type="text" id="sName" value="${state.schoolName}"></div>
-            <div class="form-group"><label>शैक्षणिक सत्र</label><input type="text" id="sSession" value="${state.session}"></div>
-            <div class="form-group"><label>बैंक खाता संख्या</label><input type="text" id="sAcc" value="${state.accountNo}"></div>
+            <div class="form-group"><label>विद्यालय का नाम</label><input type="text" id="sName" value="${escHtml(state.schoolName)}"></div>
+            <div class="form-group"><label>शैक्षणिक सत्र</label><input type="text" id="sSession" value="${escHtml(state.session)}"></div>
+            <div class="form-group"><label>बैंक खाता संख्या</label><input type="text" id="sAcc" value="${escHtml(state.accountNo)}"></div>
             <div class="form-group"><label>प्रारंभिक अवशेष की दिनांक</label><input type="date" id="sOpDate" value="${state.openingDate || '2026-04-01'}"></div>
             <div class="form-group"><label>प्रारंभिक बैंक में पैसा (₹)</label><input type="number" step="0.01" id="sOpBank" value="${state.openingBank}"></div>
             <div class="form-group"><label>प्रारंभिक तिजोरी में पैसा (₹)</label><input type="number" step="0.01" id="sOpCash" value="${state.openingCash}"></div>
@@ -678,11 +795,51 @@
 
     function resetAllData() {
       if (!confirm('क्या आप सभी प्रविष्टियाँ स्थायी रूप से मिटाकर नई खाली पंजिका शुरू करना चाहते हैं?')) return;
-      state.entries = [];
+      state.entries = [
+        { id: Date.now(), date: state.openingDate || new Date().toISOString().split('T')[0], desc: '', reAdm: 0, fileFee: 0, lateFee: 0, daFee: 0, recAmount: 0, voucher: '', givenAmount: 0, manualBankBal: null }
+      ];
       state.pageBreaks = [];
+      state.pageCarryDates = {};
       saveState();
       renderLedger();
     }
+
+
+    /* Tab दबाने पर ठीक अगले इनपुट बॉक्स में फोकस ले जाने की व्यवस्था */
+    function getOrderedFormInputs() {
+      const inputs = Array.from(document.querySelectorAll('#registerPagesContainer tr[data-entry-id] input.cell-inp'));
+      return inputs.filter(el => !el.disabled && el.offsetParent !== null).sort((a, b) => {
+        const trA = a.closest('tr[data-entry-id]');
+        const trB = b.closest('tr[data-entry-id]');
+        const allTrs = Array.from(document.querySelectorAll('#registerPagesContainer tr[data-entry-id]'));
+        const rowDiff = allTrs.indexOf(trA) - allTrs.indexOf(trB);
+        if (rowDiff !== 0) return rowDiff;
+        const tabA = Number(a.getAttribute('tabindex')) || 999;
+        const tabB = Number(b.getAttribute('tabindex')) || 999;
+        return tabA - tabB;
+      });
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key !== 'Tab') return;
+      const active = document.activeElement;
+      if (!active || !active.classList || !active.classList.contains('cell-inp')) return;
+      const tr = active.closest('tr[data-entry-id]');
+      if (!tr) return;
+
+      const list = getOrderedFormInputs();
+      const idx = list.indexOf(active);
+      if (idx === -1) return;
+
+      const nextIdx = event.shiftKey ? idx - 1 : idx + 1;
+      if (nextIdx >= 0 && nextIdx < list.length) {
+        event.preventDefault();
+        list[nextIdx].focus();
+        if (list[nextIdx].select && list[nextIdx].type !== 'date') {
+          try { list[nextIdx].select(); } catch(e) {}
+        }
+      }
+    });
 
     loadState();
     renderLedger();
