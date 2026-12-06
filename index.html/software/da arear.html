@@ -143,6 +143,45 @@
 
         .btn-logout:hover { background-color: #9b2c2c; }
 
+        /* 6-MONTH RETIREMENT ALERT BANNER */
+        #retirementAlertBanner {
+            display: none;
+            background-color: #fff5f5;
+            border: 2px solid #fc8181;
+            border-left: 6px solid #c53030;
+            color: #742a2a;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            box-shadow: 0 2px 6px rgba(197, 48, 48, 0.15);
+        }
+
+        .ret-alert-title {
+            font-weight: bold;
+            font-size: 14px;
+            color: #9b2c2c;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ret-alert-list {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .ret-alert-list li {
+            margin-bottom: 2px;
+        }
+
+        .ret-soon-row {
+            background-color: #fed7d7 !important;
+            color: #742a2a !important;
+            font-weight: bold;
+        }
+
         .msg-box-container { min-height: 35px; margin-bottom: 8px; }
         .msg-box {
             visibility: hidden;
@@ -237,7 +276,7 @@
             left: 0;
             right: 0;
             background-color: #fff;
-            max-height: 150px;
+            max-height: 180px;
             overflow-y: auto;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             border-radius: 0 0 4px 4px;
@@ -298,6 +337,30 @@
             cursor: pointer;
             font-size: 11px;
             font-weight: bold;
+        }
+
+        .btn-tbl-edit {
+            background-color: var(--secondary-color);
+            color: #fff;
+            border: none;
+            padding: 3px 7px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            margin-right: 4px;
+        }
+
+        .btn-tbl-move {
+            background-color: #b7791f;
+            color: #fff;
+            border: none;
+            padding: 3px 7px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            margin-right: 4px;
         }
 
         .table-preview-container {
@@ -433,6 +496,9 @@
         <button type="button" class="btn-logout" onclick="logoutApp()">Logout</button>
     </div>
 
+    <!-- 6-MONTH UPCOMING RETIREMENT ALERT BANNER -->
+    <div id="retirementAlertBanner"></div>
+
     <div class="msg-box-container">
         <div id="messageBox" class="msg-box"></div>
     </div>
@@ -530,16 +596,26 @@
                 <button type="button" class="btn" style="background-color: #319795; padding: 4px 10px; font-size: 11px;" onclick="openEmpMasterModal()">गुप्त मास्टर सूची देखें/मैनेज करें</button>
             </div>
             <div style="font-size: 12px; color: #2c7a7b; margin-bottom: 6px;">
-                यहाँ कर्मचारी का <b>नाम, पद तथा मूल वेतन</b> दर्ज कर सेव करें। यह सूची मुख्य स्क्रीन पर दिखेगी नहीं। DA Arrear या अन्य मोड में नाम के 2-3 शब्द टाइप करते ही ऑटो-कम्पलीट ड्रॉपडाउन लिस्ट खुल जाएगी जिससे डेटा स्वतः भर जाएगा।
+                यहाँ कर्मचारी का <b>नाम, पद, मूल वेतन, जन्मतिथि व नियुक्ति तिथि</b> दर्ज कर सेव करें। नया अध्यापक जोड़ने पर वह स्वतः <b>चतुर्थ श्रेणी कर्मचारी के ऊपर</b> पद के क्रमानुसार व्यवस्थित हो जाएगा तथा मास्टर सूची में किसी भी कर्मचारी को इच्छानुसार क्रम पर लाया जा सकता है।
             </div>
+            <input type="hidden" id="masterEditIndex" value="-1">
             <div class="grid-4-col">
                 <div class="form-group">
                     <label for="masterEmpName">कर्मचारी का नाम</label>
                     <input type="text" id="masterEmpName" placeholder="कर्मचारी का पूरा नाम" onblur="autoCapitalize(this)">
                 </div>
                 <div class="form-group">
-                    <label for="masterDesignation">पद (Designation)</label>
-                    <input type="text" id="masterDesignation" placeholder="उदा० सहायक अध्यापक / प्रवक्ता" onblur="autoCapitalize(this)">
+                    <label for="masterDesignation">पद (Designation - क्रम हेतु)</label>
+                    <select id="masterDesignation">
+                        <option value="">-- पद चुनें --</option>
+                        <option value="प्रधानाचार्य">प्रधानाचार्य (62 वर्ष)</option>
+                        <option value="प्रवक्ता">प्रवक्ता (62 वर्ष)</option>
+                        <option value="सहायक अध्यापक">सहायक अध्यापक (62 वर्ष)</option>
+                        <option value="प्र० लि०">प्र० लि० (60 वर्ष)</option>
+                        <option value="स० लि०">स० लि० (60 वर्ष)</option>
+                        <option value="दफ्तरी">दफ्तरी (60 वर्ष)</option>
+                        <option value="परिचारक">परिचारक / चतुर्थ श्रेणी (60 वर्ष)</option>
+                    </select>
                 </div>
                 <div class="form-group">
                     <label for="masterBasicPay">मूल वेतन (Basic Pay)</label>
@@ -547,10 +623,19 @@
                 </div>
                 <div class="form-group">
                     <label for="masterPranNo">PRAN No. (ऐच्छिक)</label>
-                    <div style="display: flex; gap: 5px;">
-                        <input type="text" id="masterPranNo" placeholder="PRAN No." style="text-transform: uppercase;">
-                        <button type="button" class="btn btn-save" style="padding: 7px 12px; white-space: nowrap;" onclick="saveEmpToMasterDirectory()">मास्टर में सेव करें</button>
-                    </div>
+                    <input type="text" id="masterPranNo" placeholder="PRAN No." style="text-transform: uppercase;">
+                </div>
+                <div class="form-group">
+                    <label for="masterDob">जन्मतिथि (DOB)</label>
+                    <input type="date" id="masterDob">
+                </div>
+                <div class="form-group">
+                    <label for="masterDoj">नियुक्ति तिथि (DOJ)</label>
+                    <input type="date" id="masterDoj">
+                </div>
+                <div class="form-group" style="grid-column: span 2; justify-content: flex-end; flex-direction: row; align-items: flex-end; gap: 8px;">
+                    <button type="button" id="btnSaveMaster" class="btn btn-save" style="padding: 8px 16px;" onclick="saveEmpToMasterDirectory()">मास्टर में सेव / अपडेट करें</button>
+                    <button type="button" id="btnCancelMasterEdit" class="btn btn-clear" style="padding: 8px 14px; display: none;" onclick="cancelMasterEdit()">रद्द करें</button>
                 </div>
             </div>
         </div>
@@ -895,10 +980,13 @@
 
 <!-- MASTER DIRECTORY VIEW MODAL -->
 <div id="masterModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:10000; justify-content:center; align-items:center;">
-    <div style="background:#fff; padding:20px; border-radius:8px; width:90%; max-width:600px; max-height:80vh; overflow-y:auto;">
+    <div style="background:#fff; padding:20px; border-radius:8px; width:95%; max-width:980px; max-height:85vh; overflow-y:auto;">
         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #e2e8f0; padding-bottom:8px; margin-bottom:12px;">
-            <h3 style="margin:0; color:var(--primary-color);">सेव किए गए मास्टर कर्मचारी (NPS Master Directory)</h3>
-            <button type="button" onclick="closeEmpMasterModal()" style="background:#c53030; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; font-weight:bold;">बंद करें</button>
+            <h3 style="margin:0; color:var(--primary-color);">गुप्त मास्टर कर्मचारी सूची (इच्छानुसार क्रम परिवर्तन, एडिट एवं ऑटो-सेवानिवृत्ति)</h3>
+            <button type="button" onclick="closeEmpMasterModal()" style="background:#c53030; color:#fff; border:none; padding:5px 12px; border-radius:4px; cursor:pointer; font-weight:bold;">बंद करें</button>
+        </div>
+        <div style="font-size:12px; color:#4a5568; margin-bottom:8px;">
+            <b>सुविधा:</b> किसी भी कर्मचारी को इच्छानुसार क्रम पर लाने के लिए <b>"क्रम बदलें"</b> बटन दबाएँ। जिन कर्मचारियों की सेवानिवृत्ति <b>6 माह के भीतर</b> है वे <span style="background:#fed7d7; color:#742a2a; padding:1px 5px; border-radius:3px;">लाल रंग</span> में चिह्नित हैं।
         </div>
         <div id="masterEmpTableContainer"></div>
     </div>
@@ -933,6 +1021,44 @@
     let currentMode = 'DA';
     let userManuallyChangedMonth = false;
 
+    /* --- DESIGNATION HIERARCHY ORDER (PAD KE ANUSAAR KRAM) --- */
+    function getDesignationRank(designation) {
+        if (!designation) return 99;
+        let d = designation.trim().toLowerCase();
+        if (d.includes('प्रधानाचार्य') || d.includes('principal')) return 1;
+        if (d.includes('प्रवक्ता') || d.includes('lecturer')) return 2;
+        if (d.includes('सहायक अध्यापक') || d.includes('स० अ०') || d.includes('assistant teacher') || d.includes('teacher') || d.includes('अध्यापक')) return 3;
+        if (d.includes('प्र० लि०') || d.includes('प्रधान लिपिक') || d.includes('head clerk')) return 4;
+        if (d.includes('स० लि०') || d.includes('सहायक लिपिक') || d.includes('लिपिक') || d.includes('clerk')) return 5;
+        if (d.includes('दफ्तरी') || d.includes('daftari')) return 6;
+        if (d.includes('परिचारक') || d.includes('चतुर्थ') || d.includes('peon') || d.includes('anuchar') || d.includes('अनुचर')) return 7;
+        return 50; // Any other designation stays above Class IV if unknown
+    }
+
+    function isTeachingDesignation(designation) {
+        if (!designation) return false;
+        let d = designation.trim().toLowerCase();
+        if (teachingStaff.includes(designation.trim())) return true;
+        if (d.includes('प्रधानाचार्य') || d.includes('प्रवक्ता') || d.includes('अध्यापक') || d.includes('principal') || d.includes('lecturer') || d.includes('teacher')) {
+            return true;
+        }
+        return false;
+    }
+
+    function sortMasterDirectoryByRank() {
+        npsMasterDirectory.sort((a, b) => {
+            let rankA = getDesignationRank(a.designation);
+            let rankB = getDesignationRank(b.designation);
+            if (rankA !== rankB) {
+                return rankA - rankB;
+            }
+            if (a.doj && b.doj) {
+                return new Date(a.doj) - new Date(b.doj);
+            }
+            return 0;
+        });
+    }
+
     function changeAppFontFamily(fontVal) {
         document.body.style.fontFamily = fontVal;
         localStorage.setItem('saved_app_font_family', fontVal);
@@ -947,7 +1073,6 @@
         }
     }
 
-    // Helper function for print formatting: removes .00 if whole number, shows 00 if empty/zero
     function formatPrintAmount(val) {
         let num = parseFloat(val);
         if (isNaN(num) || num === 0) {
@@ -981,6 +1106,7 @@
         loadSavedFontFamily();
         loadMasterDirectory();
         loadDaRatesFromStorage();
+        checkUpcomingRetirementsAlert();
     });
 
     function validateLogin() {
@@ -1003,6 +1129,7 @@
         document.getElementById('loginOverlay').style.display = 'none';
         document.getElementById('mainContainer').style.display = 'block';
         switchCalculationMode();
+        checkUpcomingRetirementsAlert();
     }
 
     function logoutApp() {
@@ -1025,6 +1152,83 @@
         setTimeout(() => {
             mBox.style.visibility = 'hidden';
         }, 3000);
+    }
+
+    /* --- 6-MONTH RETIREMENT ALERT CHECKER --- */
+    function isRetiringWithinSixMonths(rawRetDate) {
+        if (!rawRetDate) return { soon: false, daysLeft: 9999 };
+        let today = new Date();
+        today.setHours(0, 0, 0, 0);
+        let retD = new Date(rawRetDate);
+        retD.setHours(0, 0, 0, 0);
+
+        let sixMonthsLater = new Date(today);
+        sixMonthsLater.setMonth(sixMonthsLater.getMonth() + 6);
+
+        let diffTime = retD.getTime() - today.getTime();
+        let daysLeft = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        if (retD >= today && retD <= sixMonthsLater) {
+            return { soon: true, daysLeft: daysLeft };
+        }
+        return { soon: false, daysLeft: daysLeft };
+    }
+
+    function checkUpcomingRetirementsAlert() {
+        let banner = document.getElementById('retirementAlertBanner');
+        if (!banner) return;
+
+        let upcomingList = [];
+        let seenNames = new Set();
+
+        npsMasterDirectory.forEach(emp => {
+            if (emp.dob && emp.designation) {
+                let calc = calculateRetirement(emp.dob, emp.designation, emp.doj || emp.dob);
+                let check = isRetiringWithinSixMonths(calc.rawRetDate);
+                if (check.soon && !seenNames.has(emp.name.toLowerCase())) {
+                    seenNames.add(emp.name.toLowerCase());
+                    upcomingList.push({
+                        name: emp.name,
+                        designation: emp.designation,
+                        retDate: calc.retDate,
+                        daysLeft: check.daysLeft
+                    });
+                }
+            }
+        });
+
+        let retEmployees = JSON.parse(localStorage.getItem('employees') || '[]');
+        retEmployees.forEach(emp => {
+            if (emp.rawDob && emp.designation) {
+                let calc = calculateRetirement(emp.rawDob, emp.designation, emp.rawDoj || emp.rawDob);
+                let check = isRetiringWithinSixMonths(calc.rawRetDate);
+                if (check.soon && !seenNames.has(emp.name.toLowerCase())) {
+                    seenNames.add(emp.name.toLowerCase());
+                    upcomingList.push({
+                        name: emp.name,
+                        designation: emp.designation,
+                        retDate: calc.retDate,
+                        daysLeft: check.daysLeft
+                    });
+                }
+            }
+        });
+
+        if (upcomingList.length > 0) {
+            upcomingList.sort((a, b) => a.daysLeft - b.daysLeft);
+            let html = `<div class="ret-alert-title">
+                <span>⚠️ आगामी 6 माह के भीतर सेवानिवृत्त होने वाले कर्मचारियों की सूचना (Retirement Alert):</span>
+                <button type="button" onclick="document.getElementById('retirementAlertBanner').style.display='none'" style="background:none; border:none; color:#9b2c2c; font-weight:bold; cursor:pointer;">✖</button>
+            </div><ul class="ret-alert-list">`;
+            upcomingList.forEach(item => {
+                html += `<li><b>${toTitleCase(item.name)}</b> (${item.designation}) — सेवानिवृत्ति तिथि: <b>${item.retDate}</b> (शेष ${item.daysLeft} दिन)</li>`;
+            });
+            html += `</ul>`;
+            banner.innerHTML = html;
+            banner.style.display = 'block';
+        } else {
+            banner.style.display = 'none';
+        }
     }
 
     /* --- PENDRIVE FILE DIRECT SYNC ENGINES --- */
@@ -1114,6 +1318,7 @@
                     loadDaRatesFromStorage();
                     loadLocalStorageData();
                     loadMasterDirectory();
+                    checkUpcomingRetirementsAlert();
                     triggerNotificationBox("✅ पेनड्राइव से डेटा सफलतापूर्वक लोड और रीस्टोर हो गया है!", true);
                 } else {
                     triggerNotificationBox("❌ अमान्य बैकअप फ़ाइल! कृपया सही पेनड्राइव JSON फ़ाइल चुनें।", false);
@@ -1156,7 +1361,7 @@
         userManuallyChangedMonth = true;
     }
 
-    /* --- MASTER DIRECTORY FUNCTIONS WITH SR.NO / NAME SEARCH SUPPORT --- */
+    /* --- MASTER DIRECTORY FUNCTIONS WITH SR.NO / NAME SEARCH, HIERARCHY SORT, CUSTOM MOVE & AUTO-RETIREMENT --- */
     function loadMasterDirectory() {
         let stored = localStorage.getItem('nps_master_directory');
         if (stored) {
@@ -1167,32 +1372,111 @@
     }
 
     function saveEmpToMasterDirectory() {
+        let editIdx = parseInt(document.getElementById('masterEditIndex').value);
         let name = document.getElementById('masterEmpName').value.trim();
         let desig = document.getElementById('masterDesignation') ? document.getElementById('masterDesignation').value.trim() : '';
         let pran = document.getElementById('masterPranNo').value.trim().toUpperCase();
         let basic = parseFloat(document.getElementById('masterBasicPay').value) || 0;
+        let dob = document.getElementById('masterDob') ? document.getElementById('masterDob').value : '';
+        let doj = document.getElementById('masterDoj') ? document.getElementById('masterDoj').value : '';
 
         if (!name) {
             triggerNotificationBox('कृपया मास्टर कर्मचारी का नाम दर्ज करें।', false);
             return;
         }
 
-        let existing = npsMasterDirectory.find(e => e.name.toLowerCase() === name.toLowerCase());
-        if (existing) {
-            if (desig) existing.designation = desig;
-            if (pran) existing.pranNo = pran;
-            if (basic > 0) existing.basicPay = basic;
+        if (editIdx >= 0 && editIdx < npsMasterDirectory.length) {
+            npsMasterDirectory[editIdx].name = name;
+            npsMasterDirectory[editIdx].designation = desig;
+            npsMasterDirectory[editIdx].pranNo = pran;
+            npsMasterDirectory[editIdx].basicPay = basic;
+            npsMasterDirectory[editIdx].dob = dob;
+            npsMasterDirectory[editIdx].doj = doj;
         } else {
-            npsMasterDirectory.push({ name: name, designation: desig, pranNo: pran, basicPay: basic });
+            let existing = npsMasterDirectory.find(e => e.name.toLowerCase() === name.toLowerCase());
+            if (existing) {
+                if (desig) existing.designation = desig;
+                if (pran) existing.pranNo = pran;
+                if (basic > 0) existing.basicPay = basic;
+                if (dob) existing.dob = dob;
+                if (doj) existing.doj = doj;
+            } else {
+                npsMasterDirectory.push({
+                    name: name,
+                    designation: desig,
+                    pranNo: pran,
+                    basicPay: basic,
+                    dob: dob,
+                    doj: doj
+                });
+                // New entries are ordered by designation rank (e.g. teachers above Class IV)
+                sortMasterDirectoryByRank();
+            }
         }
 
         localStorage.setItem('nps_master_directory', JSON.stringify(npsMasterDirectory));
-        triggerNotificationBox(`कर्मचारी '${name}' का नाम, पद एवं मूल वेतन मास्टर डायरेक्टरी में सेव हो गया है!`, true);
+        triggerNotificationBox(`कर्मचारी '${name}' का विवरण मास्टर सूची में सेव/अपडेट हो गया है!`, true);
         
+        cancelMasterEdit();
+        checkUpcomingRetirementsAlert();
+    }
+
+    function moveMasterEmpToPosition(index) {
+        let emp = npsMasterDirectory[index];
+        if (!emp) return;
+
+        let totalCount = npsMasterDirectory.length;
+        let inputPos = prompt(`'${emp.name}' को किस क्रम संख्या (1 से ${totalCount}) पर लाना चाहते हैं?`);
+        if (inputPos === null || inputPos.trim() === '') return;
+
+        let targetPos = parseInt(inputPos.trim()) - 1;
+        if (isNaN(targetPos)) {
+            triggerNotificationBox("कृपया सही क्रम संख्या दर्ज करें!", false);
+            return;
+        }
+
+        if (targetPos < 0) targetPos = 0;
+        if (targetPos >= totalCount) targetPos = totalCount - 1;
+
+        let [movedEmp] = npsMasterDirectory.splice(index, 1);
+        npsMasterDirectory.splice(targetPos, 0, movedEmp);
+
+        localStorage.setItem('nps_master_directory', JSON.stringify(npsMasterDirectory));
+        openEmpMasterModal();
+        triggerNotificationBox(`'${movedEmp.name}' को क्रम #${targetPos + 1} पर स्थापित कर दिया गया है।`, true);
+    }
+
+    function editMasterEmp(index) {
+        let emp = npsMasterDirectory[index];
+        if (!emp) return;
+
+        document.getElementById('masterEditIndex').value = index;
+        document.getElementById('masterEmpName').value = emp.name || '';
+        document.getElementById('masterDesignation').value = emp.designation || '';
+        document.getElementById('masterBasicPay').value = emp.basicPay || '';
+        document.getElementById('masterPranNo').value = emp.pranNo || '';
+        document.getElementById('masterDob').value = emp.dob || '';
+        document.getElementById('masterDoj').value = emp.doj || '';
+
+        document.getElementById('btnSaveMaster').innerText = "अपडेट सेव करें";
+        document.getElementById('btnCancelMasterEdit').style.display = "inline-block";
+
+        closeEmpMasterModal();
+        document.getElementById('masterEmpName').focus();
+        triggerNotificationBox(`'${emp.name}' का विवरण एडिट करने के लिए लोड हो गया है।`, true);
+    }
+
+    function cancelMasterEdit() {
+        document.getElementById('masterEditIndex').value = "-1";
         document.getElementById('masterEmpName').value = '';
         if (document.getElementById('masterDesignation')) document.getElementById('masterDesignation').value = '';
         document.getElementById('masterPranNo').value = '';
         document.getElementById('masterBasicPay').value = '';
+        if (document.getElementById('masterDob')) document.getElementById('masterDob').value = '';
+        if (document.getElementById('masterDoj')) document.getElementById('masterDoj').value = '';
+
+        document.getElementById('btnSaveMaster').innerText = "मास्टर में सेव / अपडेट करें";
+        document.getElementById('btnCancelMasterEdit').style.display = "none";
     }
 
     function handleEmpNameInput(inputElem) {
@@ -1202,7 +1486,7 @@
         let oldList = parentDiv.querySelector('.autocomplete-items');
         if (oldList) oldList.remove();
 
-        if (val.length < 2) return;
+        if (val.length < 1) return;
 
         let matched = [];
         if (!isNaN(val)) {
@@ -1210,7 +1494,7 @@
             if (index >= 0 && index < npsMasterDirectory.length) {
                 matched = [ { ...npsMasterDirectory[index], srNo: index + 1 } ];
             }
-        } else {
+        } else if (val.length >= 2) {
             matched = npsMasterDirectory
                 .map((item, idx) => ({ ...item, srNo: idx + 1 }))
                 .filter(e => e.name.toLowerCase().includes(val) || String(e.srNo) === val);
@@ -1226,11 +1510,28 @@
             let itemDiv = document.createElement('div');
             let desigText = item.designation ? ` (${item.designation})` : '';
             let basicText = item.basicPay ? ` - मूल वेतन: ₹${item.basicPay}` : '';
-            itemDiv.innerHTML = `<b>${item.srNo}. ${item.name}</b>${desigText}${basicText}`;
+            let retText = '';
+            if (item.dob && item.designation) {
+                let rc = calculateRetirement(item.dob, item.designation, item.doj || item.dob);
+                retText = ` | Ret: ${rc.retDate}`;
+            }
+            itemDiv.innerHTML = `<b>${item.srNo}. ${item.name}</b>${desigText}${basicText}${retText}`;
             itemDiv.addEventListener('click', function() {
                 inputElem.value = item.name;
                 if (document.getElementById('designation') && item.designation) {
                     document.getElementById('designation').value = item.designation;
+                }
+                if (document.getElementById('retDesignation') && item.designation) {
+                    document.getElementById('retDesignation').value = item.designation;
+                }
+                if (document.getElementById('dob') && item.dob) {
+                    document.getElementById('dob').value = item.dob;
+                }
+                if (document.getElementById('doj') && item.doj) {
+                    document.getElementById('doj').value = item.doj;
+                }
+                if (document.getElementById('joiningDate') && item.doj) {
+                    document.getElementById('joiningDate').value = item.doj;
                 }
                 if (document.getElementById('basicPay') && item.basicPay) {
                     document.getElementById('basicPay').value = item.basicPay;
@@ -1258,9 +1559,51 @@
         if (npsMasterDirectory.length === 0) {
             container.innerHTML = '<p>कोई मास्टर रिकॉर्ड उपलब्ध नहीं है।</p>';
         } else {
-            let html = `<table class="preview-table"><thead><tr><th>क्र.सं. (Sr)</th><th>कर्मचारी का नाम</th><th>पद (Designation)</th><th>मूल वेतन</th><th>PRAN No.</th><th>हटाएं</th></tr></thead><tbody>`;
+            let html = `<table class="preview-table">
+                <thead>
+                    <tr>
+                        <th>क्र.सं.</th>
+                        <th style="text-align:left;">कर्मचारी का नाम</th>
+                        <th>पद (Designation)</th>
+                        <th>मूल वेतन</th>
+                        <th>PRAN No.</th>
+                        <th>जन्मतिथि (DOB)</th>
+                        <th>नियुक्ति तिथि (DOJ)</th>
+                        <th>सेवानिवृत्ति तिथि (Auto)</th>
+                        <th>कार्य (Action)</th>
+                    </tr>
+                </thead><tbody>`;
             npsMasterDirectory.forEach((emp, i) => {
-                html += `<tr><td><b>${i+1}</b></td><td style="text-align:left;"><b>${emp.name}</b></td><td>${emp.designation || '-'}</td><td>${emp.basicPay || '-'}</td><td>${emp.pranNo || '-'}</td><td><button type="button" class="btn-tbl-del" onclick="deleteMasterEmp(${i})">X</button></td></tr>`;
+                let dobDisplay = emp.dob ? formatDate(emp.dob) : '-';
+                let dojDisplay = emp.doj ? formatDate(emp.doj) : '-';
+                let retDisplay = '-';
+                let rowClass = '';
+
+                if (emp.dob && emp.designation) {
+                    let retInfo = calculateRetirement(emp.dob, emp.designation, emp.doj || emp.dob);
+                    retDisplay = `<b>${retInfo.retDate}</b>`;
+                    let checkSoon = isRetiringWithinSixMonths(retInfo.rawRetDate);
+                    if (checkSoon.soon) {
+                        rowClass = 'class="ret-soon-row"';
+                        retDisplay += `<br><span style="font-size:10px; color:#c53030;">(शेष ${checkSoon.daysLeft} दिन)</span>`;
+                    }
+                }
+
+                html += `<tr ${rowClass}>
+                    <td><b>${i+1}</b></td>
+                    <td style="text-align:left;"><b>${emp.name}</b></td>
+                    <td>${emp.designation || '-'}</td>
+                    <td>${emp.basicPay || '-'}</td>
+                    <td>${emp.pranNo || '-'}</td>
+                    <td>${dobDisplay}</td>
+                    <td>${dojDisplay}</td>
+                    <td>${retDisplay}</td>
+                    <td style="white-space:nowrap;">
+                        <button type="button" class="btn-tbl-move" onclick="moveMasterEmpToPosition(${i})">क्रम बदलें</button>
+                        <button type="button" class="btn-tbl-edit" onclick="editMasterEmp(${i})">Edit</button>
+                        <button type="button" class="btn-tbl-del" onclick="deleteMasterEmp(${i})">X</button>
+                    </td>
+                </tr>`;
             });
             html += `</tbody></table>`;
             container.innerHTML = html;
@@ -1277,6 +1620,7 @@
             npsMasterDirectory.splice(index, 1);
             localStorage.setItem('nps_master_directory', JSON.stringify(npsMasterDirectory));
             openEmpMasterModal();
+            checkUpcomingRetirementsAlert();
             triggerNotificationBox("मास्टर रिकॉर्ड हटा दिया गया।", true);
         }
     }
@@ -1309,7 +1653,7 @@
             daFields.forEach(el => el.style.setProperty('display', 'none', 'important'));
             bonusFields.forEach(el => el.style.display = 'flex');
             bankNameFields.forEach(el => el.style.setProperty('display', 'none', 'important'));
-            bankFields.forEach(el => el.style.display = 'flex'); // accountNo shown
+            bankFields.forEach(el => el.style.display = 'flex');
             daBonusFields.forEach(el => el.style.display = 'flex');
             daBonusNpsFields.forEach(el => el.style.display = 'flex');
             daNpsFields.forEach(el => el.style.setProperty('display', 'none', 'important'));
@@ -1465,7 +1809,7 @@
         let retDate;
         let benefitYears = 0, benefitMonths = 0, benefitDays = 0;
 
-        if (teachingStaff.includes(designation)) {
+        if (isTeachingDesignation(designation)) {
             let baseRetYear = year + 62;
             const lastDayOfDobMonth = new Date(baseRetYear, month, 0).getDate();
             let normalRetDate = new Date(baseRetYear, month - 1, lastDayOfDobMonth);
@@ -2040,7 +2384,7 @@
             targetPos = savedEmployeeList.length;
         }
 
-        // 3. कर्मचारी का डेटा सही क्रम पर सुरक्षित रूप से रखें (बाकी कर्मचारी बिना डिलीट हुए नीचे खिसक जाएँगे)
+        // 3. कर्मचारी का डेटा सही क्रम पर सुरक्षित रूप से रखें
         savedEmployeeList.splice(targetPos, 0, empObject);
 
         // 4. सभी कर्मचारियों की क्रम संख्या (Pos #) 1 से पुनर्गठित (Re-index) करें
@@ -2048,22 +2392,32 @@
             emp.id = String(i + 1);
         });
 
-        // 5. मास्टर डायरेक्टरी में सिंक करें
-        if (empObject.name && (empObject.basicPay || empObject.designation)) {
+        // 5. मास्टर डायरेक्टरी में सिंक करें तथा पद के अनुसार क्रम में व्यवस्थित करें
+        if (empObject.name && (empObject.basicPay || empObject.designation || empObject.rawDob)) {
             let mExisting = npsMasterDirectory.find(e => e.name.toLowerCase() === empObject.name.toLowerCase());
             if (!mExisting) {
                 npsMasterDirectory.push({
                     name: empObject.name,
                     designation: empObject.designation || '',
                     basicPay: empObject.basicPay || 0,
-                    pranNo: empObject.pranNo || ''
+                    pranNo: empObject.pranNo || '',
+                    dob: empObject.rawDob || '',
+                    doj: empObject.rawDoj || empObject.joiningDate || ''
                 });
-                localStorage.setItem('nps_master_directory', JSON.stringify(npsMasterDirectory));
+                sortMasterDirectoryByRank();
+            } else {
+                if (empObject.designation) mExisting.designation = empObject.designation;
+                if (empObject.basicPay) mExisting.basicPay = empObject.basicPay;
+                if (empObject.pranNo) mExisting.pranNo = empObject.pranNo;
+                if (empObject.rawDob) mExisting.dob = empObject.rawDob;
+                if (empObject.rawDoj || empObject.joiningDate) mExisting.doj = empObject.rawDoj || empObject.joiningDate;
             }
+            localStorage.setItem('nps_master_directory', JSON.stringify(npsMasterDirectory));
         }
 
         saveToLocalStorageByMode();
         renderMasterTable();
+        checkUpcomingRetirementsAlert();
         triggerNotificationBox('डेटा निर्धारित क्रम पर सफलतापूर्वक सेट/अपडेट हो गया!', true);
         resetFormFieldsForNextEntry();
     }
@@ -2078,6 +2432,10 @@
             document.getElementById('govContry').value = '';
             document.getElementById('arearRemark').value = '';
             document.getElementById('npsRemark').value = '';
+        } else if (currentMode === 'RETIREMENT') {
+            document.getElementById('retDesignation').value = '';
+            document.getElementById('dob').value = '';
+            document.getElementById('doj').value = '';
         } else {
             document.getElementById('basicPay').value = '';
             document.getElementById('daAmount').value = '';
@@ -2096,6 +2454,10 @@
             document.getElementById('govContry').value = '';
             document.getElementById('arearRemark').value = '';
             document.getElementById('npsRemark').value = '';
+        } else if (currentMode === 'RETIREMENT') {
+            document.getElementById('retDesignation').value = '';
+            document.getElementById('dob').value = '';
+            document.getElementById('doj').value = '';
         }
     }
 
@@ -2199,21 +2561,47 @@
         let printBodyHTML = '';
 
         savedEmployeeList.forEach((emp, idx) => {
+            let calc = emp.rawDob ? calculateRetirement(emp.rawDob, emp.designation, emp.rawDoj || emp.rawDob) : {
+                retDate: emp.retDate,
+                totalService: emp.totalService,
+                years: emp.years,
+                months: emp.months,
+                days: emp.days,
+                remainingService: emp.remainingService,
+                rawRetDate: null
+            };
+            let checkSoon = isRetiringWithinSixMonths(calc.rawRetDate);
+            let rowHighlight = checkSoon.soon ? 'class="ret-soon-row"' : '';
+            let badgeHtml = checkSoon.soon ? `<br><span style="font-size:10px; color:#c53030;">⚠️ 6 माह के भीतर (${checkSoon.daysLeft} दिन)</span>` : '';
+
             let rowCells = `
                 <td>${idx + 1}</td>
                 <td style="text-align:left;" class="print-emp-name"><b>${toTitleCase(emp.name)}</b></td>
                 <td class="print-emp-desig">${emp.designation}</td>
                 <td>${emp.dob}</td>
                 <td>${emp.doj}</td>
-                <td><b>${emp.retDate}</b></td>
-                <td>${emp.totalService}</td>
-                <td>${emp.years}</td>
-                <td>${emp.months}</td>
-                <td>${emp.days}</td>
-                <td><b>${emp.remainingService}</b></td>`;
+                <td><b>${calc.retDate}</b>${badgeHtml}</td>
+                <td>${calc.totalService}</td>
+                <td>${calc.years}</td>
+                <td>${calc.months}</td>
+                <td>${calc.days}</td>
+                <td><b>${calc.remainingService}</b></td>`;
 
-            printBodyHTML += `<tr>${rowCells}</tr>`;
-            previewBodyHTML += `<tr>${rowCells}<td class="no-print-col"><button type="button" class="btn-tbl-del" onclick="deleteSpecificEmpById('${emp.id}')">X</button></td></tr>`;
+            let printRowCells = `
+                <td>${idx + 1}</td>
+                <td style="text-align:left;" class="print-emp-name"><b>${toTitleCase(emp.name)}</b></td>
+                <td class="print-emp-desig">${emp.designation}</td>
+                <td>${emp.dob}</td>
+                <td>${emp.doj}</td>
+                <td><b>${calc.retDate}</b></td>
+                <td>${calc.totalService}</td>
+                <td>${calc.years}</td>
+                <td>${calc.months}</td>
+                <td>${calc.days}</td>
+                <td><b>${calc.remainingService}</b></td>`;
+
+            printBodyHTML += `<tr>${printRowCells}</tr>`;
+            previewBodyHTML += `<tr ${rowHighlight}>${rowCells}<td class="no-print-col"><button type="button" class="btn-tbl-del" onclick="deleteSpecificEmpById('${emp.id}')">X</button></td></tr>`;
         });
 
         document.getElementById('previewTbody').innerHTML = previewBodyHTML;
@@ -2783,7 +3171,7 @@
                 <td><b>${formatPrintAmount(emp.nagad)}</b></td>`;
 
             printBodyHTML += `<tr>${commonCellsPrint}</tr>`;
-            previewBodyHTML += `<tr>${rowCellsPreview = commonCellsPreview}<td class="no-print-col"><button type="button" class="btn-tbl-del" onclick="deleteSpecificEmpById('${emp.id}')">X</button></td></tr>`;
+            previewBodyHTML += `<tr>${commonCellsPreview}<td class="no-print-col"><button type="button" class="btn-tbl-del" onclick="deleteSpecificEmpById('${emp.id}')">X</button></td></tr>`;
         });
 
         document.getElementById('previewTbody').innerHTML = previewBodyHTML;
@@ -2964,7 +3352,6 @@
 
         let removedEmp = savedEmployeeList.splice(index, 1)[0];
         
-        // Re-index remaining employees sequentially
         savedEmployeeList.forEach((emp, i) => {
             emp.id = String(i + 1);
         });
@@ -2980,7 +3367,6 @@
         if (index >= 0) {
             let removedEmp = savedEmployeeList.splice(index, 1)[0];
             
-            // Re-index remaining employees sequentially
             savedEmployeeList.forEach((emp, i) => {
                 emp.id = String(i + 1);
             });
