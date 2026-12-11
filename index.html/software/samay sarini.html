@@ -13,6 +13,10 @@
             padding: 0;
         }
 
+        html, body {
+            height: auto;
+        }
+
         body {
             font-family: 'Poppins', sans-serif;
             background-color: #f0f2f5;
@@ -222,25 +226,32 @@
             margin-bottom: 10px;
         }
 
+        /* EXCEL-STYLE TABLE DESIGN */
         #section-sarini-root table {
             width: 100%;
             border-collapse: collapse;
             font-size: var(--font-size, 11px);
             background: #fff;
+            table-layout: auto;
         }
 
         #section-sarini-root th, #section-sarini-root td {
             border: 1px solid #000;
-            padding: var(--row-padding, 6px) var(--col-width-factor, 4px);
+            padding: var(--row-padding, 4px) var(--col-width-factor, 4px);
             text-align: center;
             vertical-align: middle;
             color: #000;
+            height: var(--excel-row-height, 28px);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
         }
 
         #table-format-1 th:nth-child(2),
         #table-format-1 td:nth-child(2) {
             text-align: left !important;
             padding-left: 8px;
+            white-space: nowrap;
         }
 
         #section-sarini-root th {
@@ -248,55 +259,55 @@
             color: #000 !important;
             font-weight: 700;
             font-size: calc(var(--font-size, 11px) + 1px);
+            height: auto;
         }
 
-        input.editable-cell {
+        /* EXCEL-STYLE EDITABLE CELLS (NEVER HIDES TEXT) */
+        .excel-cell-editor {
             width: 100%;
-            border: none !important;
-            outline: none !important;
-            background: transparent;
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             text-align: center;
             font-family: 'Poppins', sans-serif;
             font-weight: var(--cell-font-weight, 600);
             font-size: var(--font-size, 11px);
-            padding: 2px;
+            line-height: 1.25;
             color: #000;
-            box-shadow: none !important;
+            outline: none;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow: visible;
+            cursor: cell;
+            padding: 1px 2px;
         }
 
-        #table-format-1 td:nth-child(2) input.editable-cell {
-            text-align: left !important;
+        #table-format-1 td:nth-child(2) .excel-cell-editor {
+            justify-content: flex-start;
+            text-align: left;
+            white-space: nowrap;
         }
 
-        input.editable-cell:focus {
-            background: #f0f0f0;
-            outline: 1px solid #000 !important;
+        .excel-cell-editor:focus {
+            background: #fffde7;
+            outline: 1.5px solid #1a73e8 !important;
         }
 
-        textarea.editable-cell {
-            width: 100%;
-            border: none !important;
-            outline: none !important;
-            background: transparent;
-            text-align: center;
-            font-family: 'Poppins', sans-serif;
-            font-weight: var(--cell-font-weight, 600);
-            font-size: var(--font-size, 11px);
-            resize: none !important;
-            overflow: hidden;
-            min-height: var(--textarea-min-height, 32px);
-            line-height: 1.3;
-            color: #000;
-            box-shadow: none !important;
-        }
-
-        textarea.editable-cell.period-8-cell {
+        .excel-cell-editor.period-8-cell {
             font-size: var(--p8-font-size, 9px) !important;
+            line-height: 1.15;
         }
 
-        textarea.editable-cell:focus {
-            background: #f0f0f0;
-            outline: 1px solid #000 !important;
+        /* टकराने वाली घंटी के लिए गाढ़ा लाल रंग */
+        #section-sarini-root td.collision-cell {
+            background-color: #c62828 !important;
+            color: #ffffff !important;
+        }
+        #section-sarini-root td.collision-cell .excel-cell-editor {
+            background-color: transparent !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
         }
 
         .quick-textarea {
@@ -317,14 +328,15 @@
             background-color: #eaeaea !important;
             font-weight: bold;
             color: #000;
-            writing-mode: vertical-rl;
-            transform: rotate(180deg);
-            padding: 4px !important;
-            letter-spacing: 2px;
-            font-size: var(--font-size, 11px);
+            padding: 2px !important;
+            font-size: calc(var(--font-size, 11px) + 1px);
+            white-space: nowrap;
             text-align: center;
             vertical-align: middle;
-            border: 1px solid #000 !important;
+            border-left: 1px solid #000 !important;
+            border-right: 1px solid #000 !important;
+            border-top: none !important;
+            border-bottom: none !important;
         }
 
         .action-btns {
@@ -532,23 +544,27 @@
         }
 
 
-        /* --- PRINT MEDIA SETTINGS --- */
+        /* --- PRINT MEDIA SETTINGS (EXCEL SINGLE-PAGE FIT FORMAT) --- */
         @media print {
             @page {
                 size: A4 landscape;
-                margin: 0;
+                margin: 4mm;
             }
 
-            body {
-                background: none !important;
+            html, body {
+                background: #fff !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
                 color: #000 !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
 
-            .master-nav, .top-controls, .control-panel-exam, .btn-add, .print-btn, .quick-entry-box, .row-action-group, th.no-print, td.no-print, .exam-action-bar {
+            .master-nav, .top-controls, .control-panel-exam, .btn-add, .print-btn, .quick-entry-box, .row-action-group, th.no-print, td.no-print, .exam-action-bar, .action-btns, input[type="file"], #pendriveFileInput {
                 display: none !important;
             }
 
@@ -558,14 +574,55 @@
 
             .module-section.active {
                 display: block !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                zoom: var(--effective-print-zoom, 1);
             }
 
             #section-sarini-root .container-sarini {
                 box-shadow: none !important;
+                border-radius: 0 !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 width: 100% !important;
                 max-width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+            }
+
+            #section-sarini-root .school-header-sarini {
+                margin-bottom: 2px !important;
+                padding-bottom: 2px !important;
+                border-bottom: 1.5px solid #000 !important;
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+
+            #section-sarini-root .school-header-sarini h1 {
+                font-size: 16px !important;
+                line-height: 1.1 !important;
+                margin: 0 !important;
+            }
+
+            #section-sarini-root .school-header-sarini h2 {
+                font-size: 11px !important;
+                margin: 1px 0 0 0 !important;
+            }
+
+            #section-sarini-root .section-title {
+                font-size: 11px !important;
+                margin-bottom: 2px !important;
+                line-height: 1.1 !important;
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+
+            #section-sarini-root .table-responsive {
+                overflow: visible !important;
+                margin-bottom: 0 !important;
+                height: auto !important;
             }
 
             #section-sarini-root .timetable-section {
@@ -574,6 +631,7 @@
 
             #section-sarini-root .timetable-section.active {
                 display: block !important;
+                height: auto !important;
             }
 
             #table-format-2 th:first-child,
@@ -585,41 +643,63 @@
                 font-size: var(--font-size, 10px) !important;
                 width: 100% !important;
                 border-collapse: collapse !important;
+                border: 1.2px solid #000 !important;
+                table-layout: auto !important;
                 page-break-inside: auto !important;
-            }
-
-            #section-sarini-root tr {
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
             }
 
             #section-sarini-root thead {
                 display: table-header-group !important;
             }
 
+            #section-sarini-root tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
             #section-sarini-root th, #section-sarini-root td {
                 border: 1px solid #000 !important;
-                padding: var(--row-padding, 5px) var(--col-width-factor, 3px) !important;
+                padding: var(--row-padding, 2px) var(--col-width-factor, 2px) !important;
+                height: var(--excel-row-height, 24px) !important;
                 color: #000 !important;
+                line-height: 1.15 !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                overflow: visible !important;
+                white-space: normal !important;
+                word-break: break-word !important;
             }
 
             #table-format-1 th:nth-child(2),
             #table-format-1 td:nth-child(2) {
                 text-align: left !important;
-                padding-left: 6px !important;
+                padding-left: 4px !important;
+                white-space: nowrap !important;
             }
 
             #section-sarini-root th {
-                background-color: #dcdcdc !important;
+                background-color: #e6e6e6 !important;
                 color: #000 !important;
+                font-weight: 700 !important;
+                height: auto !important;
             }
 
             .break-cell {
-                border: 1px solid #000 !important;
-                background-color: #eaeaea !important;
+                border-left: 1px solid #000 !important;
+                border-right: 1px solid #000 !important;
+                border-top: none !important;
+                border-bottom: none !important;
+                background-color: #f0f0f0 !important;
+                padding: 1px !important;
+                font-size: calc(var(--font-size, 10px) + 1px) !important;
+                white-space: nowrap !important;
+                text-align: center !important;
+                vertical-align: middle !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
             }
 
-            input.editable-cell, textarea.editable-cell {
+            .excel-cell-editor {
                 border: none !important;
                 outline: none !important;
                 background: transparent !important;
@@ -627,32 +707,88 @@
                 font-size: var(--font-size, 10px) !important;
                 font-weight: var(--cell-font-weight, 600) !important;
                 color: #000 !important;
-                resize: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                line-height: 1.15 !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                white-space: pre-wrap !important;
+                word-break: break-word !important;
                 -webkit-text-fill-color: #000 !important;
             }
 
-            #table-format-1 td:nth-child(2) input.editable-cell {
+            #table-format-1 td:nth-child(2) .excel-cell-editor {
                 text-align: left !important;
+                justify-content: flex-start !important;
+                white-space: nowrap !important;
             }
 
-            textarea.editable-cell.period-8-cell {
+            .excel-cell-editor.period-8-cell {
                 font-size: var(--p8-font-size, 9px) !important;
+                line-height: 1.1 !important;
                 -webkit-text-fill-color: #000 !important;
             }
 
+            /* Excel Format Print for Home Exam Module */
             #section-exam-root.active .page-exam {
                 display: block !important;
                 box-shadow: none !important;
-                margin: 0 auto !important;
-                width: 297mm !important;
-                min-height: 210mm !important;
-                height: 100% !important;
-                padding: 15mm !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-height: 0 !important;
+                height: auto !important;
+                padding: 2mm 3mm !important;
+                overflow: visible !important;
+            }
+
+            #section-exam-root .school-header-exam {
+                margin-bottom: 6px !important;
+            }
+
+            #section-exam-root .school-header-exam h1 {
+                margin-bottom: 2px !important;
+                line-height: 1.15 !important;
+            }
+
+            #section-exam-root .page-exam table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                border: 1.2px solid #000 !important;
+                margin-bottom: 8px !important;
+            }
+
+            #section-exam-root .page-exam tr,
+            #section-exam-root .page-exam th,
+            #section-exam-root .page-exam td {
+                border: 1px solid #000 !important;
+                padding: var(--exam-table-padding, 4px) 2px !important;
+                line-height: 1.15 !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                overflow: visible !important;
+            }
+
+            #section-exam-root .page-exam th {
+                background-color: #e6e6e6 !important;
+            }
+
+            #section-exam-root .footer-note-exam {
+                margin-top: 6px !important;
+                line-height: 1.25 !important;
+            }
+
+            #section-exam-root .principal-sign-exam {
+                float: none !important;
+                text-align: right !important;
+                margin-top: 16px !important;
+                margin-right: 40px !important;
             }
         }
     </style>
 </head>
-<body id="bodyRoot" style="--row-padding: 6px; --col-width-factor: 4px; --textarea-min-height: 32px; --font-size: 11px; --p8-font-size: 9px; --cell-font-weight: 600; --exam-font-size: 13px; --exam-table-padding: 6px;">
+<body id="bodyRoot" style="--row-padding: 3px; --excel-row-height: 28px; --col-width-factor: 4px; --font-size: 11px; --p8-font-size: 9px; --cell-font-weight: 600; --exam-font-size: 13px; --exam-table-padding: 6px; --print-scale-num: 1; --effective-print-zoom: 1;">
 
     <!-- Hidden Input for Loading Pendrive Backup File -->
     <input type="file" id="pendriveFileInput" accept=".json" style="display:none;" onchange="handlePendriveBackupFile(event)">
@@ -667,7 +803,7 @@
          MODULE 1: SAMAY SARINI SOFTWARE
     -------------------------------------------------------->
     <div id="section-sarini-root" class="module-section active">
-        <div class="container-sarini">
+        <div class="container-sarini" id="sariniContainer">
             <!-- School Header -->
             <div class="school-header-sarini">
                 <h1>श्री कृष्ण इण्टरमीडिएट कालेज, सेमरा कठकुइयाँ, कुशीनगर</h1>
@@ -689,7 +825,20 @@
                     </select>
 
                     <label for="rowPaddingInput" style="margin-left: 3px;">रो ऊंचाई:</label>
-                    <input type="number" id="rowPaddingInput" value="2" min="1" max="20" style="width: 38px;" oninput="updateRowHeight(this.value)"> px
+                    <input type="number" id="rowPaddingInput" value="3" min="0" max="30" style="width: 38px;" oninput="updateRowHeight(this.value)"> px
+
+                    <label for="printScaleSelect" style="margin-left: 3px;" title="Excel पेज फिटिंग (Scale)">प्रिंट स्केल:</label>
+                    <select id="printScaleSelect" class="print-select" onchange="updatePrintScale(this.value)">
+                        <option value="auto" selected>Auto (1 पेज फिट)</option>
+                        <option value="100">100% (सामान्य)</option>
+                        <option value="95">95%</option>
+                        <option value="90">90%</option>
+                        <option value="85">85%</option>
+                        <option value="80">80%</option>
+                        <option value="75">75%</option>
+                        <option value="70">70%</option>
+                        <option value="65">65%</option>
+                    </select>
 
                     <label for="colWidthInput" style="margin-left: 3px;">कॉलम चौड़ाई:</label>
                     <input type="number" id="colWidthInput" value="2" min="1" max="20" style="width: 38px;" oninput="updateColWidth(this.value)"> px
@@ -811,7 +960,7 @@
 
             <!-- Print Control -->
             <div style="text-align: center; margin-top: 15px;" class="top-controls no-print">
-                <button class="print-btn" onclick="triggerSariniPrint()">🖨 चयनित समय सारिणी प्रिंट करें</button>
+                <button class="print-btn" onclick="triggerSariniPrint()">🖨 चयनित समय सारिणी प्रिंट करें (1 पेज फिट)</button>
             </div>
         </div>
     </div>
@@ -829,7 +978,19 @@
             </div>
             <div>
                 <label>Table Spacing (Padding):</label>
-                <input type="range" id="paddingRange" min="4" max="12" value="6" oninput="updateExamStyles()">
+                <input type="range" id="paddingRange" min="1" max="14" value="6" oninput="updateExamStyles()">
+            </div>
+            <div>
+                <label>प्रिंट स्केल (Excel Fit):</label>
+                <select id="examPrintScaleSelect" onchange="updatePrintScale(this.value)" style="padding: 5px; font-size: 13px; border: 1px solid #ccc; border-radius: 4px;">
+                    <option value="auto" selected>Auto (1 पेज फिट)</option>
+                    <option value="100">100% (सामान्य)</option>
+                    <option value="95">95%</option>
+                    <option value="90">90%</option>
+                    <option value="85">85%</option>
+                    <option value="80">80%</option>
+                    <option value="75">75%</option>
+                </select>
             </div>
             <button onclick="saveExamData()">Save Local Storage</button>
             <button onclick="exportDataToPendriveFile()" style="background: #d97706;">💾 पेनड्राइव में सीधे अपडेट करें</button>
@@ -874,7 +1035,7 @@
 
     <!-- SCRIPT LOGIC -->
     <script>
-        let loadedFileHandle = null; // PenDrive File Handle ke liye
+        let loadedFileHandle = null;
 
         function switchModule(mod) {
             document.getElementById('section-sarini-root').classList.remove('active');
@@ -928,25 +1089,277 @@
         let dataF2 = JSON.parse(JSON.stringify(defaultDataF2));
         const periodNames = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
-        function autoResizeTextarea(el) {
-            el.style.height = 'auto';
-            el.style.height = (el.scrollHeight) + 'px';
+        function escapeHtml(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function normalizeClassCode(rawCls) {
+            if (!rawCls) return "";
+            let cleaned = rawCls
+                .replace(/[०-९]/g, d => "0123456789"["०-९".indexOf(d)])
+                .replace(/[^A-Za-z0-9]/g, '')
+                .toUpperCase();
+            if (/^(XII|XI|X|IX|VIII|VII|VI)$/.test(cleaned)) {
+                cleaned += "A";
+            }
+            return cleaned;
+        }
+
+        function normalizeSubjectName(rawSub) {
+            if (!rawSub) return "";
+            return rawSub
+                .replace(/\([^)]*\)/g, '')
+                .replace(/हिन्दी/g, 'हिंदी')
+                .replace(/सामाजिक\s*विज्ञान/g, 'सा० विज्ञान')
+                .replace(/सा०\s*विषय/g, 'सा० विषय')
+                .replace(/नागरिक\s*शास्त्र/g, 'ना० शास्त्र')
+                .replace(/ना०शा०/g, 'ना० शास्त्र')
+                .replace(/गृह\s*विज्ञान/g, 'गृह विज्ञान')
+                .replace(/गृह\s*शिल्प/g, 'गृह शिल्प')
+                .replace(/व्याकरण/g, 'व्या०')
+                .replace(/प्रयोगात्मक/g, 'प्रयो०')
+                .replace(/^[\s\-\/,.:;]+|[\s\-\/,.:;]+$/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function normalizeTeacherName(rawTeacher) {
+            if (!rawTeacher) return "";
+            return rawTeacher
+                .replace(/\([^)]*\)/g, '')
+                .replace(/^(श्री|श्रीमती|कुमारी|डॉ०|डॉ)\s*/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function extractDayCodes(text) {
+            if (!text) return ['ALL'];
+            const daysFound = new Set();
+            if (/सोमवार|\bसो०\b/i.test(text)) daysFound.add('MON');
+            if (/मंगलवार|\bमं०\b/i.test(text)) daysFound.add('TUE');
+            if (/बुधवार|\bबु०\b/i.test(text)) daysFound.add('WED');
+            if (/गुरुवार|बृहस्पतिवार|\bगु०\b|\bबृ०\b|\bवृ०\b/i.test(text)) daysFound.add('THU');
+            if (/शुक्रवार|\bशु०\b/i.test(text)) daysFound.add('FRI');
+            if (/शनिवार|\bश०\b/i.test(text)) daysFound.add('SAT');
+            return daysFound.size > 0 ? Array.from(daysFound) : ['ALL'];
+        }
+
+        function extractClassSubjectPairsFromF1Cell(cellText) {
+            if (!cellText || cellText.trim() === "-" || cellText.trim() === "") return [];
+            const lines = cellText.split(/\r?\n/).map(l => l.trim()).filter(l => l && l !== "-");
+            const pairs = [];
+
+            let cellClasses = [];
+            let nonClassLines = [];
+
+            lines.forEach(line => {
+                const lineDayCodes = extractDayCodes(line);
+                const lineWithoutParens = line.replace(/\([^)]*\)/g, ' ');
+                const matches = [...lineWithoutParens.matchAll(/\b(XII|XI|X|IX|VIII|VII|VI)\s*([A-D])?\b/gi)];
+                if (matches.length > 0) {
+                    const remainingText = lineWithoutParens.replace(/\b(XII|XI|X|IX|VIII|VII|VI)\s*([A-D])?\b/gi, '').trim();
+                    const cleanSub = normalizeSubjectName(remainingText);
+                    if (cleanSub.length >= 2) {
+                        matches.forEach(m => {
+                            const clsCode = normalizeClassCode((m[1] || '') + (m[2] || ''));
+                            if (clsCode) pairs.push({ cls: clsCode, sub: cleanSub, days: lineDayCodes });
+                        });
+                    } else {
+                        matches.forEach(m => {
+                            const clsCode = normalizeClassCode((m[1] || '') + (m[2] || ''));
+                            if (clsCode) cellClasses.push({ cls: clsCode, days: lineDayCodes });
+                        });
+                    }
+                } else {
+                    const cleanSub = normalizeSubjectName(line);
+                    if (cleanSub.length >= 2) {
+                        nonClassLines.push({ sub: cleanSub, days: lineDayCodes });
+                    }
+                }
+            });
+
+            if (cellClasses.length > 0 && nonClassLines.length > 0) {
+                const combinedSub = nonClassLines.map(x => x.sub).join(' ');
+                const subDays = nonClassLines.flatMap(x => x.days);
+                cellClasses.forEach(cObj => {
+                    const mergedDays = Array.from(new Set([...cObj.days, ...subDays])).filter(d => d !== 'ALL');
+                    pairs.push({
+                        cls: cObj.cls,
+                        sub: combinedSub,
+                        days: mergedDays.length > 0 ? mergedDays : ['ALL']
+                    });
+                });
+            }
+
+            return pairs;
+        }
+
+        function applyCollisionHighlightClasses(collidingF1Cells, collidingF2Cells) {
+            document.querySelectorAll('#section-sarini-root td.collision-cell').forEach(td => {
+                td.classList.remove('collision-cell');
+            });
+
+            collidingF1Cells.forEach(({ rIdx, pIdx }) => {
+                const tr = document.querySelectorAll('#tbody-f1 tr')[rIdx];
+                if (tr) {
+                    const cellEd = tr.querySelector(`.excel-cell-editor[data-pidx="${pIdx}"]`);
+                    if (cellEd && cellEd.parentElement) {
+                        cellEd.parentElement.classList.add('collision-cell');
+                    }
+                }
+            });
+
+            collidingF2Cells.forEach(({ rIdx, pIdx }) => {
+                const tr = document.querySelectorAll('#tbody-f2 tr')[rIdx];
+                if (tr) {
+                    const cellEd = tr.querySelector(`.excel-cell-editor[data-pidx="${pIdx}"]`);
+                    if (cellEd && cellEd.parentElement) {
+                        cellEd.parentElement.classList.add('collision-cell');
+                    }
+                }
+            });
+        }
+
+        function checkSubjectClassCollisions() {
+            const collisions = [];
+            const collidingF1Cells = [];
+            const collidingF2Cells = [];
+            const format1Label = "फॉर्मेट 1 (अध्यापकवार)";
+            const format2Label = "फॉर्मेट 2 (कक्षावार)";
+
+            const f1Map = new Map();
+            dataF1.forEach((row, rIdx) => {
+                const teacherName = (row.name || `अध्यापक ${rIdx + 1}`).trim();
+                for (let pIdx = 0; pIdx < 8; pIdx++) {
+                    const cellText = row.periods[pIdx] || "-";
+                    const pairs = extractClassSubjectPairsFromF1Cell(cellText);
+                    pairs.forEach(pair => {
+                        pair.days.forEach(dayCode => {
+                            const key = `${pIdx}__${dayCode}__${pair.cls}__${pair.sub}`;
+                            if (!f1Map.has(key)) {
+                                f1Map.set(key, { pIdx, dayCode, cls: pair.cls, sub: pair.sub, teachers: [], cells: [] });
+                            }
+                            const entry = f1Map.get(key);
+                            if (!entry.teachers.includes(teacherName)) {
+                                entry.teachers.push(teacherName);
+                            }
+                            entry.cells.push({ rIdx, pIdx });
+                        });
+                    });
+                }
+            });
+
+            f1Map.forEach(entry => {
+                if (entry.teachers.length > 1) {
+                    const pName = periodNames[entry.pIdx] || (entry.pIdx + 1);
+                    const dayInfo = entry.dayCode !== 'ALL' ? ` (${entry.dayCode})` : '';
+                    collisions.push(`[${format1Label}] घंटी ${pName}${dayInfo} में '${entry.sub}' विषय और कक्षा '${entry.cls}' टकरा रही है — अध्यापक: ${entry.teachers.join(", ")}`);
+                    entry.cells.forEach(c => collidingF1Cells.push(c));
+                }
+            });
+
+            const f2SubMap = new Map();
+            const f2TeacherMap = new Map();
+
+            dataF2.forEach((row, rIdx) => {
+                const clsCode = normalizeClassCode(row.cls || `कक्षा ${rIdx + 1}`);
+                for (let pIdx = 0; pIdx < 8; pIdx++) {
+                    const cellText = row.periods[pIdx] || "-";
+                    if (!cellText || cellText.trim() === "-" || cellText.trim() === "") continue;
+                    const lines = cellText.split(/\r?\n/).map(l => l.trim()).filter(l => l && l !== "-");
+                    lines.forEach(line => {
+                        const parts = line.split('/');
+                        const subPart = normalizeSubjectName(parts[0] || "");
+                        const rawTeacher = (parts[1] || "").trim();
+                        const normTeacher = normalizeTeacherName(rawTeacher);
+                        const lineDays = extractDayCodes(line);
+
+                        lineDays.forEach(dayCode => {
+                            if (subPart) {
+                                const subKey = `${pIdx}__${dayCode}__${clsCode}__${subPart}`;
+                                if (!f2SubMap.has(subKey)) {
+                                    f2SubMap.set(subKey, { pIdx, dayCode, cls: clsCode, sub: subPart, teachers: [], cells: [] });
+                                }
+                                const subEntry = f2SubMap.get(subKey);
+                                const displayTeacher = rawTeacher || "अज्ञात अध्यापक";
+                                if (!subEntry.teachers.includes(displayTeacher)) {
+                                    subEntry.teachers.push(displayTeacher);
+                                }
+                                subEntry.cells.push({ rIdx, pIdx });
+                            }
+
+                            if (normTeacher) {
+                                const tKey = `${pIdx}__${dayCode}__${normTeacher}`;
+                                if (!f2TeacherMap.has(tKey)) {
+                                    f2TeacherMap.set(tKey, { pIdx, dayCode, teacherName: rawTeacher, occurrences: [], cells: [] });
+                                }
+                                const tEntry = f2TeacherMap.get(tKey);
+                                tEntry.occurrences.push({ rIdx, pIdx, cls: clsCode, sub: subPart });
+                                tEntry.cells.push({ rIdx, pIdx });
+                            }
+                        });
+                    });
+                }
+            });
+
+            f2SubMap.forEach(entry => {
+                if (entry.teachers.length > 1) {
+                    const pName = periodNames[entry.pIdx] || (entry.pIdx + 1);
+                    const dayInfo = entry.dayCode !== 'ALL' ? ` (${entry.dayCode})` : '';
+                    collisions.push(`[${format2Label}] घंटी ${pName}${dayInfo} में '${entry.sub}' विषय और कक्षा '${entry.cls}' टकरा रही है — अध्यापक: ${entry.teachers.join(", ")}`);
+                    entry.cells.forEach(c => collidingF2Cells.push(c));
+                }
+            });
+
+            f2TeacherMap.forEach(entry => {
+                if (entry.occurrences.length > 1) {
+                    const pName = periodNames[entry.pIdx] || (entry.pIdx + 1);
+                    const dayInfo = entry.dayCode !== 'ALL' ? ` (${entry.dayCode})` : '';
+                    const detailList = entry.occurrences.map(o => `${o.cls}${o.sub ? ' (' + o.sub + ')' : ''}`).join(", ");
+                    collisions.push(`[${format2Label}] घंटी ${pName}${dayInfo} में अध्यापक '${entry.teacherName}' का नाम ${entry.occurrences.length} जगह आ रहा है (${detailList})`);
+                    entry.cells.forEach(c => collidingF2Cells.push(c));
+                }
+            });
+
+            applyCollisionHighlightClasses(collidingF1Cells, collidingF2Cells);
+
+            if (collisions.length > 0) {
+                const uniqueAlerts = Array.from(new Set(collisions));
+                alert("⚠️ चेतावनी: घंटी में टकराव पाया गया!\n\n" + uniqueAlerts.join("\n\n"));
+            }
         }
 
         function toggleBoldText(isBold) {
             const root = document.getElementById('bodyRoot');
             root.style.setProperty('--cell-font-weight', isBold ? '700' : '400');
-            setTimeout(() => {
-                document.querySelectorAll('#section-sarini-root textarea.editable-cell').forEach(el => autoResizeTextarea(el));
-            }, 50);
         }
 
         function updateRowHeight(val) {
             const root = document.getElementById('bodyRoot');
-            const num = parseInt(val) || 6;
-            root.style.setProperty('--row-padding', num + 'px');
-            root.style.setProperty('--textarea-min-height', (num * 4 + 8) + 'px');
-            document.querySelectorAll('#section-sarini-root textarea.editable-cell').forEach(el => autoResizeTextarea(el));
+            let num = parseInt(val);
+            if (isNaN(num)) num = 3;
+            root.style.setProperty('--row-padding', Math.min(num, 12) + 'px');
+            const excelRowH = Math.max(20, num * 3 + 20);
+            root.style.setProperty('--excel-row-height', excelRowH + 'px');
+        }
+
+        function updatePrintScale(val) {
+            const root = document.getElementById('bodyRoot');
+            if (val === 'auto') {
+                root.style.setProperty('--print-scale-num', 'auto');
+            } else {
+                const num = parseInt(val) || 100;
+                root.style.setProperty('--print-scale-num', (num / 100).toString());
+            }
+            const s1 = document.getElementById('printScaleSelect');
+            const s2 = document.getElementById('examPrintScaleSelect');
+            if (s1 && s1.value !== String(val)) s1.value = String(val);
+            if (s2 && s2.value !== String(val)) s2.value = String(val);
         }
 
         function updateColWidth(val) {
@@ -959,7 +1372,6 @@
             const root = document.getElementById('bodyRoot');
             const num = parseInt(val) || 11;
             root.style.setProperty('--font-size', num + 'px');
-            document.querySelectorAll('#section-sarini-root textarea.editable-cell').forEach(el => autoResizeTextarea(el));
         }
 
         function updateP8FontSize(val) {
@@ -1017,6 +1429,7 @@
             }
             saveSettingsSilently();
             renderTables();
+            checkSubjectClassCollisions();
             alert('✅ सफलतापूर्वक अपडेट हो गया!');
         }
 
@@ -1064,6 +1477,7 @@
             }
             saveSettingsSilently();
             renderTables();
+            checkSubjectClassCollisions();
             alert('✅ सफलतापूर्वक अपडेट हो गया!');
         }
 
@@ -1076,7 +1490,8 @@
                 fontSize: document.getElementById('fontSizeInput').value,
                 p8FontSize: document.getElementById('p8FontSizeInput').value,
                 isBold: document.getElementById('boldCheckbox').checked,
-                printMode: document.getElementById('printSelect').value
+                printMode: document.getElementById('printSelect').value,
+                printScale: document.getElementById('printScaleSelect').value
             };
             localStorage.setItem('skic_timetable_settings', JSON.stringify(settings));
             localStorage.setItem('skic_timetable_dataF1', JSON.stringify(dataF1));
@@ -1085,6 +1500,7 @@
 
         function saveSettings() {
             saveSettingsSilently();
+            checkSubjectClassCollisions();
             alert('✅ सेटिंग्स और समय सारिणी का डेटा Local Storage में सेव हो गया है!');
         }
 
@@ -1108,10 +1524,8 @@
 
             const jsonDataString = JSON.stringify(fullDataPackage, null, 2);
 
-            // Check if modern File System Access API is supported (Direct Overwrite)
             if (window.showSaveFilePicker) {
                 try {
-                    // Agar pehle se file handle hai, toh usi me direct overwrite karega
                     if (!loadedFileHandle) {
                         const opts = {
                             suggestedName: 'Samay_Sarini_Pendrive_Data.json',
@@ -1133,12 +1547,11 @@
                     if (err.name !== 'AbortError') {
                         console.log("FilePicker fallback to download mode");
                     } else {
-                        return; // User cancelled
+                        return;
                     }
                 }
             }
 
-            // Fallback for browsers that don't support showSaveFilePicker
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(jsonDataString);
             const downloadAnchor = document.createElement('a');
             downloadAnchor.setAttribute("href", dataStr);
@@ -1153,12 +1566,6 @@
         async function handlePendriveBackupFile(event) {
             const file = event.target.files[0];
             if (!file) return;
-
-            // Store file handle if available via modern input
-            if (event.target.files && event.target.files.length > 0 && window.showSaveFilePicker) {
-                // We can't directly grab handle from normal input easily without showOpenFilePicker, 
-                // but we can offer standard file reading:
-            }
 
             const reader = new FileReader();
             reader.onload = function(e) {
@@ -1222,6 +1629,9 @@
                         document.getElementById('printSelect').value = settings.printMode;
                         onPrintSelectChange(settings.printMode);
                     }
+                    if (settings.printScale) {
+                        updatePrintScale(settings.printScale);
+                    }
                 } catch (e) { console.error(e); }
             }
             const savedF1 = localStorage.getItem('skic_timetable_dataF1');
@@ -1239,10 +1649,14 @@
             }
         }
 
+        function getBreakCellText(index, totalRows) {
+            return "मध्यान्तर";
+        }
+
         function renderTables() {
             const recessAfter = parseInt(document.getElementById('recessAfter').value);
             
-            // Table 1
+            // Table 1 (Excel-style contenteditable cells so text never hides)
             const thead1 = document.getElementById('thead-f1');
             let hRow1 = `<tr><th style="width: 3.5%;">क्रम सं०</th><th style="width: 12%;">कक्षाध्यापक का नाम</th>`;
             for (let i = 0; i < 8; i++) {
@@ -1254,14 +1668,17 @@
 
             const tbody1 = document.getElementById('tbody-f1');
             tbody1.innerHTML = '';
+            const totalRows1 = dataF1.length;
             dataF1.forEach((row, index) => {
                 let tr = document.createElement('tr');
-                let html = `<td>${index + 1}</td><td><input type="text" class="editable-cell" value="${row.name}" onchange="dataF1[${index}].name=this.value; saveSettingsSilently();"></td>`;
+                let html = `<td>${index + 1}</td><td><div contenteditable="true" class="excel-cell-editor" oninput="dataF1[${index}].name=this.innerText; saveSettingsSilently();" onblur="dataF1[${index}].name=this.innerText.trim(); saveSettingsSilently(); checkSubjectClassCollisions();">${escapeHtml(row.name)}</div></td>`;
                 for (let i = 0; i < 8; i++) {
                     let pVal = row.periods[i] || "-";
-                    let extraClass = (i === 7) ? " editable-cell period-8-cell" : " editable-cell";
-                    html += `<td><textarea class="${extraClass}" oninput="autoResizeTextarea(this)" onchange="dataF1[${index}].periods[${i}]=this.value; saveSettingsSilently();">${pVal}</textarea></td>`;
-                    if (i + 1 === recessAfter) html += `<td class="break-cell">मध्यान्तर</td>`;
+                    let extraClass = (i === 7) ? "excel-cell-editor period-8-cell" : "excel-cell-editor";
+                    html += `<td><div contenteditable="true" data-pidx="${i}" class="${extraClass}" oninput="dataF1[${index}].periods[${i}]=this.innerText; saveSettingsSilently();" onblur="dataF1[${index}].periods[${i}]=this.innerText.trim() || '-'; saveSettingsSilently(); checkSubjectClassCollisions();">${escapeHtml(pVal)}</div></td>`;
+                    if (i + 1 === recessAfter) {
+                        html += `<td class="break-cell">${getBreakCellText(index, totalRows1)}</td>`;
+                    }
                 }
                 html += `<td class="no-print"><div class="row-action-group">
                     <button class="btn-action-mini" onclick="addRowF1(${index})">➕</button>
@@ -1273,7 +1690,7 @@
                 tbody1.appendChild(tr);
             });
 
-            // Table 2
+            // Table 2 (Excel-style contenteditable cells)
             const thead2 = document.getElementById('thead-f2');
             let hRow2 = `<tr><th style="width: 4%;">क्रम सं०</th><th style="width: 8%;">कक्षा</th>`;
             for (let i = 0; i < 8; i++) {
@@ -1285,14 +1702,17 @@
 
             const tbody2 = document.getElementById('tbody-f2');
             tbody2.innerHTML = '';
+            const totalRows2 = dataF2.length;
             dataF2.forEach((row, index) => {
                 let tr = document.createElement('tr');
-                let html = `<td>${index + 1}</td><td><input type="text" class="editable-cell" value="${row.cls}" onchange="dataF2[${index}].cls=this.value; saveSettingsSilently();"></td>`;
+                let html = `<td>${index + 1}</td><td><div contenteditable="true" class="excel-cell-editor" oninput="dataF2[${index}].cls=this.innerText; saveSettingsSilently();" onblur="dataF2[${index}].cls=this.innerText.trim(); saveSettingsSilently(); checkSubjectClassCollisions();">${escapeHtml(row.cls)}</div></td>`;
                 for (let i = 0; i < 8; i++) {
                     let pVal = row.periods[i] || "-";
-                    let extraClass = (i === 7) ? " editable-cell period-8-cell" : " editable-cell";
-                    html += `<td><textarea class="${extraClass}" oninput="autoResizeTextarea(this)" onchange="dataF2[${index}].periods[${i}]=this.value; saveSettingsSilently();">${pVal}</textarea></td>`;
-                    if (i + 1 === recessAfter) html += `<td class="break-cell">मध्यान्तर</td>`;
+                    let extraClass = (i === 7) ? "excel-cell-editor period-8-cell" : "excel-cell-editor";
+                    html += `<td><div contenteditable="true" data-pidx="${i}" class="${extraClass}" oninput="dataF2[${index}].periods[${i}]=this.innerText; saveSettingsSilently();" onblur="dataF2[${index}].periods[${i}]=this.innerText.trim() || '-'; saveSettingsSilently(); checkSubjectClassCollisions();">${escapeHtml(pVal)}</div></td>`;
+                    if (i + 1 === recessAfter) {
+                        html += `<td class="break-cell">${getBreakCellText(index, totalRows2)}</td>`;
+                    }
                 }
                 html += `<td class="no-print"><div class="row-action-group">
                     <button class="btn-action-mini" onclick="addRowF2(${index})">➕</button>
@@ -1303,10 +1723,6 @@
                 tr.innerHTML = html;
                 tbody2.appendChild(tr);
             });
-
-            setTimeout(() => {
-                document.querySelectorAll('#section-sarini-root textarea.editable-cell').forEach(el => autoResizeTextarea(el));
-            }, 50);
         }
 
         function addRowF1(index) {
@@ -1363,16 +1779,65 @@
                 document.getElementById('quick-form-1').style.display = 'none';
                 document.getElementById('quick-form-2').style.display = 'block';
             }
-            setTimeout(() => {
-                document.querySelectorAll('#section-sarini-root textarea.editable-cell').forEach(el => autoResizeTextarea(el));
-            }, 50);
         }
 
         function onPrintSelectChange(val) { switchTab(parseInt(val)); }
 
+        /* AUTO-FIT SINGLE PAGE A4 LANDSCAPE PRINT ENGINE */
+        function calculateAutoPrintZoom(targetElement) {
+            const scaleVal = document.getElementById('printScaleSelect').value;
+            const root = document.getElementById('bodyRoot');
+
+            if (scaleVal !== 'auto') {
+                const manualZoom = (parseInt(scaleVal) || 100) / 100;
+                root.style.setProperty('--effective-print-zoom', manualZoom.toString());
+                return;
+            }
+
+            // A4 Landscape printable height with 4mm margins is ~735px (at 96dpi)
+            const maxPageHeightPx = 735;
+            const headerEl = document.querySelector('#section-sarini-root .school-header-sarini');
+            const activeSec = document.querySelector('#section-sarini-root .timetable-section.active');
+            
+            let totalHeight = 0;
+            if (headerEl) totalHeight += headerEl.offsetHeight;
+            if (activeSec) {
+                const titleEl = activeSec.querySelector('.section-title');
+                const tableEl = activeSec.querySelector('table');
+                if (titleEl) totalHeight += titleEl.offsetHeight;
+                if (tableEl) totalHeight += tableEl.offsetHeight;
+            }
+
+            if (totalHeight > maxPageHeightPx) {
+                let autoZoom = (maxPageHeightPx / totalHeight) * 0.98;
+                autoZoom = Math.max(0.45, Math.min(1, autoZoom));
+                root.style.setProperty('--effective-print-zoom', autoZoom.toFixed(3));
+            } else {
+                root.style.setProperty('--effective-print-zoom', '1');
+            }
+        }
+
         function triggerSariniPrint() {
+            calculateAutoPrintZoom();
             window.print();
         }
+
+        window.addEventListener('beforeprint', () => {
+            if (document.getElementById('section-sarini-root').classList.contains('active')) {
+                calculateAutoPrintZoom();
+            } else {
+                const examScale = document.getElementById('examPrintScaleSelect').value;
+                const root = document.getElementById('bodyRoot');
+                if (examScale === 'auto') {
+                    const examArea = document.getElementById('examPrintArea');
+                    const h = examArea ? examArea.offsetHeight : 700;
+                    const z = h > 735 ? Math.max(0.5, (735 / h) * 0.98) : 1;
+                    root.style.setProperty('--effective-print-zoom', z.toFixed(3));
+                } else {
+                    root.style.setProperty('--effective-print-zoom', ((parseInt(examScale) || 100) / 100).toString());
+                }
+            }
+        });
 
 
         // --- HOME EXAM DYNAMIC LOGIC ---
@@ -1400,21 +1865,18 @@
             const thead = document.getElementById('examThead');
             const tbody = document.getElementById('examTbody');
 
-            // 1. Date Row
             let r1 = `<tr class="date-row"><th rowspan="2">दिनांक</th>`;
             examDates.forEach((item, idx) => {
                 r1 += `<th colspan="2" contenteditable="true" class="date-cell" oninput="updateExamDateCell(this, ${idx})">${item.date}</th>`;
             });
             r1 += `</tr>`;
 
-            // 2. Day Row
             let r2 = `<tr class="day-row">`;
             examDates.forEach(item => {
                 r2 += `<th colspan="2" class="hindi-day">${item.day}</th>`;
             });
             r2 += `</tr>`;
 
-            // 3. Shifts Row
             let r3 = `<tr><th>कक्षा \\ पाली</th>`;
             examDates.forEach(() => {
                 r3 += `<th>प्रथम</th><th>द्वितीय</th>`;
@@ -1423,7 +1885,6 @@
 
             thead.innerHTML = r1 + r2 + r3;
 
-            // 4. Body Rows (Classes)
             tbody.innerHTML = '';
             examClasses.forEach((rowObj, rIdx) => {
                 let tr = document.createElement('tr');
@@ -1555,6 +2016,7 @@
         }
 
         window.onload = function() {
+            updateRowHeight(document.getElementById('rowPaddingInput').value);
             loadSavedSettings();
             renderTables();
             loadExamData();
