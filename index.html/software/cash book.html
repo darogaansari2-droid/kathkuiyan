@@ -635,17 +635,18 @@
             <td class="action-col">—</td>
           </tr>
           <tr class="row-grand-tally">
-            <td colspan="10" class="text-left">
+            <td colspan="6" class="text-left">
               बायाँ पक्ष महायोग (पिछला रोकड़ ${fmtMoney(pageOpenTotal)} + कुल प्राप्त धन ${fmtMoney(sumReceived)}) =
             </td>
             <td class="num rupee">${sLeftGrandRP.rStr}</td><td class="paise">${sLeftGrandRP.p}</td>
-            <td colspan="4" class="text-left">
+            <td colspan="6" class="text-left">
               दायाँ पक्ष महायोग (दिया गया/चालान ${fmtMoney(sumGiven)} + अंतिम शेष ${fmtMoney(endTotal)}) =
             </td>
             <td class="num rupee">${sRightGrandRP.rStr}</td><td class="paise">${sRightGrandRP.p}</td>
-            <td colspan="5" class="text-left">
+            <td colspan="6" class="text-left">
               ${isTallied ? '<span class="tally-badge">✓ दोनों पक्ष बराबर (TALLY OK)</span>' : '⚠️ अंतर'}
             </td>
+            <td class="action-col">—</td>
           </tr>
         `;
 
