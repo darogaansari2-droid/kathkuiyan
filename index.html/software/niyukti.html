@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>श्री कृष्ण इण्टरमीडिएट कालेज - Office Software</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.Nirmal UI/css2?family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Hind', Arial, sans-serif;
@@ -101,6 +101,18 @@
         }
         .btn-folder:hover {
             background-color: #59359a;
+        }
+        .btn-default {
+            background-color: #fd7e14;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .btn-default:hover {
+            background-color: #e36b09;
         }
         .control-panel {
             background: #f9f9f9;
@@ -279,11 +291,11 @@
                     </select>
                 </div>
                 <div style="flex-basis: 100%;">
-                    <label>भवदीय एवं मुहर का विवरण (प्रबंधक / प्रधानाचार्य, विद्यालय, पता):</label>
-                    <textarea id="inputBhavdiyaText" rows="4" oninput="updateLetter()">भवदीय,
+                    <label>भवदीय एवं मुहर का विवरण (प्रबन्धक / प्रधानाचार्य, विद्यालय, पता):</label>
+                <textarea id="inputBhavdiyaText" rows="4" oninput="updateLetter()">भवदीय,
 
 
-प्रबंधक
+प्रबन्धक
 श्री कृष्ण इण्टरमीडिएट कालेज
 सेमरा कठकुइयाँ, कुशीनगर</textarea>
                 </div>
@@ -413,12 +425,13 @@
             </div>
         </div>
 
-        <div style="margin-top: 15px; margin-bottom: 15px;">
-            <button class="btn-save" onclick="saveDataPermanently()">💾 Permanent Save</button>
-            <button class="btn-folder" onclick="saveNiyuktiToFolder()">📁 Folder Save</button>
-            <button class="btn-folder" onclick="uploadNiyuktiFromFolder()">📂 Folder Upload</button>
+        <div style="margin-top: 15px; margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <button class="btn-save" style="margin-right:0;" onclick="saveDataPermanently()">💾 Permanent Save</button>
+            <button class="btn-folder" style="margin-right:0;" onclick="saveNiyuktiToFolder()">📁 Folder Save</button>
+            <button class="btn-folder" style="margin-right:0;" onclick="uploadNiyuktiFromFolder()">📂 Folder Upload</button>
+            <button class="btn-default" style="margin-right:0;" onclick="restoreNiyuktiDefaultData()">🔄 Default Data</button>
             <button class="btn-action" onclick="window.print()">Print Letter</button>
-            <input type="file" id="niyuktiFolderInput" webkitdirectory directory multiple accept=".json,application/json" style="display:none;" onchange="handleFolderFileInput(event, 'niyukti')">
+            <input type="file" id="niyuktiFolderInput" accept=".json,application/json" style="display:none;" onchange="handleFolderFileInput(event, 'niyukti')">
         </div>
     </div>
 
@@ -465,7 +478,7 @@
                                 <input type="text" id="empName" required>
                             </div>
                             <div>
-                                <label class="block font-semibold text-slate-700 mb-1">पिता /पति का नाम</label>
+                                <label class="block font-semibold text-slate-700 mb-1">पिता / पति का नाम </label>
                                 <input type="text" id="fatherName" required>
                             </div>
                         </div>
@@ -558,13 +571,14 @@
                         </div>
                     </div>
 
-                    <div class="flex gap-3 pt-2 flex-wrap">
-                        <button type="submit" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg text-xs">💾 रिकॉर्ड सेव करें</button>
+                    <div class="flex gap-2 pt-2 flex-wrap">
+                        <button type="submit" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-3 rounded-lg text-xs">💾 रिकॉर्ड सेव करें</button>
                         <button type="button" onclick="app.saveToFolder()" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-3 py-2 rounded-lg text-xs">📁 Folder Save</button>
                         <button type="button" onclick="app.uploadFromFolder()" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-3 py-2 rounded-lg text-xs">📂 Folder Upload</button>
+                        <button type="button" onclick="app.restoreDefaultData()" class="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-3 py-2 rounded-lg text-xs">🔄 Default Data</button>
                         <button type="button" onclick="app.printLetter()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-lg text-xs">🖨️ प्रिंट निकालें</button>
                     </div>
-                    <input type="file" id="satyapanFolderInput" webkitdirectory directory multiple accept=".json,application/json" style="display:none;" onchange="handleFolderFileInput(event, 'satyapan')">
+                    <input type="file" id="satyapanFolderInput" accept=".json,application/json" style="display:none;" onchange="handleFolderFileInput(event, 'satyapan')">
                 </form>
 
                 <div class="border-t pt-4">
@@ -597,16 +611,17 @@
                     <span id="prevTitleBox" style="font-weight: bold; text-decoration: underline; font-size: 18px;">नियुक्ति - पत्र</span>
                 </div>
                 <div id="prevAddressBox" style="white-space: pre-wrap; font-weight: normal;">सेवा में,
-		श्री जगदम्बा कुमार पाण्डेय पुत्र श्री ध्रुव देव पाण्डेय, ग्राम- अकबरपुर, पोस्ट - बलकुड़िया, जिला – कुशीनगर</div>
+		श्री जगदम्बा कुमार पाण्डेय पुत्र श्री ध्रुव देव पाण्डेय 
+                                    ग्राम- अकबरपुर, पोस्ट - बलकुड़िया, जिला – कुशीनगर</div>
                 <br>
                 <div id="prevParaBox" style="white-space: pre-wrap;"></div>
                 <!-- मुहर जैसे लेआउट वाला भवदीय सेक्शन (साइज और बोल्ड कंट्रोल के साथ) -->
                 <div id="prevBhavdiyaBox" style="margin-top: 15px; text-align: right;">
                     <div style="display: inline-block; text-align: center;">
-                        <span id="bhavdiyaTextLine" style="white-space: pre-wrap; display: inline-block; font-size: 16px; font-weight: normal;">भवदीय,
+                <span id="bhavdiyaTextLine" style="white-space: pre-wrap; display: inline-block; font-size: 16px; font-weight: normal;">भवदीय,
 
 
-प्रबंधक
+प्रबन्धक
 श्री कृष्ण इण्टरमीडिएट कालेज
 सेमरा कठकुइयाँ, कुशीनगर</span>
                     </div>
@@ -642,7 +657,7 @@
                 <td id="prev-empName" class="p-2 font-bold text-black">[कर्मचारी का नाम]</td>
             </tr>
             <tr>
-                <td class="p-2 font-normal border-r border-black">पिता/ पति का नाम </td>
+                <td class="p-2 font-normal border-r border-black">पिता / पति का नाम </td>
                 <td id="prev-fatherName" class="p-2 font-bold text-black">[पिता का नाम]</td>
             </tr>
             <tr>
@@ -687,7 +702,7 @@
 <script>
     const NIYUKTI_DEFAULT_PARA = "आपकी नियुक्ति उ०प्र० मा० शिक्षा सेवा चयन बोर्ड प्रयागराज के पत्र पत्रांक शि० से० आयोग / 2011- 2077 ( 5 ) / 2026-27 दिनांक 11/09/2026 द्वारा प्रशिक्षित स्नातक शिक्षक गणित के पद पर हुआ है I जिसके क्रम में जि० वि० नि० कुशीनगर ने अपने पत्र दिनांक 19/09/2026 पत्रांक 6636-43 / 2026-27 द्वारा पैनल / आदेश जारी किया गया है I बड़े हर्ष के साथ आपको सूचित किया जा रहा है कि आपकी नियुक्ति इस विद्यालय में स० अ० गणित के पद पर कर ली गयी है I पत्र प्राप्ति के एक सप्ताह के अन्दर किसी भी कार्य दिवस में विद्यालय पर आकर अपना कार्य भार ग्रहण करें";
 
-    const BHAVDIYA_PRABANDHAK = "भवदीय,\n\n\nप्रबंधक\nश्री कृष्ण इण्टरमीडिएट कालेज\nसेमरा कठकुइयाँ, कुशीनगर";
+    const BHAVDIYA_PRABANDHAK = "भवदीय,\n\n\nप्रबन्धक\nश्री कृष्ण इण्टरमीडिएट कालेज\nसेमरा कठकुइयाँ, कुशीनगर";
     const BHAVDIYA_PRADHANACHARYA = "भवदीय,\n\n\nप्रधानाचार्य\nश्री कृष्ण इण्टरमीडिएट कालेज\nसेमरा कठकुइयाँ, कुशीनगर";
 
     const NIYUKTI_TEMPLATES = {
@@ -700,7 +715,7 @@
         karyabhar_praman_patra: {
             title: "कार्यभार ग्रहण प्रमाण-पत्र",
             address: "अनुपमा श्रीवास्तव (स० अ०)",
-            para: "उत्तर प्रदेश माध्यमिक शिक्षा सेवा चयन बोर्ड प्रयागराज के पत्र पत्रांक शि० सेवा आयोग /3301-3373/2026 -27 दिनांक 05/11/2026 द्वारा स अध्यापक अंग्रेजी के पद पर नियुक्ति हुआ है जिसके क्रम मे जिला विद्यालय निरीक्षक कुशीनगर ने अपने पत्र दिनांक 18/11/2026 पत्रांक / 10857-64 / 2026-27 द्वारा कार्यभार ग्रहण कराने के लिये आदेश जारी किया है, जिसके अनुपालन मे प्रबंधक महोदय ने अपने आदेश दिनांक 23/11/2026 द्वारा मुझे आपको कार्यभार ग्रहण कराने के लिये निर्देशित किये। जिसके क्रम मे आज दिनांक 23/ 11 / 2026 को मेरे द्वारा आपको सहायक अध्यापक अंग्रेजी के पद पर कार्यभार ग्रहण कराया गया।\nमै आपकी उज्ज्वल भविष्य की कामना करता हूँ।",
+            para: "उत्तर प्रदेश माध्यमिक शिक्षा सेवा चयन बोर्ड प्रयागराज के पत्र पत्रांक शि० सेवा आयोग /3301-3373/2026 -27 दिनांक 05/11/2026 द्वारा स अध्यापक अंग्रेजी के पद पर नियुक्ति हुआ है जिसके क्रम मे जिला विद्यालय निरीक्षक कुशीनगर ने अपने पत्र दिनांक 18/11/2026 पत्रांक / 10857-64 / 2026-27 द्वारा कार्यभार ग्रहण कराने के लिये आदेश जारी किया है, जिसके अनुपालन मे प्रबन्धक महोदय ने अपने आदेश दिनांक 23/11/2026 द्वारा मुझे आपको कार्यभार ग्रहण कराने के लिये निर्देशित किये। जिसके क्रम मे आज दिनांक 23/ 11 / 2026 को मेरे द्वारा आपको सहायक अध्यापक अंग्रेजी के पद पर कार्यभार ग्रहण कराया गया।\nमै आपकी उज्ज्वल भविष्य की कामना करता हूँ।",
             bhavdiya: BHAVDIYA_PRADHANACHARYA
         },
         anya_patra: {
@@ -727,9 +742,9 @@
             return defaultBhavdiya;
         }
         if (key === 'niyukti_patra' && bhavdiyaVal.includes('प्रधानाचार्य')) {
-            return bhavdiyaVal.replace(/प्रधानाचार्य/g, 'प्रबंधक');
+            return bhavdiyaVal.replace(/प्रधानाचार्य/g, 'प्रबन्धक');
         }
-        if (key === 'karyabhar_praman_patra' && bhavdiyaVal.includes('प्रबंधक')) {
+        if (key === 'karyabhar_praman_patra' && bhavdiyaVal.includes('प्रबन्धक')) {
             return bhavdiyaVal.replace(/प्रबन्धक/g, 'प्रधानाचार्य');
         }
         return bhavdiyaVal;
@@ -802,8 +817,83 @@
         renderNiyuktiPreviewOnly();
     }
 
-    function saveJsonToFolder(filename, dataObj) {
+    function restoreNiyuktiDefaultData() {
+        if (!confirm('Kya aap Niyukti patra ka Default Data aur Default Layout wapas lana chahte hain?')) {
+            return;
+        }
+        const subTypeEl = document.getElementById('selectNiyuktiSubType');
+        const key = (subTypeEl && subTypeEl.value) ? subTypeEl.value : 'niyukti_patra';
+        const def = NIYUKTI_TEMPLATES[key] || NIYUKTI_TEMPLATES.niyukti_patra;
+
+        isLoadingNiyuktiData = true;
+        document.getElementById('inputTitle').value = def.title;
+        document.getElementById('inputAddressPara').value = def.address;
+        document.getElementById('inputPara').value = def.para;
+        document.getElementById('inputBhavdiyaText').value = def.bhavdiya;
+
+        document.getElementById('selectBhavdiyaAlign').value = 'right';
+        document.getElementById('selectBhavdiyaFontSize').value = '16px';
+        document.getElementById('selectBhavdiyaBold').value = 'normal';
+        document.getElementById('selectHeaderTop').value = '1.5in';
+        document.getElementById('selectBottomMargin').value = '20mm';
+        document.getElementById('selectFontSize').value = '16px';
+        document.getElementById('selectAlign').value = 'justify';
+        document.getElementById('selectWatermarkPos').value = '2.0in';
+        document.getElementById('inputWatermarkText').value = '';
+        document.getElementById('selectWatermarkFontSize').value = '40px';
+        document.getElementById('selectWatermarkRotate').value = '0deg';
+        document.getElementById('selectLeftMargin').value = '0.5in';
+        document.getElementById('selectRightMargin').value = '0.5in';
+        document.getElementById('selectLineHeight').value = '1.8';
+        isLoadingNiyuktiData = false;
+
+        const store = getNiyuktiDraftStore();
+        store[key] = {
+            title: def.title,
+            address: def.address,
+            para: def.para,
+            bhavdiya: def.bhavdiya
+        };
+        localStorage.setItem('niyukti_sub_templates_v1', JSON.stringify(store));
+        if (key === 'niyukti_patra') {
+            localStorage.setItem('savedTitle', def.title);
+            localStorage.setItem('savedAddress', def.address);
+            localStorage.setItem('savedPara', def.para);
+            localStorage.setItem('savedBhavdiyaText', def.bhavdiya);
+        }
+
+        renderNiyuktiPreviewOnly();
+        updateSpacing();
+        updateWatermarkText();
+        alert('Default Data wapas aa gaya hai!');
+    }
+
+    async function saveJsonToFolder(filename, dataObj) {
         const jsonString = JSON.stringify(dataObj, null, 2);
+
+        // Modern File System Access API: Folder khulkar file save aur existing file replace karne ke liye
+        if (window.showSaveFilePicker) {
+            try {
+                const fileHandle = await window.showSaveFilePicker({
+                    suggestedName: filename,
+                    types: [{
+                        description: 'JSON Data File',
+                        accept: { 'application/json': ['.json'] }
+                    }]
+                });
+                const writable = await fileHandle.createWritable();
+                await writable.write(jsonString);
+                await writable.close();
+                alert('Data chune gaye folder me safaltapoorvak save/replace ho gaya hai: ' + fileHandle.name);
+                return;
+            } catch (err) {
+                if (err && err.name === 'AbortError') {
+                    return; // User ne dialog cancel kiya
+                }
+            }
+        }
+
+        // Fallback agar browser me showSaveFilePicker uplabdh na ho
         const blob = new Blob([jsonString], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -817,30 +907,18 @@
     }
 
     async function pickJsonFromFolder(inputId) {
-        if (window.showDirectoryPicker) {
+        // Seedha File Picker kholne ke liye taaki folder ke andar save ki gayi saari JSON files saaf dikhai dein
+        if (window.showOpenFilePicker) {
             try {
-                const dirHandle = await window.showDirectoryPicker({ mode: 'read' });
-                const jsonFiles = [];
-                for await (const [name, handle] of dirHandle.entries()) {
-                    if (handle.kind === 'file' && name.toLowerCase().endsWith('.json')) {
-                        jsonFiles.push({ name, handle });
-                    }
-                }
-                if (jsonFiles.length === 0) {
-                    alert('Chune gaye folder me koi JSON file nahi mili.');
-                    return null;
-                }
-                let chosen = jsonFiles[0];
-                if (jsonFiles.length > 1) {
-                    const listText = jsonFiles.map((f, idx) => `${idx + 1}: ${f.name}`).join('\n');
-                    const pick = prompt('Folder me ye JSON files mili hain. Number chunen:\n' + listText, '1');
-                    if (pick === null) return null;
-                    const idx = parseInt(pick, 10) - 1;
-                    if (!isNaN(idx) && idx >= 0 && idx < jsonFiles.length) {
-                        chosen = jsonFiles[idx];
-                    }
-                }
-                const file = await chosen.handle.getFile();
+                const [fileHandle] = await window.showOpenFilePicker({
+                    multiple: false,
+                    types: [{
+                        description: 'JSON Data File',
+                        accept: { 'application/json': ['.json'] }
+                    }]
+                });
+                if (!fileHandle) return null;
+                const file = await fileHandle.getFile();
                 return await file.text();
             } catch (err) {
                 if (err && err.name === 'AbortError') return null;
@@ -857,10 +935,9 @@
     function handleFolderFileInput(event, mode) {
         const files = Array.from(event.target.files || []).filter(f => f.name.toLowerCase().endsWith('.json'));
         if (files.length === 0) {
-            alert('Chune gaye folder me koi JSON file nahi mili.');
+            alert('Kripya sahi JSON file chunen.');
             return;
         }
-        files.sort((a, b) => b.lastModified - a.lastModified);
         const reader = new FileReader();
         reader.onload = function(e) {
             applyUploadedFolderData(mode, e.target.result);
@@ -925,7 +1002,7 @@
             renderNiyuktiPreviewOnly();
             updateSpacing();
             updateWatermarkText();
-            alert('Folder se Niyukti data upload ho gaya hai!');
+            alert('File se Niyukti data upload ho gaya hai!');
         } else if (mode === 'satyapan' && app) {
             if (Array.isArray(parsed.records)) {
                 localStorage.setItem(app.storageKey, JSON.stringify(parsed.records));
@@ -940,11 +1017,28 @@
                 app.loadRecords();
                 app.loadRecord(parsed.record.id);
             }
+            if (parsed.currentRecord) {
+                if(document.getElementById('targetSchool')) document.getElementById('targetSchool').value = parsed.currentRecord.targetSchool || '';
+                if(document.getElementById('targetAddress')) document.getElementById('targetAddress').value = parsed.currentRecord.targetAddress || '';
+                if(document.getElementById('letterSubject')) document.getElementById('letterSubject').value = parsed.currentRecord.letterSubject || '';
+                if(document.getElementById('mahodayText')) document.getElementById('mahodayText').value = parsed.currentRecord.mahodayText || '';
+                if(document.getElementById('empName')) document.getElementById('empName').value = parsed.currentRecord.empName || '';
+                if(document.getElementById('fatherName')) document.getElementById('fatherName').value = parsed.currentRecord.fatherName || '';
+                if(document.getElementById('designation')) document.getElementById('designation').value = parsed.currentRecord.designation || '';
+                if(document.getElementById('examName')) document.getElementById('examName').value = parsed.currentRecord.examName || '';
+                if(document.getElementById('rollNumber')) document.getElementById('rollNumber').value = parsed.currentRecord.rollNumber || '';
+                if(document.getElementById('examYear')) document.getElementById('examYear').value = parsed.currentRecord.examYear || '';
+                if(document.getElementById('atahText')) document.getElementById('atahText').value = parsed.currentRecord.atahText || '';
+                if(document.getElementById('enclosedDocs')) document.getElementById('enclosedDocs').value = parsed.currentRecord.enclosedDocs ?? '';
+                if(document.getElementById('signText')) document.getElementById('signText').value = parsed.currentRecord.signText ?? '';
+                if(document.getElementById('signTitle')) document.getElementById('signTitle').value = parsed.currentRecord.signTitle ?? '';
+                app.updatePreview();
+            }
             if (parsed.settings) {
                 localStorage.setItem(app.settingsKey, JSON.stringify(parsed.settings));
                 app.loadSettings();
             }
-            alert('Folder se Satyapan data upload ho gaya hai!');
+            alert('File se Satyapan data upload ho gaya hai!');
         }
     }
 
@@ -991,6 +1085,63 @@
             this.setDefaultValues();
             this.loadRecords();
             this.updatePreview();
+        }
+
+        restoreDefaultData() {
+            if (!confirm('Kya aap Satyapan patra ka Default Data aur Default Settings wapas lana chahte hain?')) {
+                return;
+            }
+            if (document.getElementById('targetSchool')) document.getElementById('targetSchool').value = '';
+            if (document.getElementById('targetAddress')) document.getElementById('targetAddress').value = '';
+            if (document.getElementById('letterSubject')) document.getElementById('letterSubject').value = 'नव-नियुक्त कर्मचारी के अंक-पत्र / प्रमाण-पत्र सत्यापन बाबत।';
+            if (document.getElementById('mahodayText')) document.getElementById('mahodayText').value = 'उपर्युक्त विषयांतर्गत निवेदन है कि इस कार्यालय / विद्यालय में नव-नियुक्त कर्मचारी द्वारा अपना कार्यभार ग्रहण कर लिया गया है। कर्मचारी द्वारा प्रस्तुत शैक्षणिक / प्रशिक्षण अर्हता के अंक-पत्र एवं प्रमाण-पत्र का सत्यापन आपके कार्यालय / संस्था के अभिलेखों से कराया जाना प्रशासनिक रूप से आवश्यक है। संबंधित कर्मचारी का विवरण निम्नानुसार है:';
+            if (document.getElementById('empName')) document.getElementById('empName').value = '';
+            if (document.getElementById('fatherName')) document.getElementById('fatherName').value = '';
+            if (document.getElementById('designation')) document.getElementById('designation').value = '';
+            if (document.getElementById('examName')) document.getElementById('examName').value = '';
+            if (document.getElementById('rollNumber')) document.getElementById('rollNumber').value = '';
+            if (document.getElementById('examYear')) document.getElementById('examYear').value = '';
+            if (document.getElementById('atahText')) document.getElementById('atahText').value = 'अतः आपसे सादर अनुरोध है कि उपर्युक्त विवरण एवं संलग्न अंक-पत्र / प्रमाण-पत्र की छायाप्रति का आपके संस्थान के मूल अभिलेख/रोल रजिस्टर से मिलान एवं सत्यापन करके, सत्यापन रिपोर्ट इस कार्यालय को यथाशीघ्र भिजवाने की कृपा करें।';
+            if (document.getElementById('enclosedDocs')) document.getElementById('enclosedDocs').value = '1. यथोक्त अंक-पत्र / प्रमाण-पत्र की छायाप्रति';
+            if (document.getElementById('signText')) document.getElementById('signText').value = 'हस्ताक्षर एवं सील';
+            if (document.getElementById('signTitle')) document.getElementById('signTitle').value = 'प्राचार्य / प्रधानाध्यापक / विभागाध्यक्ष';
+
+            if (document.getElementById('sewaIndent')) {
+                document.getElementById('sewaIndent').value = 0;
+                this.updateIndent('sewa-box', 0, false);
+            }
+            if (document.getElementById('vishayIndent')) {
+                document.getElementById('vishayIndent').value = 0;
+                this.updateIndent('vishay-box', 0, false);
+            }
+            if (document.getElementById('mahodayIndent')) {
+                document.getElementById('mahodayIndent').value = 0;
+                this.updateIndent('mahoday-line', 0, false);
+            }
+            if (document.getElementById('atahIndent')) {
+                document.getElementById('atahIndent').value = 0;
+                this.updateIndent('atah-line', 0, false);
+            }
+            if (document.getElementById('fontSizeRange')) {
+                document.getElementById('fontSizeRange').value = 12;
+                this.updateFontSize(12, false);
+            }
+            if (document.getElementById('topMarginRange')) {
+                document.getElementById('topMarginRange').value = 45;
+                this.updateTopMargin(45, false);
+            }
+            if (document.getElementById('wmPosRange')) {
+                document.getElementById('wmPosRange').value = 50;
+                this.updateWatermarkPos(50, false);
+            }
+            if (document.getElementById('selectPrintBold')) {
+                document.getElementById('selectPrintBold').value = 'bold';
+                this.updatePrintBold('bold', false);
+            }
+
+            this.saveSettings();
+            this.updatePreview();
+            alert('Satyapan patra ka Default Data wapas aa gaya hai!');
         }
 
         saveToFolder() {
